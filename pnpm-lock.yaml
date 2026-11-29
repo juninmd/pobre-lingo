@@ -15,8 +15,8 @@ dependencies:
     specifier: 5.3.0
     version: 5.3.0
   '@juninmd/sonido':
-    specifier: ^2.4.0
-    version: 2.4.0(react-dom@19.3.0)(react@19.3.0)
+    specifier: ^2.16.0
+    version: 2.16.0(react-dom@19.3.0)(react@19.3.0)
   '@mlc-ai/web-llm':
     specifier: 0.2.85
     version: 0.2.85
@@ -1559,9 +1559,10 @@ packages:
       '@jridgewell/sourcemap-codec': 1.6.0
     dev: true
 
-  /@juninmd/sonido@2.4.0(react-dom@19.3.0)(react@19.3.0):
-    resolution: {integrity: sha512-t8JoPwuhghqJSzhL/4rAmIeYUW5rissPKtB7Eub5SeDD3pCKO1wqhI+9MaDdny5w3OdPmBoKM37JCdOdxkEf5g==}
+  /@juninmd/sonido@2.16.0(react-dom@19.3.0)(react@19.3.0):
+    resolution: {integrity: sha512-7V4f38yrBZw5s0+W3ipUMTRvPlK3D59dDDnjVKrp+RdN6/fGjqEqykbOkCrvdsbdmmCiUp3x9PIxgYc6Rsi4wA==}
     engines: {node: '>=20'}
+    hasBin: true
     peerDependencies:
       react: '>=18'
       react-dom: '>=18'

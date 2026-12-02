@@ -61,6 +61,13 @@ PWA icons: `node scripts/generate-pwa-icons.mjs` regenerates the PNGs in `public
 
 CI (`.github/workflows/verify.yml`, triggers on `master`, but its job is switched off with `if: false`): `pnpm install --frozen-lockfile`, `pnpm exec tsc --noEmit`, `pnpm exec biome lint src/`, `pnpm run build`, `pnpm run test:run`. It does not run e2e.
 
+## Liga semanal
+
+- `src/lib/league/`: `week.ts` (segunda a domingo, fuso local), `divisions.ts` (10 divisões e faixas), `ghosts.ts` (rivais determinísticos por semana+divisão), `standings.ts`, `state.ts` (fecha semanas pendentes) e `xpLedger.ts`.
+- Chaves: `pobrelingo_league_state` (divisão, semana atual, até 12 resultados) e `pobrelingo_league_xp` (XP por semana, últimas 26).
+- `GamificationContext.addXp` grava no livro-caixa semanal; a liga só lê. Os rivais são simulados: o ranking é reproduzível e funciona offline.
+- Sem XP na semana a divisão não muda (sem rebaixamento por inatividade). O botão `Ver liga` fica na Hoje e em `/league`.
+
 ## Content API
 
 Conteúdo curto versionado no Postgres. O app nunca depende da API para abrir a prateleira: o pacote inicial está em `content/starter-pack.json` e entra no bundle.

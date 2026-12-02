@@ -7,6 +7,7 @@ import { DailyQuestsWidget } from "@/components/dashboard/DailyQuestsWidget";
 import { SmartReviewWidget } from "@/components/dashboard/SmartReviewWidget";
 import { WeeklyGoalWidget } from "@/components/dashboard/WeeklyGoalWidget";
 import { WordOfTheDayWidget } from "@/components/dashboard/WordOfTheDayWidget";
+import { LeagueWidget } from "@/components/league/LeagueWidget";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useGamification } from "@/contexts/GamificationContext";
@@ -55,6 +56,9 @@ export function RightColumnWidgets() {
 
 				{/* Smart Review */}
 				<SmartReviewWidget />
+
+				{/* Liga semanal */}
+				<LeagueWidget />
 
 				{/* Daily Quests */}
 				<DailyQuestsWidget />

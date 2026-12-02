@@ -5,6 +5,7 @@ import {
 	Bot,
 	Brain,
 	CheckSquare,
+	Crown,
 	FileText,
 	Gamepad2,
 	GraduationCap,
@@ -109,6 +110,7 @@ export const navGroups: NavigationGroup[] = [
 		title: "Status",
 		items: [
 			{ href: "/proficiency", label: "Teste de Nível", icon: GraduationCap },
+			{ href: "/league", label: "Liga semanal", icon: Crown },
 			{ href: "/achievements", label: "Conquistas", icon: Trophy },
 			{ href: "/settings", label: "Configurações", icon: Settings },
 		],

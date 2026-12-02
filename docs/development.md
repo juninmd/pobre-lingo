@@ -76,7 +76,7 @@ Opt-in, from Settings > Sincronização na nuvem. The browser keeps working offl
 | GET | `/v1/progress` | `Authorization: Bearer <code>`; 404 if none |
 | PUT | `/v1/progress` | `{ data, baseVersion }`; 409 with `current` on version mismatch |
 | DELETE | `/v1/progress` | Removes the snapshot |
-| POST | `/v1/chat` | `{ messages, level }` -> `{ reply, done }`; empty `messages` makes Mika open the chat |
+| POST | `/v1/chat` | `{ messages, level }` -> `{ reply, done }`; empty `messages` makes Mika open the chat. Com `{ mode: "coach", scenario }` vira a aula de conversa: o servidor valida o cenário, usa outro prompt e não força o "Bye" |
 | POST | `/v1/correct` | `{ text }` -> `{ corrected, note }` |
 
 Server tests run with the rest (`pnpm test:run`, `server/*.test.mjs`).
@@ -108,7 +108,7 @@ Unit tests are colocated as `*.test.ts(x)` under `src/` or in `tests/`. Vitest r
 ## Conventions
 
 - Lint and format: Biome (`biome.json`: tabs, double quotes). `pnpm lint` must pass for changed files.
-- Code size: target is 150 lines per file for new and touched files. Static data modules (`src/lib/vocab/`, `curriculumData.ts`, `grammarRules.ts`, `exerciseData.ts`, `dictionaryData.ts`, `quizData.ts`, `achievementsData.ts`) and vendored `src/components/ui/` are exempt.
+- Code size: target is 150 lines per file for new and touched files. Static data modules (`src/lib/vocab/`, `curriculumData.ts`, `grammarRules.ts`, `exerciseData.ts`, `dictionaryData.ts`, `quizData.ts`, `achievementsData.ts`, `src/lib/coach/*Scenarios.ts` e `src/lib/coach/patterns*.ts`) and vendored `src/components/ui/` are exempt.
 - Content is bilingual: Portuguese and English fields (`*_pt`, `*_en`).
 - Use the `src/lib/localStorage.ts` helpers, not raw `localStorage`. Keys are prefixed `pobrelingo_`.
 - Agent and contributor rules: see `AGENTS.md` and `.github/copilot-instructions.md`.

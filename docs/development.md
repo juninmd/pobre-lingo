@@ -61,6 +61,23 @@ PWA icons: `node scripts/generate-pwa-icons.mjs` regenerates the PNGs in `public
 
 CI (`.github/workflows/verify.yml`, triggers on `master`, but its job is switched off with `if: false`): `pnpm install --frozen-lockfile`, `pnpm exec tsc --noEmit`, `pnpm exec biome lint src/`, `pnpm run build`, `pnpm run test:run`. It does not run e2e.
 
+## Liga semanal
+
+- `src/lib/league/`: `week.ts` (segunda a domingo, fuso local), `divisions.ts` (10 divisões e faixas), `ghosts.ts` (rivais determinísticos por semana+divisão), `standings.ts`, `state.ts` (fecha semanas pendentes) e `xpLedger.ts`.
+- Chaves: `pobrelingo_league_state` (divisão, semana atual, até 12 resultados) e `pobrelingo_league_xp` (XP por semana, últimas 26).
+- `GamificationContext.addXp` grava no livro-caixa semanal; a liga só lê. Os rivais são simulados: o ranking é reproduzível e funciona offline.
+- Sem XP na semana a divisão não muda (sem rebaixamento por inatividade). O botão `Ver liga` fica na Hoje e em `/league`.
+
+## Content API
+
+Conteúdo curto versionado no Postgres. O app nunca depende da API para abrir a prateleira: o pacote inicial está em `content/starter-pack.json` e entra no bundle.
+
+- Tabela `content_items` (id, kind, level, title, body jsonb, version, updated_at) criada por `createContentStore().init()`.
+- `GET /v1/content?since=N` devolve `{ version, items }` com só o que mudou; `since` inválido dá 400. Público, sem login, com limite por IP.
+- Publicar: `DATABASE_URL=... node server/seedContent.mjs` (lê o JSON, valida e grava uma versão nova).
+- Cliente: `src/lib/contentPacks/` (cliente HTTP, cache em `pobrelingo_content_cache`, merge bundle → cache → servidor) e `useContentShelf`. Tela em `/content`.
+- `server/content.mjs` concentra o contrato (`CONTENT_KINDS`, `CONTENT_LEVELS`, validação e `parseSince`).
+
 ## Progress sync API
 
 Opt-in, from Settings > Sincronização na nuvem. The browser keeps working offline; sync only moves the same snapshot that the file backup uses (`collectBackupData`).
@@ -76,7 +93,7 @@ Opt-in, from Settings > Sincronização na nuvem. The browser keeps working offl
 | GET | `/v1/progress` | `Authorization: Bearer <code>`; 404 if none |
 | PUT | `/v1/progress` | `{ data, baseVersion }`; 409 with `current` on version mismatch |
 | DELETE | `/v1/progress` | Removes the snapshot |
-| POST | `/v1/chat` | `{ messages, level }` -> `{ reply, done }`; empty `messages` makes Mika open the chat |
+| POST | `/v1/chat` | `{ messages, level }` -> `{ reply, done }`; empty `messages` makes Mika open the chat. Com `{ mode: "coach", scenario }` vira a aula de conversa: o servidor valida o cenário, usa outro prompt e não força o "Bye" |
 | POST | `/v1/correct` | `{ text }` -> `{ corrected, note }` |
 
 Server tests run with the rest (`pnpm test:run`, `server/*.test.mjs`).
@@ -108,7 +125,7 @@ Unit tests are colocated as `*.test.ts(x)` under `src/` or in `tests/`. Vitest r
 ## Conventions
 
 - Lint and format: Biome (`biome.json`: tabs, double quotes). `pnpm lint` must pass for changed files.
-- Code size: target is 150 lines per file for new and touched files. Static data modules (`src/lib/vocab/`, `src/lib/stories/`, `curriculumData.ts`, `grammarRules.ts`, `exerciseData.ts`, `dictionaryData.ts`, `quizData.ts`, `achievementsData.ts`) and vendored `src/components/ui/` are exempt.
+- Code size: target is 150 lines per file for new and touched files. Static data modules (`src/lib/vocab/`, `src/lib/stories/`, `curriculumData.ts`, `grammarRules.ts`, `exerciseData.ts`, `dictionaryData.ts`, `quizData.ts`, `achievementsData.ts`, `src/lib/coach/*Scenarios.ts` e `src/lib/coach/patterns*.ts`) and vendored `src/components/ui/` are exempt.
 - Content is bilingual: Portuguese and English fields (`*_pt`, `*_en`).
 - Use the `src/lib/localStorage.ts` helpers, not raw `localStorage`. Keys are prefixed `pobrelingo_`.
 - Agent and contributor rules: see `AGENTS.md` and `.github/copilot-instructions.md`.

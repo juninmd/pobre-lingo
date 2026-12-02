@@ -4,6 +4,7 @@ import { PageContainer } from "@/components/common/PageContainer";
 import { PageHeader } from "@/components/common/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { VocabEstimateCard } from "@/components/vocabTest/VocabEstimateCard";
 import { CoreWordCard } from "@/components/vocabulary/CoreWordCard";
 import { VocabStats } from "@/components/vocabulary/VocabStats";
 import { useKnownWords } from "@/hooks/useKnownWords";
@@ -53,6 +54,9 @@ export default function VocabularyVaultPage() {
 				knownHere={knownHere}
 				total={words.length}
 			/>
+			<div className="mb-6">
+				<VocabEstimateCard />
+			</div>
 
 			<div className="flex flex-wrap gap-2 mb-5">
 				{CEFR_LEVELS.map((item) => (

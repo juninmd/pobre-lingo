@@ -23,6 +23,7 @@ const SOURCES: readonly CardSource[] = [
 	"quiz",
 	"listening",
 	"dictionary",
+	"coach",
 ];
 
 const FSRS_NUMBERS = [

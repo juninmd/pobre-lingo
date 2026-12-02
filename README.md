@@ -27,6 +27,10 @@ PWA de inglês com interface em português: regras de gramática, exercícios, j
 | 🐦 **Mika** | Personagem VRM 3D que puxa assunto e corrige seu texto ao vivo. |
 | 🧠 **Revisão espaçada** | Cartões agendados com FSRS. |
 | 🤖 **Tutor de IA no navegador** | Prompt API do Chrome ou WebLLM (WebGPU). Nada de chave no cliente. |
+| 🎧 **Aula de conversa** | Situações reais com tutor IA e relatório de erros, vocabulário e próximos passos. Funciona sem IA e sem conta. |
+| 🏆 **Liga semanal** | Dez participantes, dez divisões e rivais simulados: seu XP real decide quem sobe ou desce. |
+| 📚 **Prateleira** | Dicas curtas de falsos amigos, combinações e pronúncia, atualizadas pelo servidor sem novo deploy. |
+| 📏 **Teste de vocabulário** | 50 palavras por faixas de frequência estimam quantas você reconhece, com intervalo de confiança. |
 | 📖 **Histórias interativas** | Escolhas mudam o final e mostram o efeito de cada frase no tom da conversa. |
 | 📴 **Offline e instalável** | PWA com service worker. |
 

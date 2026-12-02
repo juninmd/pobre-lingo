@@ -7,6 +7,7 @@ import {
 	CheckSquare,
 	FileText,
 	Gamepad2,
+	Gauge,
 	GraduationCap,
 	Headphones,
 	LibraryBig,
@@ -44,6 +45,7 @@ export const navGroups: NavigationGroup[] = [
 		items: [
 			{ href: "/reading", label: "Leitura e escuta", icon: BookOpen },
 			{ href: "/vocabulary", label: "Vocabulário", icon: BookA },
+			{ href: "/word-test", label: "Teste de vocabulário", icon: Gauge },
 			{ href: "/writing", label: "Escrita e ditado", icon: FileText },
 			{ href: "/fluency", label: "Fluência", icon: TrendingUp },
 			{ href: "/pronunciation", label: "Pronúncia", icon: Headphones },

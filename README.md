@@ -31,6 +31,7 @@ PWA de inglês com interface em português: regras de gramática, exercícios, j
 | 🏆 **Liga semanal** | Dez participantes, dez divisões e rivais simulados: seu XP real decide quem sobe ou desce. |
 | 📚 **Prateleira** | Dicas curtas de falsos amigos, combinações e pronúncia, atualizadas pelo servidor sem novo deploy. |
 | 📏 **Teste de vocabulário** | 50 palavras por faixas de frequência estimam quantas você reconhece, com intervalo de confiança. |
+| 📖 **Histórias interativas** | Escolhas mudam o final e mostram o efeito de cada frase no tom da conversa. |
 | 📴 **Offline e instalável** | PWA com service worker. |
 
 ## 📸 Telas

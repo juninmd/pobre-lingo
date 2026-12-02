@@ -125,7 +125,7 @@ Unit tests are colocated as `*.test.ts(x)` under `src/` or in `tests/`. Vitest r
 ## Conventions
 
 - Lint and format: Biome (`biome.json`: tabs, double quotes). `pnpm lint` must pass for changed files.
-- Code size: target is 150 lines per file for new and touched files. Static data modules (`src/lib/vocab/`, `curriculumData.ts`, `grammarRules.ts`, `exerciseData.ts`, `dictionaryData.ts`, `quizData.ts`, `achievementsData.ts`, `src/lib/coach/*Scenarios.ts` e `src/lib/coach/patterns*.ts`) and vendored `src/components/ui/` are exempt.
+- Code size: target is 150 lines per file for new and touched files. Static data modules (`src/lib/vocab/`, `src/lib/stories/`, `curriculumData.ts`, `grammarRules.ts`, `exerciseData.ts`, `dictionaryData.ts`, `quizData.ts`, `achievementsData.ts`, `src/lib/coach/*Scenarios.ts` e `src/lib/coach/patterns*.ts`) and vendored `src/components/ui/` are exempt.
 - Content is bilingual: Portuguese and English fields (`*_pt`, `*_en`).
 - Use the `src/lib/localStorage.ts` helpers, not raw `localStorage`. Keys are prefixed `pobrelingo_`.
 - Agent and contributor rules: see `AGENTS.md` and `.github/copilot-instructions.md`.

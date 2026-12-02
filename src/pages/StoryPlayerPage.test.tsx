@@ -61,6 +61,30 @@ describe("Histórias interativas", () => {
 		).toEqual({ "umbrella-mixup": ["end-good"] });
 	});
 
+	it("vale menos XP quando o final já foi descoberto", () => {
+		renderStory();
+		const playToEnding = () => {
+			fireEvent.click(
+				screen.getByRole("button", {
+					name: /Excuse me, I think that's my umbrella/,
+				}),
+			);
+			fireEvent.click(
+				screen.getByRole("button", { name: /Mine has a red handle/ }),
+			);
+			fireEvent.click(
+				screen.getByRole("button", { name: /No problem. It happens/ }),
+			);
+		};
+		playToEnding();
+		expect(addXp).toHaveBeenLastCalledWith(30);
+		fireEvent.click(
+			screen.getByRole("button", { name: /Tentar outro caminho/ }),
+		);
+		playToEnding();
+		expect(addXp).toHaveBeenLastCalledWith(5);
+	});
+
 	it("mostra o feedback da escolha feita", () => {
 		renderStory();
 		fireEvent.click(

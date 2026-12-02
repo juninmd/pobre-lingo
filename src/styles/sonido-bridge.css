@@ -22,11 +22,34 @@
 
 	--sn-color-accent: hsl(var(--primary));
 	--sn-color-accent-2: hsl(var(--accent));
+	--sn-color-accent-solid: hsl(var(--primary));
+	--sn-color-accent-2-solid: hsl(var(--accent));
 	--sn-color-aqua: hsl(var(--aqua));
 	--sn-color-gold: hsl(var(--gold));
 	--sn-color-success: hsl(var(--aqua));
 	--sn-color-warning: hsl(var(--gold));
 	--sn-color-danger: hsl(var(--destructive));
+
+	/* Sonido 2.44 separou os botões em tokens próprios; sem a ponte, o
+	   primário volta ao coral padrão do design system. */
+	--sn-color-btn-primary-bg: var(--sn-gradient);
+	--sn-color-btn-primary-fg: hsl(var(--primary-foreground));
+	--sn-color-btn-primary-border: hsl(var(--primary));
+	--sn-color-btn-primary-press: hsl(var(--primary));
+	--sn-color-btn-secondary-bg: hsl(var(--secondary));
+	--sn-color-btn-secondary-fg: hsl(var(--secondary-foreground));
+	--sn-color-btn-secondary-border: hsl(var(--border));
+	--sn-color-btn-secondary-hover: hsl(var(--muted));
+	--sn-color-btn-ghost-fg: hsl(var(--foreground));
+	--sn-color-btn-ghost-hover: hsl(var(--muted));
+	--sn-color-btn-danger-bg: linear-gradient(
+		180deg,
+		hsl(var(--destructive)),
+		hsl(var(--destructive))
+	);
+	--sn-color-btn-danger-fg: hsl(var(--destructive-foreground));
+	--sn-color-btn-danger-press: hsl(var(--destructive));
+	--sn-color-btn-shine: hsl(0 0% 100% / 0.22);
 
 	/* O gradiente do Sonido é fixo (coral → violeta); aqui ele nasce da
 	   dupla de marca do app para os botões primários não trocarem de cor. */

@@ -1,5 +1,5 @@
 import { Gauge, ListChecks } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageHeader } from "@/components/common/PageHeader";
 import { SEO } from "@/components/common/SEO";
@@ -10,6 +10,7 @@ import {
 	type TestAnswer,
 	WordTestResult,
 } from "@/components/vocabTest/WordTestResult";
+import { useGamification } from "@/contexts/GamificationContext";
 import {
 	estimateVocabulary,
 	type VocabEstimate,
@@ -22,6 +23,7 @@ import {
 import { loadVocabEstimate, saveVocabEstimate } from "@/lib/vocabTest/store";
 
 const randomSeed = () => Math.floor(Math.random() * 2 ** 31);
+const XP_PER_TEST = 25;
 
 export default function WordTestPage() {
 	const [questions, setQuestions] = useState<WordQuestion[] | null>(null);
@@ -29,8 +31,11 @@ export default function WordTestPage() {
 	const [index, setIndex] = useState(0);
 	const [estimate, setEstimate] = useState<VocabEstimate | null>(null);
 	const [saved] = useState(() => loadVocabEstimate());
+	const { addXp } = useGamification();
+	const rewarded = useRef(false);
 
 	const start = (seed = randomSeed()) => {
+		rewarded.current = false;
 		setQuestions(buildQuestions(seed));
 		setAnswers([]);
 		setIndex(0);
@@ -58,6 +63,10 @@ export default function WordTestPage() {
 			questions: all.length,
 			correct: all.filter((item) => item.correct).length,
 		});
+		if (!rewarded.current) {
+			rewarded.current = true;
+			addXp(XP_PER_TEST);
+		}
 	};
 
 	return (
@@ -77,6 +86,7 @@ export default function WordTestPage() {
 				<WordTestResult
 					estimate={estimate}
 					answers={answers}
+					xp={XP_PER_TEST}
 					onRetry={() => start()}
 				/>
 			) : questions ? (

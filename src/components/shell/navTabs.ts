@@ -22,7 +22,7 @@ export const NAV_TABS: NavTab[] = [
 		href: "/",
 		label: "Hoje",
 		icon: House,
-		prefixes: ["/review", "/buddy", "/tutor"],
+		prefixes: ["/review", "/buddy", "/tutor", "/coach"],
 	},
 	{
 		id: "aprender",
@@ -43,6 +43,7 @@ export const NAV_TABS: NavTab[] = [
 			"/listening-lab",
 			"/rules",
 			"/dictionary",
+			"/content",
 			"/notebook",
 			"/quiz",
 		],

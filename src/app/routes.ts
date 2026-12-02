@@ -17,6 +17,10 @@ export const pageRoutes = [
 		Component: page(() => import("@/pages/DictionaryPage")),
 	},
 	{
+		path: "content",
+		Component: page(() => import("@/pages/ContentShelfPage")),
+	},
+	{
 		path: "reading/:readerId",
 		Component: page(() => import("@/pages/ReadingViewPage")),
 	},
@@ -97,6 +101,11 @@ export const pageRoutes = [
 	},
 	{ path: "tracks", Component: page(() => import("@/pages/TracksPage")) },
 	{ path: "tutor", Component: page(() => import("@/pages/TutorPage")) },
+	{ path: "coach", Component: page(() => import("@/pages/CoachPage")) },
+	{
+		path: "coach/report/:sessionId",
+		Component: page(() => import("@/pages/CoachReportPage")),
+	},
 	{ path: "buddy", Component: page(() => import("@/pages/BuddyPage")) },
 	{ path: "library", Component: page(() => import("@/pages/LibraryPage")) },
 	{

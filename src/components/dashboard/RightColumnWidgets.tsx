@@ -1,5 +1,6 @@
 import { Coins, Lightbulb, RefreshCw } from "lucide-react";
 import { useState } from "react";
+import { CoachSpotlight } from "@/components/coach/CoachSpotlight";
 import { CalmPracticeCard } from "@/components/dashboard/CalmPracticeCard";
 import { CertificationPlanCard } from "@/components/dashboard/CertificationPlanCard";
 import { DailyQuestsWidget } from "@/components/dashboard/DailyQuestsWidget";
@@ -50,6 +51,9 @@ export function RightColumnWidgets() {
 		<>
 			{/* Right Column: Quests & Tips */}
 			<div className="reveal-stagger space-y-3 sm:space-y-4 md:space-y-6">
+				{/* Aula de conversa (Cambly solo) */}
+				<CoachSpotlight />
+
 				{/* Smart Review */}
 				<SmartReviewWidget />
 

@@ -10,11 +10,13 @@ import {
 	Gamepad2,
 	GraduationCap,
 	Headphones,
+	Library,
 	LibraryBig,
 	ListChecks,
 	type LucideIcon,
 	Map as MapIcon,
 	MessageCircleHeart,
+	MessagesSquare,
 	SearchX,
 	Settings,
 	TrendingUp,
@@ -51,6 +53,11 @@ export const navGroups: NavigationGroup[] = [
 			{ href: "/tracks", label: "Trilhas por objetivo", icon: MapIcon },
 			{ href: "/tutor", label: "Tutor de conversa", icon: Bot },
 			{
+				href: "/coach",
+				label: "Aula de conversa",
+				icon: MessagesSquare,
+			},
+			{
 				href: "/buddy",
 				label: "Conversa com a Mika",
 				icon: MessageCircleHeart,
@@ -70,6 +77,7 @@ export const navGroups: NavigationGroup[] = [
 		items: [
 			{ href: "/rules", label: "Regras", icon: BookOpen },
 			{ href: "/dictionary", label: "Dicionário", icon: BookA },
+			{ href: "/content", label: "Prateleira", icon: Library },
 			{ href: "/notebook", label: "Caderninho", icon: BookMarked },
 		],
 	},

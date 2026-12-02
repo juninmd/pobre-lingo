@@ -15,6 +15,7 @@ import {
 	type LucideIcon,
 	Map as MapIcon,
 	MessageCircleHeart,
+	MessagesSquare,
 	SearchX,
 	Settings,
 	TrendingUp,
@@ -50,6 +51,11 @@ export const navGroups: NavigationGroup[] = [
 			{ href: "/pronunciation", label: "Pronúncia", icon: Headphones },
 			{ href: "/tracks", label: "Trilhas por objetivo", icon: MapIcon },
 			{ href: "/tutor", label: "Tutor de conversa", icon: Bot },
+			{
+				href: "/coach",
+				label: "Aula de conversa",
+				icon: MessagesSquare,
+			},
 			{
 				href: "/buddy",
 				label: "Conversa com a Mika",

@@ -4,7 +4,8 @@ export type CardSource =
 	| "exercise"
 	| "quiz"
 	| "listening"
-	| "dictionary";
+	| "dictionary"
+	| "coach";
 
 /**
  * Qualidade da resposta (0–5). A UI expõe só 4 opções:

@@ -2,6 +2,7 @@ import {
 	BookA,
 	BookMarked,
 	BookOpen,
+	BookOpenCheck,
 	Bot,
 	Brain,
 	CheckSquare,
@@ -48,6 +49,7 @@ export const navGroups: NavigationGroup[] = [
 			{ href: "/fluency", label: "Fluência", icon: TrendingUp },
 			{ href: "/pronunciation", label: "Pronúncia", icon: Headphones },
 			{ href: "/tracks", label: "Trilhas por objetivo", icon: MapIcon },
+			{ href: "/stories", label: "Histórias interativas", icon: BookOpenCheck },
 			{ href: "/tutor", label: "Tutor de conversa", icon: Bot },
 			{
 				href: "/buddy",

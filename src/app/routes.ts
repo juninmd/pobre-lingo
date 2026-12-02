@@ -95,6 +95,11 @@ export const pageRoutes = [
 		Component: page(() => import("@/pages/PronunciationPage")),
 	},
 	{ path: "tracks", Component: page(() => import("@/pages/TracksPage")) },
+	{ path: "stories", Component: page(() => import("@/pages/StoriesPage")) },
+	{
+		path: "stories/:storyId",
+		Component: page(() => import("@/pages/StoryPlayerPage")),
+	},
 	{ path: "tutor", Component: page(() => import("@/pages/TutorPage")) },
 	{ path: "buddy", Component: page(() => import("@/pages/BuddyPage")) },
 	{ path: "library", Component: page(() => import("@/pages/LibraryPage")) },

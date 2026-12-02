@@ -27,6 +27,7 @@ PWA de inglês com interface em português: regras de gramática, exercícios, j
 | 🐦 **Mika** | Personagem VRM 3D que puxa assunto e corrige seu texto ao vivo. |
 | 🧠 **Revisão espaçada** | Cartões agendados com FSRS. |
 | 🤖 **Tutor de IA no navegador** | Prompt API do Chrome ou WebLLM (WebGPU). Nada de chave no cliente. |
+| 📖 **Histórias interativas** | Escolhas mudam o final e mostram o efeito de cada frase no tom da conversa. |
 | 📴 **Offline e instalável** | PWA com service worker. |
 
 ## 📸 Telas

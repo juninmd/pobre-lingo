@@ -38,6 +38,7 @@ export const NAV_TABS: NavTab[] = [
 			"/fluency",
 			"/pronunciation",
 			"/tracks",
+			"/stories",
 			"/checkpoints",
 			"/library",
 			"/listening-lab",

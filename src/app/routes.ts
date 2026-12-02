@@ -17,6 +17,10 @@ export const pageRoutes = [
 		Component: page(() => import("@/pages/DictionaryPage")),
 	},
 	{
+		path: "content",
+		Component: page(() => import("@/pages/ContentShelfPage")),
+	},
+	{
 		path: "reading/:readerId",
 		Component: page(() => import("@/pages/ReadingViewPage")),
 	},

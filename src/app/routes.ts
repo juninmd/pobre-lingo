@@ -89,6 +89,7 @@ export const pageRoutes = [
 		path: "vocabulary",
 		Component: page(() => import("@/pages/VocabularyVaultPage")),
 	},
+	{ path: "word-test", Component: page(() => import("@/pages/WordTestPage")) },
 	{ path: "fluency", Component: page(() => import("@/pages/FluencyPage")) },
 	{ path: "writing", Component: page(() => import("@/pages/WritingPage")) },
 	{

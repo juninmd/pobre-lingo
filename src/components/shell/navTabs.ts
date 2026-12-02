@@ -34,6 +34,7 @@ export const NAV_TABS: NavTab[] = [
 			"/course",
 			"/reading",
 			"/vocabulary",
+			"/word-test",
 			"/writing",
 			"/fluency",
 			"/pronunciation",

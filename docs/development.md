@@ -78,6 +78,12 @@ Conteúdo curto versionado no Postgres. O app nunca depende da API para abrir a 
 - Cliente: `src/lib/contentPacks/` (cliente HTTP, cache em `pobrelingo_content_cache`, merge bundle → cache → servidor) e `useContentShelf`. Tela em `/content`.
 - `server/content.mjs` concentra o contrato (`CONTENT_KINDS`, `CONTENT_LEVELS`, validação e `parseSince`).
 
+## Integração das features novas
+
+- XP: aula de conversa (+25), teste de vocabulário (+25) e histórias (+30/+15) chamam `GamificationContext.addXp`, que grava no livro-caixa da liga (`pobrelingo_league_xp`). Nada de XP paralelo.
+- Relatório da aula: o radar de quatro eixos usa o `RadarChart` do `@juninmd/sonido` (>= 2.44), com tabela acessível do design system.
+- Plano do dia (`DailyPlanCard`, na Hoje): lê o último resultado de cada feature do armazenamento local e aponta para `/coach`, `/stories`, `/content` e `/word-test`, com o resumo da liga no rodapé.
+
 ## Progress sync API
 
 Opt-in, from Settings > Sincronização na nuvem. The browser keeps working offline; sync only moves the same snapshot that the file backup uses (`collectBackupData`).

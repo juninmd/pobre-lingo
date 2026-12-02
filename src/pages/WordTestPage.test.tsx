@@ -4,6 +4,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { WordQuestion } from "@/lib/vocabTest/sampler";
 import WordTestPage from "@/pages/WordTestPage";
 
+const addXp = vi.hoisted(() => vi.fn());
+vi.mock("@/contexts/GamificationContext", () => ({
+	useGamification: () => ({ addXp }),
+}));
+
 const questions: WordQuestion[] = [
 	{
 		word: {
@@ -57,6 +62,7 @@ const answerAll = (correct = true) => {
 describe("Teste de vocabulário", () => {
 	beforeEach(() => {
 		window.localStorage.clear();
+		addXp.mockReset();
 	});
 
 	it("explica o teste antes de começar", () => {
@@ -81,6 +87,8 @@ describe("Teste de vocabulário", () => {
 		expect(screen.getByText("2.000")).toBeVisible();
 		expect(screen.getByText(/de 2 acertos/)).toBeVisible();
 		expect(screen.getByText("A1")).toBeVisible();
+		expect(screen.getByText("+25 XP")).toBeVisible();
+		expect(addXp).toHaveBeenCalledWith(25);
 		const saved = window.localStorage.getItem("pobrelingo_vocab_estimate");
 		expect(saved).toContain('"estimate":2000');
 	});

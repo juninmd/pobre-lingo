@@ -1,6 +1,7 @@
 import { PageContainer } from "@/components/common/PageContainer";
 import { SEO } from "@/components/common/SEO";
 import { ContinueLearningCard } from "@/components/dashboard/ContinueLearningCard";
+import { DailyPlanCard } from "@/components/dashboard/DailyPlanCard";
 import { DashboardStats } from "@/components/dashboard/DashboardStats";
 import { RightColumnWidgets } from "@/components/dashboard/RightColumnWidgets";
 import { MascotGreeting } from "@/components/mascot/MascotGreeting";
@@ -25,6 +26,7 @@ export default function DashboardPage() {
 			<MascotGreeting />
 			<ContinueLearningCard />
 			<DashboardStats />
+			<DailyPlanCard />
 
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
 				<div className="min-w-0 space-y-6 lg:col-span-2">

@@ -2,6 +2,7 @@ import { BookmarkPlus, Check, RefreshCw, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CefrBadge } from "@/components/common/CefrBadge";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -16,6 +17,8 @@ type WordTestResultProps = {
 	estimate: VocabEstimate;
 	/** Vazio quando o resultado vem do histórico, sem as respostas da sessão. */
 	answers?: TestAnswer[];
+	/** XP ganho nesta sessão (não aparece no histórico). */
+	xp?: number;
 	onRetry: () => void;
 };
 
@@ -24,6 +27,7 @@ const number = (value: number) => value.toLocaleString("pt-BR");
 export function WordTestResult({
 	estimate,
 	answers = [],
+	xp,
 	onRetry,
 }: WordTestResultProps) {
 	const { markKnown } = useKnownWords();
@@ -67,6 +71,9 @@ export function WordTestResult({
 					</p>
 					<div className="flex items-center justify-center gap-2 pt-1">
 						<CefrBadge level={estimate.level} />
+						{xp !== undefined && (
+							<Badge tone="success">+{xp} XP</Badge>
+						)}
 						{answers.length > 0 && (
 							<span className="text-xs text-muted-foreground">
 								{answers.filter((answer) => answer.correct).length} de{" "}

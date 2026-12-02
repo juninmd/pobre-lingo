@@ -1,6 +1,6 @@
+import { RadarChart } from "@juninmd/sonido";
 import { BarChart3 } from "lucide-react";
 import { ScoreRing } from "@/components/coach/ScoreRing";
-import { SkillRadar } from "@/components/coach/SkillRadar";
 import { CefrBadge } from "@/components/common/CefrBadge";
 import { Progress } from "@/components/ui/progress";
 import type { CoachReport } from "@/lib/coach/types";
@@ -39,12 +39,15 @@ export function ReportHeader({ report }: { report: CoachReport }) {
 						</p>
 					</div>
 				</div>
-				<SkillRadar
-					size={220}
+				<RadarChart
+					size={240}
+					max={100}
+					showValues
+					className="[&>svg]:overflow-visible [&_.sn-radar__label]:fill-foreground"
 					label={`Notas da aula em quatro eixos: ${AXES.map(
 						(axis) => `${axis.label} ${report.scores[axis.key]}`,
 					).join(", ")}`}
-					points={AXES.map((axis) => ({
+					data={AXES.map((axis) => ({
 						label: axis.label,
 						value: report.scores[axis.key],
 					}))}

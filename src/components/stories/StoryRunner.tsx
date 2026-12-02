@@ -4,7 +4,7 @@ import { StoryEndingCard } from "@/components/stories/StoryEndingCard";
 import { StoryTranscript } from "@/components/stories/StoryTranscript";
 import { Card, CardContent } from "@/components/ui/card";
 import { useGamification } from "@/contexts/GamificationContext";
-import { discoverEnding } from "@/lib/stories/discovered";
+import { discoverEnding, discoveredFor } from "@/lib/stories/discovered";
 import {
 	choose,
 	currentNode,
@@ -17,6 +17,7 @@ import type { Story } from "@/lib/stories/types";
 
 const XP_GOOD = 30;
 const XP_LEARNING = 15;
+const XP_REPEAT = 5;
 
 export function StoryRunner({ story }: { story: Story }) {
 	const [run, setRun] = useState<StoryRun>(() => startRun(story));
@@ -27,10 +28,12 @@ export function StoryRunner({ story }: { story: Story }) {
 
 	useEffect(() => {
 		if (!ending) return;
+		// Farmar o mesmo final não pode inflar a liga: repetição vale menos.
+		const firstTime = !discoveredFor(story.id).includes(run.currentId);
 		discoverEnding(story.id, run.currentId);
 		if (rewarded.current) return;
 		rewarded.current = true;
-		addXp(ending.good ? XP_GOOD : XP_LEARNING);
+		addXp(firstTime ? (ending.good ? XP_GOOD : XP_LEARNING) : XP_REPEAT);
 	}, [ending, story.id, run.currentId, addXp]);
 
 	const pick = (choiceId: string) => {

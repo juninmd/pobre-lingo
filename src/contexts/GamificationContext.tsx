@@ -10,6 +10,7 @@ import {
 import { useNotifications } from "@/contexts/NotificationContext";
 import { usePersistentState } from "@/hooks/usePersistentState";
 import { ACHIEVEMENTS_LIST, AUTO_UNLOCK_RULES } from "@/lib/achievementsData";
+import { addWeeklyXp } from "@/lib/league/xpLedger";
 import { isNonNegativeNumber, isStringArray } from "@/lib/storageGuards";
 import { readStreak, recordStreakActivity } from "@/lib/streak";
 
@@ -146,7 +147,11 @@ export function GamificationProvider({
 	}, [addGem]);
 
 	const addXp = useCallback(
-		(amount: number) => setXp((prev) => prev + amount),
+		(amount: number) => {
+			setXp((prev) => prev + amount);
+			// A liga semanal lê daqui: todo XP do app entra na semana atual.
+			addWeeklyXp(amount);
+		},
 		[setXp],
 	);
 

@@ -69,6 +69,7 @@ export const pageRoutes = [
 		path: "achievements",
 		Component: page(() => import("@/pages/AchievementsPage")),
 	},
+	{ path: "league", Component: page(() => import("@/pages/LeaguePage")) },
 	{ path: "settings", Component: page(() => import("@/pages/SettingsPage")) },
 	{ path: "rules", Component: page(() => import("@/pages/rules/RulesPage")) },
 	{

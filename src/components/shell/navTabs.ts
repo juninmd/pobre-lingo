@@ -63,6 +63,7 @@ export const NAV_TABS: NavTab[] = [
 			"/me",
 			"/progress",
 			"/achievements",
+			"/league",
 			"/proficiency",
 			"/settings",
 		],

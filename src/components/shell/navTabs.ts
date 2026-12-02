@@ -43,6 +43,7 @@ export const NAV_TABS: NavTab[] = [
 			"/listening-lab",
 			"/rules",
 			"/dictionary",
+			"/content",
 			"/notebook",
 			"/quiz",
 		],

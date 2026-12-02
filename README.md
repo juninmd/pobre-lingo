@@ -28,6 +28,7 @@ PWA de inglês com interface em português: regras de gramática, exercícios, j
 | 🧠 **Revisão espaçada** | Cartões agendados com FSRS. |
 | 🤖 **Tutor de IA no navegador** | Prompt API do Chrome ou WebLLM (WebGPU). Nada de chave no cliente. |
 | 🎧 **Aula de conversa** | Situações reais com tutor IA e relatório de erros, vocabulário e próximos passos. Funciona sem IA e sem conta. |
+| 📚 **Prateleira** | Dicas curtas de falsos amigos, combinações e pronúncia, atualizadas pelo servidor sem novo deploy. |
 | 📴 **Offline e instalável** | PWA com service worker. |
 
 ## 📸 Telas

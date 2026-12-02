@@ -1,0 +1,366 @@
+{
+	"version": 1,
+	"items": [
+		{
+			"id": "ff-actually",
+			"kind": "false-friend",
+			"level": "B1",
+			"title": "actually ≠ atualmente",
+			"body": {
+				"pt": "Atualmente é currently. Actually quer dizer na verdade, de fato.",
+				"en": "I actually liked the film.",
+				"examples": [
+					"Actually, I don't agree with that.",
+					"I currently live in São Paulo."
+				]
+			}
+		},
+		{
+			"id": "ff-pretend",
+			"kind": "false-friend",
+			"level": "B1",
+			"title": "pretend ≠ pretender",
+			"body": {
+				"pt": "Pretender (ter a intenção) é intend. Pretend é fingir.",
+				"en": "She pretended not to see me.",
+				"examples": [
+					"I intend to study abroad next year.",
+					"Don't pretend you forgot."
+				]
+			}
+		},
+		{
+			"id": "ff-expect",
+			"kind": "false-friend",
+			"level": "A2",
+			"title": "expect ≠ esperar (aguardar)",
+			"body": {
+				"pt": "Esperar alguém é wait for. Expect é prever ou achar que algo vai acontecer.",
+				"en": "I expect the meeting to end at six.",
+				"examples": ["I'm waiting for the bus.", "We expect rain tomorrow."]
+			}
+		},
+		{
+			"id": "ff-realize",
+			"kind": "false-friend",
+			"level": "B1",
+			"title": "realize ≠ realizar",
+			"body": {
+				"pt": "Realizar um projeto é carry out. Realize é perceber, dar-se conta.",
+				"en": "I realized I had forgotten my keys.",
+				"examples": [
+					"We carried out the plan in two weeks.",
+					"I didn't realize it was so late."
+				]
+			}
+		},
+		{
+			"id": "ff-library",
+			"kind": "false-friend",
+			"level": "A2",
+			"title": "library ≠ livraria",
+			"body": {
+				"pt": "Livraria é bookstore. Library é biblioteca.",
+				"en": "I borrowed the book from the library.",
+				"examples": ["I bought it at a bookstore downtown.", "The library closes at nine."]
+			}
+		},
+		{
+			"id": "ff-parents",
+			"kind": "false-friend",
+			"level": "A1",
+			"title": "parents ≠ parentes",
+			"body": {
+				"pt": "Parentes (família em geral) são relatives. Parents são os pais.",
+				"en": "My parents live in Minas Gerais.",
+				"examples": ["My relatives came for lunch.", "Her parents are teachers."]
+			}
+		},
+		{
+			"id": "ff-push-pull",
+			"kind": "false-friend",
+			"level": "A2",
+			"title": "push ≠ puxar",
+			"body": {
+				"pt": "Push é empurrar; pull é puxar. A porta pode enganar.",
+				"en": "Push the door to open. Pull to close.",
+				"examples": ["Pull the handle, not the sign.", "Push the button twice."]
+			}
+		},
+		{
+			"id": "ff-balcony",
+			"kind": "false-friend",
+			"level": "A2",
+			"title": "balcony ≠ balcão",
+			"body": {
+				"pt": "Balcão de loja é counter. Balcony é a varanda do apartamento.",
+				"en": "We had coffee on the balcony.",
+				"examples": ["Please pay at the counter.", "The apartment has a small balcony."]
+			}
+		},
+		{
+			"id": "coll-take-a-decision",
+			"kind": "collocation",
+			"level": "B1",
+			"title": "make ou take? Decisão é make",
+			"body": {
+				"pt": "A combinação é make a decision. Take a decision soa estranho no inglês americano.",
+				"en": "We made a decision after lunch.",
+				"examples": ["She made a mistake.", "They took a break at noon."]
+			}
+		},
+		{
+			"id": "coll-do-the-dishes",
+			"kind": "collocation",
+			"level": "A2",
+			"title": "do the dishes, not make",
+			"body": {
+				"pt": "Tarefas domésticas e obrigações usam do: do the dishes, do the laundry.",
+				"en": "I do the dishes every night.",
+				"examples": ["Can you do the laundry today?", "I need to do my homework."]
+			}
+		},
+		{
+			"id": "coll-make-progress",
+			"kind": "collocation",
+			"level": "B1",
+			"title": "progresso se makes",
+			"body": {
+				"pt": "A combinação é make progress, não do progress.",
+				"en": "You're making great progress in English.",
+				"examples": ["We made progress on the project.", "She made an effort to speak."]
+			}
+		},
+		{
+			"id": "coll-high-price",
+			"kind": "collocation",
+			"level": "A2",
+			"title": "preço é high, não expensive price",
+			"body": {
+				"pt": "Diga high price ou expensive item. O item é expensive; o preço é high.",
+				"en": "The price is too high for this neighborhood.",
+				"examples": ["That watch is expensive.", "Rents are high downtown."]
+			}
+		},
+		{
+			"id": "coll-heavy-rain",
+			"kind": "collocation",
+			"level": "A2",
+			"title": "chuva forte é heavy rain",
+			"body": {
+				"pt": "Strong rain não existe: a combinação é heavy rain.",
+				"en": "We had heavy rain all weekend.",
+				"examples": ["There was heavy traffic this morning.", "He's a heavy sleeper."]
+			}
+		},
+		{
+			"id": "coll-catch-a-cold",
+			"kind": "collocation",
+			"level": "B1",
+			"title": "pegar um resfriado é catch a cold",
+			"body": {
+				"pt": "Não é get a cold: a combinação é catch a cold.",
+				"en": "I caught a cold after the trip.",
+				"examples": ["She caught the flu last winter.", "Take an umbrella or you'll catch a cold."]
+			}
+		},
+		{
+			"id": "conn-however",
+			"kind": "connector",
+			"level": "B1",
+			"title": "however: contraste em registro formal",
+			"body": {
+				"pt": "However abre uma frase com contraste e vírgula. Em conversa, but resolve.",
+				"en": "The plan is good. However, it costs too much.",
+				"examples": ["However, we still need approval.", "It's cheap; however, it's slow."]
+			}
+		},
+		{
+			"id": "conn-although",
+			"kind": "connector",
+			"level": "B1",
+			"title": "although + frase inteira",
+			"body": {
+				"pt": "Although pede sujeito e verbo: although it rained, não although the rain.",
+				"en": "Although it rained, we went out.",
+				"examples": ["Although she was tired, she finished.", "He came, although he was late."]
+			}
+		},
+		{
+			"id": "conn-despite",
+			"kind": "connector",
+			"level": "B2",
+			"title": "despite + substantivo ou -ing",
+			"body": {
+				"pt": "Despite não aceita frase com verbo conjugado: despite the rain / despite raining.",
+				"en": "Despite the delay, we arrived on time.",
+				"examples": ["Despite working hard, he missed the deadline.", "Despite the price, it sold out."]
+			}
+		},
+		{
+			"id": "conn-whereas",
+			"kind": "connector",
+			"level": "B2",
+			"title": "whereas compara dois lados",
+			"body": {
+				"pt": "Whereas junta duas ideias opostas na mesma frase, como enquanto.",
+				"en": "I prefer coffee, whereas my wife prefers tea.",
+				"examples": ["The north is cold, whereas the south is warm.", "He saves; whereas she spends."]
+			}
+		},
+		{
+			"id": "conn-on-the-other-hand",
+			"kind": "connector",
+			"level": "B2",
+			"title": "on the other hand: o outro lado",
+			"body": {
+				"pt": "Use para apresentar o contraponto de um argumento, não para listar itens.",
+				"en": "Remote work saves time. On the other hand, it can isolate people.",
+				"examples": ["On the other hand, the cost is lower.", "There's a downside, on the other hand."]
+			}
+		},
+		{
+			"id": "idiom-under-the-weather",
+			"kind": "idiom",
+			"level": "B1",
+			"title": "under the weather",
+			"body": {
+				"pt": "Sentir-se mal, meio doente. Não é sobre clima.",
+				"en": "I'm a bit under the weather today.",
+				"examples": ["She stayed home because she was under the weather."]
+			}
+		},
+		{
+			"id": "idiom-piece-of-cake",
+			"kind": "idiom",
+			"level": "A2",
+			"title": "a piece of cake",
+			"body": {
+				"pt": "Algo muito fácil. Equivale a moleza.",
+				"en": "The test was a piece of cake.",
+				"examples": ["Don't worry, it's a piece of cake."]
+			}
+		},
+		{
+			"id": "idiom-break-the-ice",
+			"kind": "idiom",
+			"level": "B1",
+			"title": "break the ice",
+			"body": {
+				"pt": "Quebrar o gelo numa conversa ou reunião.",
+				"en": "He told a joke to break the ice.",
+				"examples": ["A quick game can break the ice at the start."]
+			}
+		},
+		{
+			"id": "idiom-on-the-same-page",
+			"kind": "idiom",
+			"level": "B2",
+			"title": "on the same page",
+			"body": {
+				"pt": "Estar alinhado, com o mesmo entendimento.",
+				"en": "Let's make sure we're on the same page.",
+				"examples": ["The team is on the same page about the deadline."]
+			}
+		},
+		{
+			"id": "idiom-call-it-a-day",
+			"kind": "idiom",
+			"level": "B2",
+			"title": "call it a day",
+			"body": {
+				"pt": "Encerrar o trabalho por hoje.",
+				"en": "It's late. Let's call it a day.",
+				"examples": ["We finished the report and called it a day."]
+			}
+		},
+		{
+			"id": "pron-th",
+			"kind": "pronunciation",
+			"level": "A2",
+			"title": "th: língua entre os dentes",
+			"body": {
+				"pt": "Em think e this, a ponta da língua toca os dentes de cima. Sem isso, sai t ou d.",
+				"en": "Think, three, this, that.",
+				"examples": ["I think this is the third one.", "That's the thing."]
+			}
+		},
+		{
+			"id": "pron-ed-endings",
+			"kind": "pronunciation",
+			"level": "B1",
+			"title": "os três sons de -ed",
+			"body": {
+				"pt": "Depois de t/d, soa -id (wanted). Depois de p/k/f/s, soa -t (worked). O resto soa -d (played).",
+				"en": "wanted, worked, played",
+				"examples": ["I wanted to help.", "We worked all day.", "They played outside."]
+			}
+		},
+		{
+			"id": "pron-s-endings",
+			"kind": "pronunciation",
+			"level": "A2",
+			"title": "plural em -s: /s/, /z/ e /ɪz/",
+			"body": {
+				"pt": "Cats soa /s/, dogs soa /z/, buses soa /ɪz/. O plural não é sempre igual.",
+				"en": "cats, dogs, buses",
+				"examples": ["Three cats and two dogs.", "The buses are late."]
+			}
+		},
+		{
+			"id": "pron-word-stress",
+			"kind": "pronunciation",
+			"level": "B1",
+			"title": "a sílaba tônica muda o sentido",
+			"body": {
+				"pt": "PREsent (presente) x preSENT (presentear); REcord x reCORD. O substantivo costuma ter a força no começo.",
+				"en": "PREsent, preSENT",
+				"examples": ["I bought a present.", "They will present the results."]
+			}
+		},
+		{
+			"id": "biz-follow-up",
+			"kind": "business",
+			"level": "B1",
+			"title": "follow up: retomar um assunto",
+			"body": {
+				"pt": "I'm following up on my email = estou retomando o e-mail que enviei.",
+				"en": "I'm following up on the proposal I sent.",
+				"examples": ["I'll follow up with the client tomorrow.", "Thanks for following up."]
+			}
+		},
+		{
+			"id": "biz-circle-back",
+			"kind": "business",
+			"level": "B2",
+			"title": "circle back: voltar ao assunto depois",
+			"body": {
+				"pt": "Muito comum em reunião: deixar um tópico para depois.",
+				"en": "Let's circle back to the budget at the end.",
+				"examples": ["We can circle back on that next week.", "Let's circle back after lunch."]
+			}
+		},
+		{
+			"id": "biz-on-track",
+			"kind": "business",
+			"level": "B1",
+			"title": "on track: dentro do prazo",
+			"body": {
+				"pt": "We are on track = estamos no caminho certo, dentro do prazo.",
+				"en": "The project is on track for Friday.",
+				"examples": ["Are we still on track?", "We're slightly behind schedule."]
+			}
+		},
+		{
+			"id": "biz-touch-base",
+			"kind": "business",
+			"level": "B2",
+			"title": "touch base: dar um alô rápido",
+			"body": {
+				"pt": "Touch base with someone = falar rapidamente para alinhar.",
+				"en": "I'll touch base with her before the call.",
+				"examples": ["Let's touch base on Monday.", "I just wanted to touch base."]
+			}
+		}
+	]
+}

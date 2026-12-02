@@ -61,6 +61,16 @@ PWA icons: `node scripts/generate-pwa-icons.mjs` regenerates the PNGs in `public
 
 CI (`.github/workflows/verify.yml`, triggers on `master`, but its job is switched off with `if: false`): `pnpm install --frozen-lockfile`, `pnpm exec tsc --noEmit`, `pnpm exec biome lint src/`, `pnpm run build`, `pnpm run test:run`. It does not run e2e.
 
+## Content API
+
+Conteúdo curto versionado no Postgres. O app nunca depende da API para abrir a prateleira: o pacote inicial está em `content/starter-pack.json` e entra no bundle.
+
+- Tabela `content_items` (id, kind, level, title, body jsonb, version, updated_at) criada por `createContentStore().init()`.
+- `GET /v1/content?since=N` devolve `{ version, items }` com só o que mudou; `since` inválido dá 400. Público, sem login, com limite por IP.
+- Publicar: `DATABASE_URL=... node server/seedContent.mjs` (lê o JSON, valida e grava uma versão nova).
+- Cliente: `src/lib/contentPacks/` (cliente HTTP, cache em `pobrelingo_content_cache`, merge bundle → cache → servidor) e `useContentShelf`. Tela em `/content`.
+- `server/content.mjs` concentra o contrato (`CONTENT_KINDS`, `CONTENT_LEVELS`, validação e `parseSince`).
+
 ## Progress sync API
 
 Opt-in, from Settings > Sincronização na nuvem. The browser keeps working offline; sync only moves the same snapshot that the file backup uses (`collectBackupData`).

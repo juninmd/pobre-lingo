@@ -9,6 +9,7 @@ import {
 	Gamepad2,
 	GraduationCap,
 	Headphones,
+	Library,
 	LibraryBig,
 	ListChecks,
 	type LucideIcon,
@@ -75,6 +76,7 @@ export const navGroups: NavigationGroup[] = [
 		items: [
 			{ href: "/rules", label: "Regras", icon: BookOpen },
 			{ href: "/dictionary", label: "Dicionário", icon: BookA },
+			{ href: "/content", label: "Prateleira", icon: Library },
 			{ href: "/notebook", label: "Caderninho", icon: BookMarked },
 		],
 	},

@@ -1,4 +1,5 @@
 import { createChatRoutes } from "./chatRoutes.mjs";
+import { createContentRoutes } from "./contentRoutes.mjs";
 import { createRateLimiter } from "./rateLimit.mjs";
 import {
 	hashSyncKey,
@@ -36,6 +37,7 @@ async function readJson(req, maxBytes = MAX_BODY_BYTES) {
 export function createApp({
 	store,
 	chat,
+	content,
 	allowedOrigin = "*",
 	rateLimit = 120,
 	trustedProxyHops = 1,
@@ -54,6 +56,13 @@ export function createApp({
 		cors,
 		send,
 		readJson,
+		trustedProxyHops,
+	});
+
+	const contentRoutes = createContentRoutes({
+		content,
+		cors,
+		send,
 		trustedProxyHops,
 	});
 
@@ -99,6 +108,7 @@ export function createApp({
 				return send(res, 200, { ok: true });
 			}
 			if (await chatRoutes(req, res, pathname)) return;
+			if (await contentRoutes(req, res, pathname)) return;
 			if (pathname !== "/v1/progress") {
 				return send(res, 404, { error: "not_found" }, cors);
 			}

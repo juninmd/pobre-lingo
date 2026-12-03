@@ -1,4 +1,4 @@
-import { BookOpen, CheckCircle2, Clock, Globe2 } from "lucide-react";
+import { BookOpen, CheckCircle2, Clock, Globe2, Newspaper } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CefrBadge } from "@/components/common/CefrBadge";
@@ -30,10 +30,18 @@ export default function ReadingPage() {
 				icon={BookOpen}
 				iconClassName="text-brand-aqua"
 			>
-				<Badge variant="secondary" className="gap-1">
-					<CheckCircle2 className="h-3 w-3" />
-					{doneCount}/{gradedReaders.length} lidos
-				</Badge>
+				<div className="flex flex-wrap items-center gap-2">
+					<Badge variant="secondary" className="gap-1">
+						<CheckCircle2 className="h-3 w-3" />
+						{doneCount}/{gradedReaders.length} lidos
+					</Badge>
+					<Button asChild size="sm" variant="outline" className="gap-1.5">
+						<Link to="/articles">
+							<Newspaper className="h-3.5 w-3.5" aria-hidden="true" />
+							Artigos de não ficção
+						</Link>
+					</Button>
+				</div>
 			</PageHeader>
 
 			<div className="flex flex-wrap gap-2 mb-5">

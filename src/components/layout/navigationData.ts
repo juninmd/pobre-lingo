@@ -19,6 +19,7 @@ import {
 	Map as MapIcon,
 	MessageCircleHeart,
 	MessagesSquare,
+	Newspaper,
 	SearchX,
 	Settings,
 	TrendingUp,
@@ -48,6 +49,7 @@ export const navGroups: NavigationGroup[] = [
 		title: "Habilidades",
 		items: [
 			{ href: "/reading", label: "Leitura e escuta", icon: BookOpen },
+			{ href: "/articles", label: "Artigos", icon: Newspaper },
 			{ href: "/vocabulary", label: "Vocabulário", icon: BookA },
 			{ href: "/word-test", label: "Teste de vocabulário", icon: Gauge },
 			{ href: "/writing", label: "Escrita e ditado", icon: FileText },

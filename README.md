@@ -24,7 +24,7 @@ PWA de inglês com interface em português: regras de gramática, exercícios, j
 |---|---|
 | 🧭 **Quatro abas** | Hoje, Aprender, Jogar e Eu. Barra inferior no celular, trilho lateral no desktop, busca com <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>. |
 | 🎡 **Roda de Palavras** | Arraste pelas letras e ache todas as palavras do tema. |
-| 🐦 **Mika** | Personagem VRM 3D que puxa assunto e corrige seu texto ao vivo. |
+| 🐦 **Mika** | Personagem VRM 3D com IA local que puxa assunto e corrige seu texto ao vivo. |
 | 🧠 **Revisão espaçada** | Cartões agendados com FSRS. |
 | 🤖 **Tutor de IA no navegador** | Prompt API do Chrome ou WebLLM (WebGPU). Nada de chave no cliente. |
 | 🎧 **Aula de conversa** | Situações reais com tutor IA e relatório de erros, vocabulário e próximos passos. Funciona sem IA e sem conta. |

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { clientAddress } from "./chatRoutes.mjs";
+import { clientAddress } from "./clientAddress.mjs";
 
 const req = (xff, remote = "10.0.0.1") => ({
 	headers: xff === undefined ? {} : { "x-forwarded-for": xff },

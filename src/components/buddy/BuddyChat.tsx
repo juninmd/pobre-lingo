@@ -5,13 +5,15 @@ import { Input } from "@/components/ui/input";
 import type { BuddyStatus } from "@/hooks/useBuddyChat";
 import { useLiveCorrection } from "@/hooks/useLiveCorrection";
 import { useSpeechInput } from "@/hooks/useSpeechInput";
-import type { BuddyMessage } from "@/lib/buddy/api";
+import type { BuddyMessage } from "@/lib/buddy/types";
 import { cn } from "@/lib/utils";
 import { CorrectionHint } from "./CorrectionHint";
 
 type Props = {
 	messages: BuddyMessage[];
 	status: BuddyStatus;
+	loading: boolean;
+	progress: number;
 	muted: boolean;
 	onToggleMute: () => void;
 	onSend: (text: string) => void;
@@ -21,6 +23,8 @@ type Props = {
 export function BuddyChat({
 	messages,
 	status,
+	loading,
+	progress,
 	muted,
 	onToggleMute,
 	onSend,
@@ -28,13 +32,15 @@ export function BuddyChat({
 }: Props) {
 	const [draft, setDraft] = useState("");
 	const endRef = useRef<HTMLDivElement>(null);
+	const messageCount = messages.length;
 	const locked = status === "thinking" || status === "ended";
 	const live = useLiveCorrection(draft, !locked);
 	const mic = useSpeechInput(setDraft);
 
 	useEffect(() => {
+		if (messageCount === 0) return;
 		endRef.current?.scrollIntoView?.({ block: "end" });
-	}, [messages.length, status]);
+	}, [messageCount]);
 
 	const submit = (event: FormEvent) => {
 		event.preventDefault();
@@ -63,12 +69,30 @@ export function BuddyChat({
 						{message.content}
 					</p>
 				))}
-				{status === "thinking" && (
+				{status === "thinking" && !loading && (
 					<p className="text-sm text-muted-foreground">Mika está digitando…</p>
+				)}
+				{status === "thinking" && loading && (
+					<div
+						role="status"
+						className="space-y-1 text-sm text-muted-foreground"
+					>
+						<p>
+							Preparando a IA local (primeira vez baixa o modelo)…{" "}
+							{Math.round(progress * 100)}%
+						</p>
+						<progress
+							value={Math.round(progress * 100)}
+							max={100}
+							aria-label="Download da IA local"
+							className="h-1.5 w-full"
+						/>
+					</div>
 				)}
 				{status === "error" && (
 					<p role="alert" className="text-sm text-destructive">
-						Não consegui falar com a Mika agora. Tente de novo em instantes.
+						A IA local não está disponível neste navegador. Use Chrome/Edge
+						atualizado com a IA embutida ou WebGPU.
 					</p>
 				)}
 				<div ref={endRef} />

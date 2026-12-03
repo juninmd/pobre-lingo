@@ -41,6 +41,9 @@ export function CoachRunner({ scenario, level }: CoachRunnerProps) {
 				answered={coach.answered}
 				limit={coach.limit}
 				startedAtMs={coach.startedAtMs}
+				loading={coach.phase === "thinking" && coach.aiPhase === "loading"}
+				progress={coach.aiProgress}
+				aiLabel={coach.aiLabel}
 				onSend={coach.send}
 				onFinish={openReport}
 			/>

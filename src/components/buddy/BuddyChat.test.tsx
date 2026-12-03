@@ -7,6 +7,8 @@ const base = {
 		{ role: "assistant" as const, content: "Hi! What did you eat today?" },
 	],
 	status: "idle" as const,
+	loading: false,
+	progress: 0,
 	muted: false,
 	onToggleMute: vi.fn(),
 	onSend: vi.fn(),
@@ -16,16 +18,6 @@ const base = {
 describe("BuddyChat", () => {
 	beforeEach(() => {
 		vi.useFakeTimers();
-		vi.stubGlobal(
-			"fetch",
-			vi.fn(async () => ({
-				ok: true,
-				json: async () => ({
-					corrected: "I like apples.",
-					note: "Faltou o s.",
-				}),
-			})),
-		);
 	});
 	afterEach(() => {
 		vi.useRealTimers();
@@ -35,13 +27,13 @@ describe("BuddyChat", () => {
 	it("mostra a correção em tempo real e aplica no campo", async () => {
 		render(<BuddyChat {...base} />);
 		const input = screen.getByLabelText("Sua mensagem em inglês");
-		fireEvent.change(input, { target: { value: "I like apple." } });
+		fireEvent.change(input, { target: { value: "I have 30 years." } });
 		await act(async () => {
-			await vi.advanceTimersByTimeAsync(800);
+			await vi.advanceTimersByTimeAsync(400);
 		});
-		expect(screen.getByText("Faltou o s.")).toBeTruthy();
+		expect(screen.getByText(/Idade em inglês/)).toBeTruthy();
 		fireEvent.click(screen.getByRole("button", { name: /Aplicar/ }));
-		expect((input as HTMLInputElement).value).toBe("I like apples.");
+		expect((input as HTMLInputElement).value).toBe("I am 30 years old.");
 	});
 
 	it("envia a mensagem e limpa o campo", () => {

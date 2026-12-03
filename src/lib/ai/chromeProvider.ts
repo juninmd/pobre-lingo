@@ -53,10 +53,11 @@ export async function chromeAiStatus(): Promise<ProviderStatus> {
 }
 
 const DISPOSED_MESSAGE = "O tutor foi encerrado antes de carregar o modelo.";
+/** Chromium sem o componente do Gemini Nano devolve um stub que ecoa o prompt. */
+const ECHO_MARKER = "On-device model is not available";
 
 export function createChromeProvider(): AiProvider {
 	let session: PromptSession | null = null;
-	let sentCount = 0;
 	let disposed = false;
 
 	return {
@@ -83,24 +84,22 @@ export function createChromeProvider(): AiProvider {
 				throw new Error(DISPOSED_MESSAGE);
 			}
 			session = created;
-			sentCount = 0;
 		},
 		async reply(history: ChatMessage[], onText?: (text: string) => void) {
 			if (!session) throw new Error("Modelo não carregado.");
-			// A sessão guarda o contexto: envia só as mensagens novas do aluno.
-			const pending = history
-				.slice(sentCount)
-				.filter((message) => message.role === "user")
-				.map((message) => message.content)
-				.join("\n");
+			// A sessão guarda o contexto: envia só a última mensagem do aluno.
+			const pending =
+				[...history].reverse().find((message) => message.role === "user")
+					?.content ?? "";
 			let text = "";
 			for await (const chunk of session.promptStreaming(pending)) {
 				// Versões antigas mandavam o texto acumulado; as novas, só o trecho.
 				text = chunk.startsWith(text) ? chunk : text + chunk;
 				onText?.(text);
 			}
-			// Só avança após o sucesso: num turno falho a mensagem é reenviada.
-			sentCount = history.length + 1;
+			if (text.includes(ECHO_MARKER)) {
+				throw new Error("O Chrome não tem o modelo local instalado.");
+			}
 			return text;
 		},
 		dispose() {

@@ -1,4 +1,3 @@
-import { createChatRoutes } from "./chatRoutes.mjs";
 import { createContentRoutes } from "./contentRoutes.mjs";
 import { createRateLimiter } from "./rateLimit.mjs";
 import {
@@ -36,7 +35,6 @@ async function readJson(req, maxBytes = MAX_BODY_BYTES) {
 /** Handler HTTP sem framework; o store é injetado (Postgres em produção). */
 export function createApp({
 	store,
-	chat,
 	content,
 	allowedOrigin = "*",
 	rateLimit = 120,
@@ -50,14 +48,6 @@ export function createApp({
 		"Access-Control-Max-Age": "86400",
 		Vary: "Origin",
 	};
-
-	const chatRoutes = createChatRoutes({
-		chat,
-		cors,
-		send,
-		readJson,
-		trustedProxyHops,
-	});
 
 	const contentRoutes = createContentRoutes({
 		content,
@@ -107,7 +97,6 @@ export function createApp({
 				await store.ping();
 				return send(res, 200, { ok: true });
 			}
-			if (await chatRoutes(req, res, pathname)) return;
 			if (await contentRoutes(req, res, pathname)) return;
 			if (pathname !== "/v1/progress") {
 				return send(res, 404, { error: "not_found" }, cors);

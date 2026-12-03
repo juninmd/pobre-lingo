@@ -1,35 +1,49 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useBrowserAi } from "@/hooks/useBrowserAi";
+import { buildCoachPrompt } from "@/lib/ai/coachPrompt";
 import type { CEFRLevel } from "@/lib/cefr";
 import { analyzeSession } from "@/lib/coach/analyze";
 import { coachTurnLimit, scriptedReply } from "@/lib/coach/scripted";
-import { COACH_AI_AVAILABLE, chatWithCoach } from "@/lib/coach/serverChat";
 import { newSessionId, saveSession } from "@/lib/coach/sessionStore";
 import type { CoachScenario, CoachSession, CoachTurn } from "@/lib/coach/types";
 
 export type CoachPhase = "ready" | "thinking" | "finished";
 export type CoachMode = "ai" | "scripted";
 
-/** A aula roda sem IA (modo roteiro) e melhora quando a API responde. */
+/** Aula de conversa com a IA do navegador; o modo roteiro cobre quem não tem IA local. */
 export function useCoachSession(scenario: CoachScenario, level: CEFRLevel) {
 	const [turns, setTurns] = useState<CoachTurn[]>(() => [
 		{ role: "assistant", content: scenario.openingEn },
 	]);
 	const [phase, setPhase] = useState<CoachPhase>("ready");
-	const [mode, setMode] = useState<CoachMode>(
-		COACH_AI_AVAILABLE ? "ai" : "scripted",
-	);
+	const [mode, setMode] = useState<CoachMode>("ai");
 	const [error, setError] = useState<string | null>(null);
 	const [startedAtMs, setStartedAtMs] = useState(() => Date.now());
-	const abortRef = useRef<AbortController | null>(null);
 	const savedRef = useRef<CoachSession | null>(null);
+	const {
+		phase: aiPhase,
+		progress: aiProgress,
+		label: aiLabel,
+		ask,
+	} = useBrowserAi(buildCoachPrompt(scenario, level));
+	const failed = useRef(false);
 	const limit = coachTurnLimit(scenario);
 
-	useEffect(
-		() => () => {
-			abortRef.current?.abort();
-		},
-		[],
-	);
+	useEffect(() => {
+		if (aiPhase === "unavailable") {
+			setMode("scripted");
+			setError(
+				"Seu navegador não roda IA local. A aula segue no modo roteiro.",
+			);
+		} else if (aiPhase === "error") {
+			setMode("scripted");
+			setError(
+				"Não foi possível iniciar a IA local. A aula segue no modo roteiro.",
+			);
+		} else if (aiPhase === "ready" && !failed.current) {
+			setMode("ai");
+		}
+	}, [aiPhase]);
 
 	const send = useCallback(
 		async (raw: string) => {
@@ -52,26 +66,23 @@ export function useCoachSession(scenario: CoachScenario, level: CEFRLevel) {
 
 			setPhase("thinking");
 			setError(null);
-			const controller = new AbortController();
-			abortRef.current = controller;
 			try {
-				const reply = await chatWithCoach(
-					history,
-					level,
-					scenario.id,
-					controller.signal,
+				const reply = await ask(history, (partial) =>
+					setTurns([...history, { role: "assistant", content: partial }]),
 				);
-				if (controller.signal.aborted) return;
-				finish(reply.reply);
+				if (!reply.trim()) throw new Error("Resposta vazia");
+				finish(reply.trim());
 			} catch {
-				if (controller.signal.aborted) return;
+				failed.current = true;
 				setMode("scripted");
-				setError("A IA não respondeu. Seguindo no modo roteiro desta aula.");
+				setError(
+					"A IA local não respondeu. Seguindo no modo roteiro desta aula.",
+				);
 				const reply = scriptedReply(scenario, answered, content);
 				finish(reply.content);
 			}
 		},
-		[turns, phase, mode, scenario, level, limit],
+		[turns, phase, mode, scenario, limit, ask],
 	);
 
 	const finishSession = useCallback((): CoachSession => {
@@ -92,13 +103,16 @@ export function useCoachSession(scenario: CoachScenario, level: CEFRLevel) {
 	}, [turns, scenario, level, startedAtMs]);
 
 	const reset = useCallback(() => {
-		abortRef.current?.abort();
 		savedRef.current = null;
+		failed.current = false;
 		setStartedAtMs(Date.now());
 		setTurns([{ role: "assistant", content: scenario.openingEn }]);
 		setPhase("ready");
 		setError(null);
-	}, [scenario.openingEn]);
+		setMode(
+			aiPhase === "unavailable" || aiPhase === "error" ? "scripted" : "ai",
+		);
+	}, [scenario.openingEn, aiPhase]);
 
 	const answered = turns.filter((turn) => turn.role === "user").length;
 
@@ -110,6 +124,9 @@ export function useCoachSession(scenario: CoachScenario, level: CEFRLevel) {
 		answered,
 		limit,
 		startedAtMs,
+		aiPhase,
+		aiProgress,
+		aiLabel,
 		send,
 		finishSession,
 		reset,

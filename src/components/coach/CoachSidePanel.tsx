@@ -25,7 +25,7 @@ export function CoachSidePanel({ scenario, mode }: CoachSidePanelProps) {
 					<p className="text-sm text-muted-foreground">{scenario.goalPt}</p>
 					<p className="text-xs text-muted-foreground border-t pt-2">
 						{mode === "ai"
-							? "As suas falas passam pela API do app para gerar a resposta. Sem conta e sem histórico público."
+							? "A IA roda no seu aparelho (Chrome embutido ou WebGPU). Nada é enviado para servidores."
 							: "Modo roteiro: a aula roda sem IA e nada sai do aparelho."}
 					</p>
 				</CardContent>

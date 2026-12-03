@@ -46,6 +46,19 @@ describe("chrome provider session sync", () => {
 		expect(promptStreaming).toHaveBeenLastCalledWith("How are you?");
 	});
 
+	it("rejects Chromium's echo stub", async () => {
+		const provider = createChromeProvider();
+		await provider.load("system");
+		promptStreaming.mockReturnValueOnce(
+			streamOf(
+				"On-device model is not available in Chromium, this API is just echoing back the input: system",
+			),
+		);
+		await expect(
+			provider.reply([{ role: "user", content: "Hi" }]),
+		).rejects.toThrow(/modelo local/);
+	});
+
 	it("does not drop the student's next message after a failed turn", async () => {
 		const provider = createChromeProvider();
 		await provider.load("system");

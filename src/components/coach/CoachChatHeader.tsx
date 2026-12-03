@@ -19,6 +19,8 @@ type CoachChatHeaderProps = {
 	mode: CoachMode;
 	startedAtMs: number;
 	now: number;
+	loading: boolean;
+	aiLabel: string | null;
 	onFinish: () => void;
 };
 
@@ -30,6 +32,8 @@ export function CoachChatHeader({
 	mode,
 	startedAtMs,
 	now,
+	loading,
+	aiLabel,
 	onFinish,
 }: CoachChatHeaderProps) {
 	const finished = phase === "finished";
@@ -47,9 +51,11 @@ export function CoachChatHeader({
 						<span aria-hidden="true">·</span>
 						{answered === 0
 							? "Pronto para começar"
-							: mode === "ai"
-								? "Tutor IA"
-								: "Modo roteiro (sem IA)"}
+							: loading
+								? "Preparando IA local…"
+								: mode === "ai"
+									? (aiLabel ?? "IA local")
+									: "Modo roteiro (sem IA)"}
 					</p>
 				</div>
 			</div>

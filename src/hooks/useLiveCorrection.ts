@@ -1,16 +1,21 @@
 import { useEffect, useState } from "react";
-import { type Correction, correctText } from "@/lib/buddy/api";
 import { isMeaningfulChange } from "@/lib/buddy/diff";
+import { findIssues } from "@/lib/coach/errors";
 
-const DEBOUNCE_MS = 700;
+const DEBOUNCE_MS = 250;
 const MIN_CHARS = 3;
+
+export type Correction = { corrected: string; note: string };
 
 export type LiveCorrection = {
 	checking: boolean;
 	result: (Correction & { source: string }) | null;
 };
 
-/** Corrige o rascunho enquanto o aluno digita (debounce + cancelamento). */
+/**
+ * Corrige o rascunho enquanto o aluno digita usando as regras locais de
+ * interferência do português — sem IA, sem rede e sem espera.
+ */
 export function useLiveCorrection(
 	text: string,
 	enabled = true,
@@ -26,25 +31,17 @@ export function useLiveCorrection(
 			setState({ checking: false, result: null });
 			return;
 		}
-		const controller = new AbortController();
-		const timer = setTimeout(async () => {
-			setState((prev) => ({ ...prev, checking: true }));
-			try {
-				const data = await correctText(source, controller.signal);
-				const changed = isMeaningfulChange(source, data.corrected);
-				setState({
-					checking: false,
-					result: changed ? { ...data, source } : null,
-				});
-			} catch {
-				if (!controller.signal.aborted)
-					setState({ checking: false, result: null });
-			}
+		const timer = setTimeout(() => {
+			const { corrected, findings } = findIssues(source);
+			const changed = isMeaningfulChange(source, corrected);
+			setState({
+				checking: false,
+				result: changed
+					? { corrected, note: findings[0]?.whyPt ?? "", source }
+					: null,
+			});
 		}, DEBOUNCE_MS);
-		return () => {
-			clearTimeout(timer);
-			controller.abort();
-		};
+		return () => clearTimeout(timer);
 	}, [text, enabled]);
 
 	return state;

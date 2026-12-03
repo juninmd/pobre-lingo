@@ -11,7 +11,7 @@ Pobre Lingo: English-learning PWA (React + Vite + Tailwind 4) with a small Node/
 ## Stack
 
 - App: React, Vite, Tailwind 4, Biome, Vitest (`pool: "vmThreads"`), Playwright (`tests-e2e/`, config `playwright.config.ts`).
-- Server (`server/`): Node + Postgres. Chat proxies LiteLLM; system prompts live only on the server.
+- Server (`server/`): Node + Postgres. Sincronização de progresso e conteúdo versionado; **sem IA no servidor** — os prompts e os modelos ficam no navegador.
 - Package manager: pnpm 8 (`packageManager` field; `pnpm-lock.yaml` v6.0). CI `verify.yml` uses Node 22.x.
 
 ## Commands
@@ -35,7 +35,7 @@ CI `verify.yml` runs `tsc --noEmit`, `biome lint src/`, `build`, and `test:run`.
 - `src/components/`: UI by feature (`shell/`, `arcade/`, `buddy/`, `dashboard/`, `charts/`, `mascot/`, `common/`).
 - `src/lib/`: logic (`cloudSync/`, `practice/`, `wordWheel/`, `baseUrl.ts`, `pageReload.ts`).
 - `src/styles/`: `arcade.css`, `shell.css`, `motion.css`, `word-wheel*.css`.
-- `config/`: Vite config split. `public/boot.js`: theme and preload before React. `server/`: sync API and chat proxy.
+- `config/`: Vite config split. `public/boot.js`: theme and preload before React. `server/`: sync API e conteúdo versionado (sem IA).
 - `docs/`: `development.md` (scripts, layout, performance rules), `ui-prototype/` (design sources).
 
 ## Development rules
@@ -58,8 +58,8 @@ CI `verify.yml` runs `tsc --noEmit`, `biome lint src/`, `build`, and `test:run`.
 - **Components**: `SidebarMenuButton` must stay a plain element, never wrap a `Button`. Do not set `shape-rendering` globally: a CSS rule on `svg` overrides the attribute.
 - **Mascot**: render at multiples of 24 px so every pixel is the same size. Animations use `steps()` keyframes and stop under reduced motion.
 - **Cloud sync** (`src/lib/cloudSync/`): `plsync_*` keys must stay outside `APP_STORAGE_PREFIXES`, or sync data leaks into backup files. Never push an empty snapshot.
-- **Server secrets** (names only, values never in repo or logs): the API needs `pobre_lingo_api_database_password` in `sops-master-secret` before its first deploy; `LITELLM_API_KEY` must be set for the chat proxy.
-- **Chat (Mika)**: the server enforces the goodbye after `MAX_TURNS`. The client sends only user and assistant turns, never system prompts.
+- **Server secrets** (names only, values never in repo or logs): the API needs `pobre_lingo_api_database_password` in `sops-master-secret` before its first deploy. Não há chave de modelo no servidor: a IA roda no navegador.
+- **IA do app**: Chrome embutido (Prompt API/Gemini Nano) ou WebLLM/WebGPU, via `useBrowserAi`; sem provedor, o tutor e a Mika mostram indisponível e a aula de conversa cai no modo roteiro. A correção ao vivo da Mika usa as regras locais de `lib/coach/errors`.
 - **Word wheel**: keep the selected path in a ref (`useSyncedPath`); `pointerup` can arrive before the last `pointermove` re-render.
 - **Sandbox Playwright**: set `launchOptions.executablePath: /opt/pw-browsers/chromium` (the installed browser differs from the package).
 - **Unused code**: `src/lib/practice/*Extra.ts` are not imported yet; kept as content. Root-level files in `src/components/dashboard/` (`LiveTutorWidget`, `ProjectBasedLearningWidget`, `DataDrivenLearningWidget`, `AdaptiveLearningWidget`, `FlippedClassroomWidget`) have no importers.

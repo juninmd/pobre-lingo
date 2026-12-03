@@ -3,7 +3,7 @@
 English learning PWA with a pt-BR interface (grammar rules, exercises, games, dictionary, dashboard). Local-first: all progress lives in the browser's localStorage and works offline (installable PWA). Optionally it syncs to a small API (`server/`, Postgres in the k8s cluster) with no accounts: a secret sync code identifies the data.
 
 - **AI tutor**: runs in the browser. Uses Chrome's built-in Prompt API when available, otherwise the open model via WebLLM (WebGPU). See `src/lib/ai/selectProvider.ts`.
-- **Conversa com a Mika** (`/buddy`): personagem VRM 3D (three + `@pixiv/three-vrm`, chunk `three` carregado sob demanda) que puxa assunto, conversa ~4 turnos e se despede com "Bye! Tchau!", corrigindo o texto em tempo real. A IA é o LiteLLM (`cloud/auto`), acessado só pelo `server/` (`POST /v1/chat`, `POST /v1/correct`, limite por IP); a chave nunca vai ao navegador. Server env: `LITELLM_API_KEY` (obrigatória, sem ela as rotas dão 503), `LITELLM_BASE_URL` (padrão `http://litellm.ai.svc.cluster.local:4000/v1`), `LITELLM_MODEL` (padrão `cloud/auto`). Modelo VRM: `VITE_VRM_URL` em build (padrão: amostra do pixiv/three-vrm) ou upload na página; falha de WebGL/VRM cai no mascote pixel art.
+- **Conversa com a Mika** (`/buddy`): personagem VRM 3D (three + `@pixiv/three-vrm`, chunk `three` carregado sob demanda) que puxa assunto, conversa ~4 turnos e se despede com "Bye! Tchau!". A IA roda **no navegador** (Prompt API do Chrome ou WebLLM/WebGPU), como o tutor; a correção ao vivo usa as regras locais de interferência do português. Modelo VRM: `VITE_VRM_URL` em build (padrão: amostra do pixiv/three-vrm) ou upload na página; falha de WebGL/VRM cai no mascote pixel art.
 - **Fonts**: Inter (text), Bricolage Grotesque (headings) and Silkscreen (pixel numbers and badges) are self-hosted (`@fontsource*`, latin subsets, `src/styles/fonts.css`); no request to Google Fonts.
 - **Navigation**: four tabs (`src/components/shell/navTabs.ts`): Hoje `/`, Aprender `/learn`, Jogar `/arcade`, Eu `/me`. A bottom bar on phones, a slim rail from `md` up; Ctrl/⌘+K searches every screen. `src/components/shell/coverage.test.ts` fails if a route has no way in.
 - **Analytics**: LogRocket, started only with user consent (`src/lib/analyticsConsent.ts`).
@@ -78,6 +78,13 @@ Conteúdo curto versionado no Postgres. O app nunca depende da API para abrir a 
 - Cliente: `src/lib/contentPacks/` (cliente HTTP, cache em `pobrelingo_content_cache`, merge bundle → cache → servidor) e `useContentShelf`. Tela em `/content`.
 - `server/content.mjs` concentra o contrato (`CONTENT_KINDS`, `CONTENT_LEVELS`, validação e `parseSince`).
 
+## IA (somente navegador)
+
+- `src/lib/ai/selectProvider.ts` prefere o Chrome embutido (Prompt API/Gemini Nano) e cai no WebLLM/Qwen2.5 via WebGPU. `useBrowserAi` centraliza detecção, carregamento (com progresso) e resposta.
+- Tutor (`/tutor`), Mika (`/buddy`) e aula de conversa (`/coach`) usam esse caminho. Sem IA local, o tutor e a Mika mostram indisponível e a aula cai no modo roteiro.
+- A correção ao vivo da Mika usa `findIssues` (regras locais), sem rede.
+- O servidor não tem rotas de chat nem chave de modelo: só progresso e conteúdo.
+
 ## Artigos de leitura
 
 - `src/lib/articles/`: 8 artigos de não ficção (A2–C1), cada um com resumo, dica de estudo, glossário e quiz.
@@ -98,7 +105,7 @@ Opt-in, from Settings > Sincronização na nuvem. The browser keeps working offl
 - `VITE_API_URL` (build time) sets the API base URL; defaults to `https://pobre-lingo-api.antonio-code.duckdns.org`. Set it to an empty string to hide the feature.
 - Client: `src/lib/cloudSync/` (`client.ts` HTTP, `engine.ts` reconcile/conflicts, `meta.ts` sync code and last-synced version). `useBackgroundSync` (mounted in `Layout`) syncs on open, on `online`, on focus and every 5 min. `plsync_*` keys are outside the backup prefixes on purpose.
 - Conflicts: a version number gives optimistic concurrency. If both sides changed, the user picks cloud or this device; an empty local state is never pushed.
-- Server: `server/` (Node 22, `pg`). Run with `DATABASE_URL=postgres://... node server/index.mjs` (`PORT`, `ALLOWED_ORIGIN` optional; `TRUSTED_PROXY_HOPS`, default 1, is how many reverse proxies append to `X-Forwarded-For` and is used for the per-IP rate limit of `/v1/chat`). Table `progress` is created on start; only the SHA-256 of the sync code is stored.
+- Server: `server/` (Node 22, `pg`). Run with `DATABASE_URL=postgres://... node server/index.mjs` (`PORT`, `ALLOWED_ORIGIN` optional; `TRUSTED_PROXY_HOPS`, default 1, is how many reverse proxies append to `X-Forwarded-For` and is used for the per-IP rate limit of `/v1/content`). Table `progress` is created on start; only the SHA-256 of the sync code is stored.
 
 | Method | Path | Notes |
 |--------|------|-------|
@@ -106,8 +113,9 @@ Opt-in, from Settings > Sincronização na nuvem. The browser keeps working offl
 | GET | `/v1/progress` | `Authorization: Bearer <code>`; 404 if none |
 | PUT | `/v1/progress` | `{ data, baseVersion }`; 409 with `current` on version mismatch |
 | DELETE | `/v1/progress` | Removes the snapshot |
-| POST | `/v1/chat` | `{ messages, level }` -> `{ reply, done }`; empty `messages` makes Mika open the chat. Com `{ mode: "coach", scenario }` vira a aula de conversa: o servidor valida o cenário, usa outro prompt e não força o "Bye" |
-| POST | `/v1/correct` | `{ text }` -> `{ corrected, note }` |
+| GET | `/v1/content` | `{ version, items }` com só o que mudou; ver "Content API" |
+
+A IA do app (tutor, Mika e aula de conversa) roda **somente no navegador** (`src/lib/ai/`); o servidor não guarda prompts nem chaves de modelo.
 
 Server tests run with the rest (`pnpm test:run`, `server/*.test.mjs`).
 

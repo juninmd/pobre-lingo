@@ -1,5 +1,11 @@
 import { useCallback, useRef, useState } from "react";
-import { type BuddyMessage, chatWithBuddy } from "@/lib/buddy/api";
+import { useBrowserAi } from "@/hooks/useBrowserAi";
+import {
+	buildMikaPrompt,
+	ensureBye,
+	MIKA_MAX_TURNS,
+} from "@/lib/ai/mikaPrompt";
+import type { BuddyMessage } from "@/lib/buddy/types";
 
 export type BuddyStatus = "idle" | "thinking" | "ended" | "error";
 
@@ -7,28 +13,37 @@ export type BuddyStatus = "idle" | "thinking" | "ended" | "error";
 export function useBuddyChat(level: string, onReply?: (text: string) => void) {
 	const [messages, setMessages] = useState<BuddyMessage[]>([]);
 	const [status, setStatus] = useState<BuddyStatus>("idle");
-	const abortRef = useRef<AbortController | null>(null);
+	const { phase, progress, ask } = useBrowserAi(buildMikaPrompt(level));
+	const replyRef = useRef(onReply);
+	replyRef.current = onReply;
+	const busy = useRef(false);
 
 	const run = useCallback(
 		async (history: BuddyMessage[]) => {
-			abortRef.current?.abort();
-			const controller = new AbortController();
-			abortRef.current = controller;
+			if (busy.current) return;
+			busy.current = true;
 			setStatus("thinking");
 			try {
-				const { reply, done } = await chatWithBuddy(
-					history,
-					level,
-					controller.signal,
-				);
+				const input: BuddyMessage[] =
+					history.length === 0
+						? [{ role: "user", content: "(start)" }]
+						: history;
+				const raw = await ask(input);
+				const userTurns = history.filter(
+					(message) => message.role === "user",
+				).length;
+				const done = userTurns >= MIKA_MAX_TURNS;
+				const reply = done ? ensureBye(raw) : raw;
 				setMessages([...history, { role: "assistant", content: reply }]);
 				setStatus(done ? "ended" : "idle");
-				onReply?.(reply);
+				replyRef.current?.(reply);
 			} catch {
-				if (!controller.signal.aborted) setStatus("error");
+				setStatus("error");
+			} finally {
+				busy.current = false;
 			}
 		},
-		[level, onReply],
+		[ask],
 	);
 
 	const start = useCallback(() => {
@@ -47,7 +62,12 @@ export function useBuddyChat(level: string, onReply?: (text: string) => void) {
 		[messages, run, status],
 	);
 
-	const stop = useCallback(() => abortRef.current?.abort(), []);
-
-	return { messages, status, start, send, stop };
+	return {
+		messages,
+		status,
+		phase,
+		progress,
+		start,
+		send,
+	};
 }

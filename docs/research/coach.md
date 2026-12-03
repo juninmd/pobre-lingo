@@ -11,7 +11,7 @@ Cambly que funcione sem outra pessoa — e que continue útil sem IA.
 | Plano Pro: metas estruturadas e feedback direcionado | `goalPt` por cenário + relatório com correções e próximos passos |
 | **Lesson review** com feedback de gramática/vocabulário, transcrição e slides | Relatório com correções determinísticas, transcrição e frases-chave |
 | Recomendações de estudo independente | "Próximos passos" com links para telas do app |
-| Tutor humano disponível por horário | Tutor IA (servidor LiteLLM) com fallback de roteiro sem IA |
+| Tutor humano disponível por horário | Tutor IA **no navegador** (Chrome embutido/WebLLM) com fallback de roteiro sem IA |
 
 Fontes: [Cambly — Lesson review](https://studentsupport.cambly.com/hc/en-us/articles/4418094099597-Lesson-review),
 [Cambly Review (Class Coupon)](https://classcoupon.com/news/cambly-online-english-school),
@@ -53,6 +53,7 @@ gramática correspondente. Sem IA, o relatório já nasce completo.
 
 ## Modo roteiro (sem IA)
 
-A aula funciona com o mesmo fluxo quando a API não responde: a pergunta vem do
-banco de `scriptedEn` do cenário e a reação é determinística. Isso garante o
-requisito "funcionar sem outras pessoas" mesmo offline ou sem chave de IA.
+A aula funciona com o mesmo fluxo quando o navegador não roda IA local: a
+pergunta vem do banco de `scriptedEn` do cenário e a reação é determinística.
+Isso garante o requisito "funcionar sem outras pessoas" mesmo offline ou em um
+navegador sem Prompt API/WebGPU.

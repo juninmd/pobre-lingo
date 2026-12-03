@@ -8,7 +8,6 @@ import { SEO } from "@/components/common/SEO";
 import { Button } from "@/components/ui/button";
 import { useBuddyChat } from "@/hooks/useBuddyChat";
 import { useBuddyVoice } from "@/hooks/useBuddyVoice";
-import { BUDDY_AVAILABLE } from "@/lib/buddy/api";
 import { loadProficiencyResult } from "@/lib/proficiency";
 
 export default function BuddyPage() {
@@ -21,7 +20,7 @@ export default function BuddyPage() {
 
 	// A Mika sempre puxa assunto assim que a página abre.
 	useEffect(() => {
-		if (BUDDY_AVAILABLE) start();
+		start();
 	}, [start]);
 
 	useEffect(
@@ -48,45 +47,36 @@ export default function BuddyPage() {
 			/>
 			<PageHeader
 				title="Conversa com a Mika"
-				description="Bate-papo curto: ela puxa assunto, corrige seu texto enquanto você digita e se despede com Bye! Tchau!"
+				description="Bate-papo curto com a IA do seu navegador: ela puxa assunto, corrige seu texto enquanto você digita e se despede com Bye! Tchau!"
 				icon={MessageCircleHeart}
 			/>
-			{BUDDY_AVAILABLE ? (
-				<div className="grid gap-6 md:grid-cols-[18rem_1fr]">
-					<div className="space-y-2">
-						<VrmStage
-							modelUrl={modelUrl}
-							speaking={voice.speaking}
-							mood={mood}
-						/>
-						<Button asChild variant="outline" size="sm" className="w-full">
-							<label>
-								<Upload className="size-4" aria-hidden="true" /> Usar outro
-								modelo VRM
-								<input
-									type="file"
-									accept=".vrm"
-									className="sr-only"
-									onChange={(event) => pickModel(event.target.files?.[0])}
-								/>
-							</label>
-						</Button>
-					</div>
-					<BuddyChat
-						messages={chat.messages}
-						status={chat.status}
-						muted={voice.muted}
-						onToggleMute={voice.toggleMute}
-						onSend={chat.send}
-						onRestart={chat.start}
-					/>
+			<div className="grid gap-6 md:grid-cols-[18rem_1fr]">
+				<div className="space-y-2">
+					<VrmStage modelUrl={modelUrl} speaking={voice.speaking} mood={mood} />
+					<Button asChild variant="outline" size="sm" className="w-full">
+						<label>
+							<Upload className="size-4" aria-hidden="true" /> Usar outro modelo
+							VRM
+							<input
+								type="file"
+								accept=".vrm"
+								className="sr-only"
+								onChange={(event) => pickModel(event.target.files?.[0])}
+							/>
+						</label>
+					</Button>
 				</div>
-			) : (
-				<p className="text-sm text-muted-foreground">
-					A conversa com a Mika precisa da API do app, que está desligada nesta
-					versão.
-				</p>
-			)}
+				<BuddyChat
+					messages={chat.messages}
+					status={chat.status}
+					loading={chat.phase === "loading"}
+					progress={chat.progress}
+					muted={voice.muted}
+					onToggleMute={voice.toggleMute}
+					onSend={chat.send}
+					onRestart={chat.start}
+				/>
+			</div>
 		</PageContainer>
 	);
 }

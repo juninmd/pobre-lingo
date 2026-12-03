@@ -16,6 +16,9 @@ type CoachChatProps = {
 	answered: number;
 	limit: number;
 	startedAtMs: number;
+	loading: boolean;
+	progress: number;
+	aiLabel: string | null;
 	onSend: (text: string) => void;
 	onFinish: () => void;
 };
@@ -29,6 +32,9 @@ export function CoachChat({
 	answered,
 	limit,
 	startedAtMs,
+	loading,
+	progress,
+	aiLabel,
 	onSend,
 	onFinish,
 }: CoachChatProps) {
@@ -56,6 +62,8 @@ export function CoachChat({
 				mode={mode}
 				startedAtMs={startedAtMs}
 				now={now}
+				loading={loading}
+				aiLabel={aiLabel}
 				onFinish={onFinish}
 			/>
 			<Progress
@@ -87,11 +95,28 @@ export function CoachChat({
 							</p>
 						</div>
 					))}
-					{phase === "thinking" && (
+					{phase === "thinking" && !loading && (
 						<p className="flex items-center gap-2 text-sm text-muted-foreground">
 							<Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />O
 							tutor está respondendo…
 						</p>
+					)}
+					{loading && (
+						<div
+							role="status"
+							className="space-y-1 text-sm text-muted-foreground"
+						>
+							<p className="flex items-center gap-2">
+								<Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+								Baixando o modelo local (só na primeira vez)…{" "}
+								{Math.round(progress * 100)}%
+							</p>
+							<Progress
+								value={Math.round(progress * 100)}
+								aria-label="Download da IA local"
+								className="h-1.5"
+							/>
+						</div>
 					)}
 					<div ref={endRef} />
 				</div>

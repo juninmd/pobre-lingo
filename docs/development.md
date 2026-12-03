@@ -78,6 +78,13 @@ Conteúdo curto versionado no Postgres. O app nunca depende da API para abrir a 
 - Cliente: `src/lib/contentPacks/` (cliente HTTP, cache em `pobrelingo_content_cache`, merge bundle → cache → servidor) e `useContentShelf`. Tela em `/content`.
 - `server/content.mjs` concentra o contrato (`CONTENT_KINDS`, `CONTENT_LEVELS`, validação e `parseSince`).
 
+## Artigos de leitura
+
+- `src/lib/articles/`: 8 artigos de não ficção (A2–C1), cada um com resumo, dica de estudo, glossário e quiz.
+- Tela `/articles` (lista por nível) e `/articles/:articleId` (leitor): tradução opt-in, palavras clicáveis (`LibraryParagraph`), glossário com SRS, TTS e quiz.
+- Progresso em `pobrelingo_articles` guarda o melhor resultado por artigo; XP: 20 na primeira conclusão, 5 ao repetir.
+- Conteúdo com fatos conferidos em fontes públicas e linguagem graduada; ver `docs/research/articles.md`.
+
 ## Integração das features novas
 
 - XP: aula de conversa (+25), teste de vocabulário (+25) e histórias (+30/+15) chamam `GamificationContext.addXp`, que grava no livro-caixa da liga (`pobrelingo_league_xp`). Nada de XP paralelo.
@@ -131,7 +138,7 @@ Unit tests are colocated as `*.test.ts(x)` under `src/` or in `tests/`. Vitest r
 ## Conventions
 
 - Lint and format: Biome (`biome.json`: tabs, double quotes). `pnpm lint` must pass for changed files.
-- Code size: target is 150 lines per file for new and touched files. Static data modules (`src/lib/vocab/`, `src/lib/stories/`, `curriculumData.ts`, `grammarRules.ts`, `exerciseData.ts`, `dictionaryData.ts`, `quizData.ts`, `achievementsData.ts`, `src/lib/coach/*Scenarios.ts` e `src/lib/coach/patterns*.ts`) and vendored `src/components/ui/` are exempt.
+- Code size: target is 150 lines per file for new and touched files. Static data modules (`src/lib/vocab/`, `src/lib/stories/`, `src/lib/articles/`, `curriculumData.ts`, `grammarRules.ts`, `exerciseData.ts`, `dictionaryData.ts`, `quizData.ts`, `achievementsData.ts`, `src/lib/coach/*Scenarios.ts` e `src/lib/coach/patterns*.ts`) and vendored `src/components/ui/` are exempt.
 - Content is bilingual: Portuguese and English fields (`*_pt`, `*_en`).
 - Use the `src/lib/localStorage.ts` helpers, not raw `localStorage`. Keys are prefixed `pobrelingo_`.
 - Agent and contributor rules: see `AGENTS.md` and `.github/copilot-instructions.md`.

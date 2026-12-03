@@ -85,6 +85,11 @@ export const pageRoutes = [
 		Component: page(() => import("@/pages/rules/RuleDetailPage")),
 	},
 	{ path: "reading", Component: page(() => import("@/pages/ReadingPage")) },
+	{ path: "articles", Component: page(() => import("@/pages/ArticlesPage")) },
+	{
+		path: "articles/:articleId",
+		Component: page(() => import("@/pages/ArticleReaderPage")),
+	},
 	{
 		path: "vocabulary",
 		Component: page(() => import("@/pages/VocabularyVaultPage")),

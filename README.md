@@ -32,6 +32,7 @@ PWA de inglês com interface em português: regras de gramática, exercícios, j
 | 📚 **Prateleira** | Dicas curtas de falsos amigos, combinações e pronúncia, atualizadas pelo servidor sem novo deploy. |
 | 📏 **Teste de vocabulário** | 50 palavras por faixas de frequência estimam quantas você reconhece, com intervalo de confiança. |
 | 📖 **Histórias interativas** | Escolhas mudam o final e mostram o efeito de cada frase no tom da conversa. |
+| 📰 **Artigos** | Não ficção em inglês (A2–C1) com glossário, tradução opt-in e quiz de compreensão. |
 | 🗓️ **Plano do dia** | Quatro passos curtos na Hoje — conversa, história, prateleira e vocabulário — com a liga da semana no rodapé. |
 | 📴 **Offline e instalável** | PWA com service worker. |
 

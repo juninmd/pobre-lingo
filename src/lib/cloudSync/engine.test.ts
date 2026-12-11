@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import type { PutResult, RemoteProgress, SyncClient } from "./client";
-import { keepLocal, keepRemote, syncNow } from "./engine";
+import { keepLocal, keepRemote, mergeProgressData, syncNow } from "./engine";
 import { hashData, loadMeta, saveMeta } from "./meta";
 
 /** Servidor falso com a mesma regra de versão da API. */
@@ -109,6 +109,70 @@ describe("syncNow", () => {
 		const { client, state } = fakeClient();
 		state.fail = true;
 		expect(await syncNow(client)).toEqual({ status: "error", offline: true });
+	});
+});
+
+describe("merge automático no conflito (#285)", () => {
+	beforeEach(() => localStorage.clear());
+
+	it("mergeProgressData une chaves disjuntas sem perder nada de nenhum lado", () => {
+		expect(mergeProgressData({ pl_a: "1" }, { pl_b: "2" })).toEqual({
+			pl_a: "1",
+			pl_b: "2",
+		});
+	});
+
+	it("mesma chave: vence o maior updatedAt, depois o maior XP", () => {
+		const older = JSON.stringify({ updatedAt: 100, xp: 999 });
+		const newer = JSON.stringify({ updatedAt: 200, xp: 1 });
+		expect(mergeProgressData({ pl_s: older }, { pl_s: newer })).toEqual({
+			pl_s: newer,
+		});
+		expect(
+			mergeProgressData(
+				{ pl_s: JSON.stringify({ xp: 10 }) },
+				{ pl_s: JSON.stringify({ xp: 50 }) },
+			),
+		).toEqual({ pl_s: JSON.stringify({ xp: 50 }) });
+	});
+
+	it("mesma chave ambígua (sem updatedAt/XP comparável) devolve null", () => {
+		expect(mergeProgressData({ pl_xp: "15" }, { pl_xp: "99" })).toBeNull();
+		expect(
+			mergeProgressData({ pl_s: '{"v":1}' }, { pl_s: '{"v":2}' }),
+		).toBeNull();
+	});
+
+	it("dois aparelhos offline com chaves disjuntas convergem sem perda", async () => {
+		localStorage.setItem("pl_local", "a");
+		const { client, state } = fakeClient(remote({ pl_remote: "b" }, 3));
+		expect(await syncNow(client)).toEqual({ status: "pushed" });
+		expect(state.remote?.data).toEqual({ pl_local: "a", pl_remote: "b" });
+		expect(localStorage.getItem("pl_remote")).toBe("b");
+		expect(localStorage.getItem("pl_local")).toBe("a");
+	});
+
+	it("repete o merge em novo 409 (até 3 tentativas) antes de desistir", async () => {
+		localStorage.setItem("pl_local", "a");
+		const { client, state } = fakeClient(remote({ pl_remote: "b" }, 3));
+		const realPut = client.put.bind(client);
+		let puts = 0;
+		client.put = async (data, baseVersion) => {
+			puts++;
+			if (puts === 1) {
+				// Outro aparelho grava entre o GET e o PUT do merge.
+				state.remote = remote({ pl_remote: "b", pl_third: "c" }, 4);
+				return { ok: false, current: state.remote };
+			}
+			return realPut(data, baseVersion);
+		};
+		expect(await syncNow(client)).toEqual({ status: "pushed" });
+		expect(puts).toBe(2);
+		expect(state.remote?.data).toEqual({
+			pl_local: "a",
+			pl_remote: "b",
+			pl_third: "c",
+		});
 	});
 });
 

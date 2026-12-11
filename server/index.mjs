@@ -13,6 +13,13 @@ if (!DATABASE_URL) {
 	console.error("DATABASE_URL não definida");
 	process.exit(1);
 }
+if (process.env.NODE_ENV === "production" && ALLOWED_ORIGIN === "*") {
+	// Padrão de desenvolvimento: qualquer origem pode chamar a API. Em
+	// produção, ALLOWED_ORIGIN deve ser a origem do front publicado (#285).
+	console.warn(
+		"ALLOWED_ORIGIN não definida em produção: API aceita qualquer origem (CORS *).",
+	);
+}
 
 const store = createPgStore(DATABASE_URL);
 await store.init();

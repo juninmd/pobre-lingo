@@ -85,7 +85,7 @@ export const LEARN_SKILLS: HubLink[] = [
 	{
 		href: "/tracks",
 		title: "Trilhas por objetivo",
-		description: "Inglês para viagem e para o trabalho",
+		description: "Viagem, trabalho e inglês de dev",
 		icon: Compass,
 		tone: "gold",
 	},

@@ -54,6 +54,6 @@ describe("Plano do dia", () => {
 	it("conta os finais descobertos", () => {
 		discoverEnding("umbrella-mixup", "end-good");
 		renderCard();
-		expect(screen.getByText(/1\/11 finais descobertos/)).toBeVisible();
+		expect(screen.getByText(/1\/15 finais descobertos/)).toBeVisible();
 	});
 });

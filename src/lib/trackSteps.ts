@@ -10,7 +10,10 @@ export type TrackStepKind =
 	| "rule"
 	| "pronunciation"
 	| "conversation"
-	| "tutor";
+	| "tutor"
+	| "coach"
+	| "story"
+	| "article";
 
 export interface TrackStep {
 	id: string;
@@ -23,6 +26,10 @@ export interface TrackStep {
 	lessonId?: string;
 	/** Necessário para checar conclusão via useReadingProgress (readers). */
 	readerId?: string;
+	/** Conclusão automática de aula de conversa, história e artigo. */
+	coachScenarioId?: string;
+	storyId?: string;
+	articleId?: string;
 }
 
 const moduleMap = new Map(curriculumData.modules.map((m) => [m.id, m]));

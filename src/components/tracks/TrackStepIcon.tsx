@@ -1,10 +1,13 @@
 import {
 	BookOpen,
 	GraduationCap,
+	Headphones,
 	MessageSquare,
 	MessagesSquare,
 	Mic,
+	Newspaper,
 	ScrollText,
+	Sparkles,
 } from "lucide-react";
 import type { TrackStepKind } from "@/lib/tracks";
 import { cn } from "@/lib/utils";
@@ -16,6 +19,9 @@ const ICONS: Record<TrackStepKind, typeof BookOpen> = {
 	pronunciation: Mic,
 	conversation: MessagesSquare,
 	tutor: MessageSquare,
+	coach: Headphones,
+	story: Sparkles,
+	article: Newspaper,
 };
 
 export function TrackStepIcon({

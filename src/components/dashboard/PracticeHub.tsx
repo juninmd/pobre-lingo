@@ -50,7 +50,7 @@ const PRACTICES: PracticeLink[] = [
 	{
 		to: "/tracks",
 		title: "Trilhas por objetivo",
-		description: "Inglês para viagem e para o trabalho",
+		description: "Viagem, trabalho e inglês de dev",
 		icon: Compass,
 	},
 	{

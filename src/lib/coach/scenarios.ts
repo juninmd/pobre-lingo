@@ -1,6 +1,8 @@
 import type { CEFRLevel } from "@/lib/cefr";
 import { advancedScenarios } from "./scenariosAdvanced";
 import { basicsScenarios } from "./scenariosBasics";
+import { devOpsScenarios } from "./scenariosDevOps";
+import { devWorkScenarios } from "./scenariosDevWork";
 import { intermediateScenarios } from "./scenariosIntermediate";
 import type { CoachScenario } from "./types";
 
@@ -8,6 +10,8 @@ export const COACH_SCENARIOS: CoachScenario[] = [
 	...basicsScenarios,
 	...intermediateScenarios,
 	...advancedScenarios,
+	...devWorkScenarios,
+	...devOpsScenarios,
 ];
 
 export function getCoachScenario(id: string | null | undefined): CoachScenario {

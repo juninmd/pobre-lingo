@@ -11,8 +11,12 @@ const lessonIds = new Set(
 const readerIds = new Set(gradedReaders.map((r) => r.id));
 
 describe("tracks", () => {
-	it("has two tracks: viagem and trabalho", () => {
-		expect(tracks.map((t) => t.id).sort()).toEqual(["trabalho", "viagem"]);
+	it("has three tracks: viagem, trabalho and dev", () => {
+		expect(tracks.map((t) => t.id).sort()).toEqual([
+			"dev",
+			"trabalho",
+			"viagem",
+		]);
 	});
 
 	for (const track of tracks) {
@@ -58,6 +62,16 @@ describe("tracks", () => {
 					}
 					if (step.kind === "tutor") {
 						expect(step.href).toMatch(/^\/tutor\?scenario=/);
+					}
+					if (step.kind === "coach") {
+						expect(step.href).toMatch(/^\/coach\?cenario=/);
+						expect(step.coachScenarioId).toBeTruthy();
+					}
+					if (step.kind === "story") {
+						expect(step.href).toBe(`/stories/${step.storyId}`);
+					}
+					if (step.kind === "article") {
+						expect(step.href).toBe(`/articles/${step.articleId}`);
 					}
 				}
 			});

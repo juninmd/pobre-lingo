@@ -11,7 +11,7 @@ export default function TracksPage() {
 		<PageContainer className="mx-auto max-w-3xl">
 			<SEO
 				title="Trilhas por Objetivo"
-				description="Trilhas guiadas de inglês para viagem e para o trabalho."
+				description="Trilhas guiadas de inglês para viagem, trabalho e desenvolvimento de software."
 			/>
 			<PageHeader
 				title="Trilhas por Objetivo"

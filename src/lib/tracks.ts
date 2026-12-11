@@ -7,6 +7,7 @@ import {
 	type TrackStep,
 	tutorStep,
 } from "@/lib/trackSteps";
+import { devSteps } from "@/lib/tracksDev";
 
 export type { TrackStep, TrackStepKind } from "@/lib/trackSteps";
 
@@ -79,7 +80,15 @@ export const workTrack: Track = {
 	],
 };
 
-export const tracks: Track[] = [travelTrack, workTrack];
+export const devTrack: Track = {
+	id: "dev",
+	title: "Inglês de dev",
+	description:
+		"Do PR ao incidente: explicar código, responder review, dar status sob pressão e encarar a entrevista técnica.",
+	steps: devSteps,
+};
+
+export const tracks: Track[] = [travelTrack, workTrack, devTrack];
 
 export function getTrackById(id: string): Track | undefined {
 	return tracks.find((t) => t.id === id);

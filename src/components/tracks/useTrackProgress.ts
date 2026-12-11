@@ -2,11 +2,12 @@ import { useCallback, useMemo } from "react";
 import { useCurriculumProgress } from "@/hooks/useCurriculumProgress";
 import { usePersistentState } from "@/hooks/usePersistentState";
 import { useReadingProgress } from "@/hooks/useReadingProgress";
+import { isContentStepDone } from "@/lib/trackProgressContent";
 import type { Track, TrackStep } from "@/lib/tracks";
 
 const MANUAL_DONE_KEY = "pobrelingo_tracks_done";
 
-/** Progresso de uma trilha, combinando as 3 fontes de conclusão existentes. */
+/** Progresso de uma trilha: lições, leituras, conteúdo (aula, história, artigo) e marcação manual. */
 export function useTrackProgress(track: Track) {
 	const { isLessonCompleted } = useCurriculumProgress();
 	const { isRead } = useReadingProgress();
@@ -27,6 +28,8 @@ export function useTrackProgress(track: Track) {
 			if (step.kind === "reader") {
 				return isRead(step.readerId as string);
 			}
+			const contentDone = isContentStepDone(step);
+			if (contentDone !== null) return contentDone;
 			return manualDoneSet.has(step.id);
 		},
 		[isLessonCompleted, isRead, manualDoneSet],

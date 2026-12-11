@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "biome check src/ config/",
+    "lint": "biome check src/ config/ server/",
     "typecheck": "tsc --noEmit",
     "check": "pnpm typecheck && pnpm lint && pnpm test:run",
     "preview": "vite preview",

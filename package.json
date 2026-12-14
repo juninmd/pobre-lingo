@@ -82,5 +82,17 @@
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.0.3"
   },
-  "packageManager": "pnpm@8.14.3+sha1.872b21adeaae4e71acd5c551ba848d927d6aa446"
+  "packageManager": "pnpm@8.14.3+sha1.872b21adeaae4e71acd5c551ba848d927d6aa446",
+  "pnpm": {
+    "overrides": {
+      "fast-uri": "^3.1.9",
+      "undici@8": "^8.14.1",
+      "serialize-javascript": "^7.1.5",
+      "react-router": "^7.18.7",
+      "cross-spawn@7": "^7.1.2",
+      "terser": "^5.51.4",
+      "minimatch@10": "^11.0.13",
+      "glob@11": "^14.0.6"
+    }
+  }
 }

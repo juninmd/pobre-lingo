@@ -1,4 +1,5 @@
-import type { CSSProperties } from "react";
+import { PageHeader, Section } from "@juninmd/sonido";
+import { Gamepad2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { arcadeGames } from "@/components/arcade/arcadeGames";
 import { FeaturedWheel } from "@/components/arcade/FeaturedWheel";
@@ -17,31 +18,24 @@ export default function ArcadePage() {
 				title="Jogar"
 				description="Minigames e treinos rápidos de inglês no PobreLingo."
 			/>
-			<header className="space-y-1">
-				<p className="eyebrow">Jogar</p>
-				<h1 className="text-4xl font-extrabold sm:text-5xl">Arcade</h1>
-				<p className="text-muted-foreground">
-					Divirta-se enquanto aprende com minigames rápidos!
-				</p>
-			</header>
+			<PageHeader
+				titleAs="h1"
+				variant="plain"
+				icon={<Gamepad2 aria-hidden="true" />}
+				title="Jogar"
+				description="Minigames rápidos e treinos de frase para praticar brincando."
+			/>
 
 			<FeaturedWheel />
 
-			<section aria-labelledby="arcade-games" className="space-y-3">
-				<h2 id="arcade-games" className="text-2xl font-extrabold">
-					Minigames
-				</h2>
+			<Section title="Minigames" spacing="none">
 				<ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-					{arcadeGames.map((game, i) => (
-						<li
-							key={game.id}
-							className="reveal"
-							style={{ "--i": i } as CSSProperties}
-						>
+					{arcadeGames.map((game) => (
+						<li key={game.id} className="min-w-0">
 							<Link
 								to={game.href}
 								aria-label={`Jogar ${game.title}`}
-								className="lift group flex h-full flex-col gap-3 rounded-3xl border bg-card p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+								className="sn-card-surface group flex h-full flex-col gap-3 rounded-2xl p-4 transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 							>
 								<div className="flex items-start justify-between gap-2">
 									<span
@@ -55,33 +49,31 @@ export default function ArcadePage() {
 											aria-hidden="true"
 										/>
 									</span>
-									<span className="pixel-num rounded-lg bg-muted px-2 py-1 text-[11px] text-muted-foreground">
-										{game.cefr}
-									</span>
+									<Badge variant="secondary">{game.cefr}</Badge>
 								</div>
 								<div className="flex-1">
-									<h3 className="text-xl font-bold">{game.title}</h3>
+									<h3 className="font-display text-lg font-bold">
+										{game.title}
+									</h3>
 									<p className="line-clamp-2 text-sm text-muted-foreground">
 										{game.description}
 									</p>
 								</div>
 								<div className="flex items-center justify-between gap-2">
-									<Badge variant="secondary" className="font-normal">
-										{game.difficulty}
+									<Badge variant="secondary">{game.difficulty}</Badge>
+									<Badge tone="gold" variant="secondary">
+										{game.xp}
 									</Badge>
-									<span className="pixel-num text-xs text-amber-700 dark:text-gold">
-										+{game.xp}
-									</span>
 								</div>
 							</Link>
 						</li>
 					))}
 				</ul>
-			</section>
+			</Section>
 
 			<HubGrid
-				eyebrow="Treinos"
-				title="Exercícios de frase"
+				title="Treinos de frase"
+				description="Monte, corrija e complete frases em poucos minutos."
 				links={PLAY_DRILLS}
 			/>
 		</PageContainer>

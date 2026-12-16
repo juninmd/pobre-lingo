@@ -1,14 +1,12 @@
+import { RadioGroup } from "@juninmd/sonido";
 import { Volume2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useQuestionAudio } from "@/hooks/useQuestionAudio";
 import { MAX_ITEMS } from "@/lib/placement/adaptive";
 import type { PlacementItem } from "@/lib/placement/types";
-import { cn } from "@/lib/utils";
 
 interface AdaptiveQuestionCardProps {
 	item: PlacementItem;
@@ -75,33 +73,17 @@ export function AdaptiveQuestionCard({
 						</p>
 					)}
 					<RadioGroup
+						role="radiogroup"
+						variant="cards"
+						label={item.prompt}
+						className="[&_.sn-radio-group__legend]:sr-only"
 						value={selected ?? ""}
-						onValueChange={setSelected}
-						className="space-y-3"
-					>
-						{item.options.map((option, optionIndex) => (
-							<div
-								key={option}
-								className={cn(
-									"flex items-center gap-3 rounded-lg border p-4 transition-colors",
-									selected === String(optionIndex)
-										? "border-primary bg-primary/5"
-										: "hover:bg-accent",
-								)}
-							>
-								<RadioGroupItem
-									value={String(optionIndex)}
-									id={`item-option-${optionIndex}`}
-								/>
-								<Label
-									htmlFor={`item-option-${optionIndex}`}
-									className="flex-1 cursor-pointer"
-								>
-									{option}
-								</Label>
-							</div>
-						))}
-					</RadioGroup>
+						onChange={setSelected}
+						options={item.options.map((option, optionIndex) => ({
+							value: String(optionIndex),
+							label: option,
+						}))}
+					/>
 					<Button
 						onClick={submit}
 						disabled={selected === null || (!!item.audioText && !audio.heard)}

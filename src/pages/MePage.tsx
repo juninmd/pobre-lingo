@@ -16,8 +16,8 @@ export default function MePage() {
 			<ProfileCard />
 			<WeeklyGoalWidget />
 			<HubGrid
-				eyebrow="Seu espaço"
 				title="Progresso e ajustes"
+				description="Seu progresso, conquistas, teste de nível e configurações."
 				links={ME_LINKS}
 			/>
 		</PageContainer>

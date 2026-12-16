@@ -1,16 +1,5 @@
+import { AlertDialog } from "@juninmd/sonido";
 import { AlertTriangle, Trash2 } from "lucide-react";
-import {
-	AlertDialog,
-	AlertDialogAction,
-	AlertDialogCancel,
-	AlertDialogContent,
-	AlertDialogDescription,
-	AlertDialogFooter,
-	AlertDialogHeader,
-	AlertDialogTitle,
-	AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import { Button } from "@/components/ui/button";
 import { collectAppStorage } from "@/lib/backup";
 import { hardNavigate } from "@/lib/pageReload";
 
@@ -24,36 +13,31 @@ export function ResetProgressDialog() {
 
 	return (
 		<AlertDialog>
-			<AlertDialogTrigger asChild>
-				<Button
-					variant="outline"
-					className="gap-2 text-destructive border-destructive/40 hover:bg-destructive/10"
-				>
-					<Trash2 className="h-4 w-4" aria-hidden="true" />
-					Apagar tudo
-				</Button>
-			</AlertDialogTrigger>
-			<AlertDialogContent>
-				<AlertDialogHeader>
-					<AlertDialogTitle className="flex items-center gap-2">
-						<AlertTriangle className="h-5 w-5 text-destructive" />
+			<AlertDialog.Trigger variant="danger" appearance="outline">
+				<Trash2 className="h-4 w-4" aria-hidden="true" />
+				Apagar tudo
+			</AlertDialog.Trigger>
+			<AlertDialog.Content>
+				<AlertDialog.Header>
+					<AlertDialog.Title className="flex items-center gap-2">
+						<AlertTriangle
+							className="h-5 w-5 text-destructive"
+							aria-hidden="true"
+						/>
 						Apagar todo o progresso?
-					</AlertDialogTitle>
-					<AlertDialogDescription>
+					</AlertDialog.Title>
+					<AlertDialog.Description>
 						Ofensiva, XP, PobreCoins, conquistas, cards de revisão e caderninho
 						serão perdidos. Não dá para desfazer.
-					</AlertDialogDescription>
-				</AlertDialogHeader>
-				<AlertDialogFooter>
-					<AlertDialogCancel>Cancelar</AlertDialogCancel>
-					<AlertDialogAction
-						onClick={handleReset}
-						className="bg-destructive hover:bg-destructive/90"
-					>
+					</AlertDialog.Description>
+				</AlertDialog.Header>
+				<AlertDialog.Footer>
+					<AlertDialog.Cancel>Cancelar</AlertDialog.Cancel>
+					<AlertDialog.Action variant="danger" onClick={handleReset}>
 						Apagar tudo
-					</AlertDialogAction>
-				</AlertDialogFooter>
-			</AlertDialogContent>
+					</AlertDialog.Action>
+				</AlertDialog.Footer>
+			</AlertDialog.Content>
 		</AlertDialog>
 	);
 }

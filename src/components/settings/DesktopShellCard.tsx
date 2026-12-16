@@ -1,3 +1,4 @@
+import { SettingSwitch } from "@juninmd/sonido";
 import { MonitorUp } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
@@ -7,8 +8,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { useEnglishVoiceStatus } from "@/lib/desktop/voiceSupport";
 
 async function autostart() {
@@ -52,22 +51,17 @@ export function DesktopShellCard() {
 				</CardDescription>
 			</CardHeader>
 			<CardContent className="space-y-3">
-				<div className="flex items-start justify-between gap-4">
-					<div className="min-w-0">
-						<Label htmlFor="autostart" className="font-semibold">
-							Iniciar com o Windows
-						</Label>
-						<p className="mt-1 text-xs text-muted-foreground">
-							Abre minimizado na bandeja ao ligar o computador.
-						</p>
-					</div>
-					<Switch id="autostart" checked={enabled} onCheckedChange={toggle} />
-				</div>
-				<p className="text-xs text-muted-foreground">
+				<SettingSwitch
+					label="Iniciar com o Windows"
+					description="Abre minimizado na bandeja ao ligar o computador."
+					checked={enabled}
+					onChange={toggle}
+				/>
+				<p className="text-[13px] text-muted-foreground">
 					Atalho global para salvar uma palavra copiada: Ctrl + Alt + D.
 				</p>
 				{voice === "missing" && (
-					<p role="status" className="rounded-xl bg-muted/40 p-3 text-xs">
+					<p role="status" className="rounded-xl bg-muted/40 p-3 text-[13px]">
 						Nenhuma voz em inglês instalada no Windows, então o áudio das
 						palavras sairá com a pronúncia errada. Instale em Configurações do
 						Windows &gt; Hora e idioma &gt; Idioma e região &gt; English &gt;

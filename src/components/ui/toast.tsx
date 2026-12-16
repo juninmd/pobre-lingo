@@ -100,6 +100,7 @@ const ToastClose = React.forwardRef<
 			className,
 		)}
 		toast-close=""
+		aria-label="Fechar aviso"
 		{...props}
 	>
 		<X className="h-4 w-4" />

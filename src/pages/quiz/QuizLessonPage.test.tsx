@@ -66,7 +66,8 @@ describe("Quiz page accessibility", () => {
 
 		for (
 			let i = 0;
-			i < 10 && !document.activeElement?.matches('[role="radio"]');
+			i < 10 &&
+			!document.activeElement?.matches('[role="radio"], input[type="radio"]');
 			i++
 		)
 			tab();

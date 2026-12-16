@@ -1,4 +1,4 @@
-import { BookOpen, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import React from "react";
 import { useCurriculumProgress } from "@/hooks/useCurriculumProgress";
 import { useIdleReady } from "@/hooks/useIdleReady";
@@ -48,26 +48,19 @@ export function LearningTimeline() {
 		: unitsWithModules.slice(0, eagerUnits);
 
 	return (
-		<div className="w-full max-w-2xl mx-auto pb-32 min-h-screen relative flex flex-col gap-8">
-			{/* Intro / Header */}
-			<div className="mb-8 text-center space-y-2 pt-8 px-4">
-				<div className="inline-flex items-center justify-center p-3 rounded-full bg-primary/10 text-primary mb-2">
-					<BookOpen className="w-8 h-8" />
-				</div>
-				<h1 className="text-3xl md:text-4xl font-black tracking-tight text-foreground [data-theme=pobre-lingo]:text-gold">
-					Sua Jornada
-				</h1>
-				<p className="text-muted-foreground max-w-md mx-auto text-sm md:text-base">
-					Complete os capítulos para desbloquear novos conhecimentos e dominar o
-					inglês.
+		<div className="relative flex w-full max-w-3xl flex-col gap-6">
+			<header className="space-y-1">
+				<h2 className="font-display text-2xl font-bold">Sua jornada</h2>
+				<p className="text-sm text-muted-foreground">
+					Complete os capítulos para desbloquear o próximo nível de inglês.
 				</p>
-			</div>
+			</header>
 
 			{shownUnits.map((unit) => (
 				// Unidades fora da tela não entram em estilo, layout nem pintura até a
 				// rolagem chegar perto. A margem negativa dá espaço ao cabeçalho da
 				// unidade, que sangra para os lados e seria cortado pela contenção.
-				<div key={unit.id} className="defer-render -mx-3 px-3 sm:-mx-4 sm:px-4">
+				<div key={unit.id} className="defer-render -mx-4 px-4">
 					<React.Suspense
 						fallback={
 							<div className="h-32 mb-12 animate-pulse bg-muted/40 rounded-2xl w-full max-w-2xl mx-auto border border-border/40" />
@@ -84,9 +77,9 @@ export function LearningTimeline() {
 			))}
 
 			{/* End of Journey */}
-			<div className="text-center py-12 text-muted-foreground">
-				<Sparkles className="w-12 h-12 mx-auto mb-4 text-muted-foreground/50" />
-				<p className="text-sm font-medium">To be continued...</p>
+			<div className="py-8 text-center text-muted-foreground">
+				<Sparkles className="mx-auto mb-3 h-8 w-8" aria-hidden="true" />
+				<p className="text-sm font-medium">Novos capítulos em breve.</p>
 			</div>
 		</div>
 	);

@@ -81,7 +81,7 @@ export default function NotebookPage() {
 				/>
 			) : (
 				<Tabs defaultValue="lista">
-					<TabsList className="mb-6">
+					<TabsList label="Caderninho" className="mb-6">
 						<TabsTrigger value="lista">Lista ({entries.length})</TabsTrigger>
 						<TabsTrigger value="revisar">Revisar</TabsTrigger>
 					</TabsList>

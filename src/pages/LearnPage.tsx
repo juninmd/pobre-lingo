@@ -1,4 +1,5 @@
-import { Loader2 } from "lucide-react";
+import { PageHeader } from "@juninmd/sonido";
+import { GraduationCap, Loader2 } from "lucide-react";
 import { lazy, Suspense } from "react";
 import { PageContainer } from "@/components/common/PageContainer";
 import { SEO } from "@/components/common/SEO";
@@ -24,12 +25,13 @@ export default function LearnPage() {
 				title="Aprender"
 				description="Sua jornada, habilidades, referência e métodos de estudo no PobreLingo."
 			/>
-			<header className="space-y-1">
-				<p className="eyebrow">Aprender</p>
-				<h1 className="text-4xl font-extrabold sm:text-5xl">
-					Tudo o que dá para estudar
-				</h1>
-			</header>
+			<PageHeader
+				titleAs="h1"
+				variant="plain"
+				icon={<GraduationCap aria-hidden="true" />}
+				title="Aprender"
+				description="A trilha de lições, as habilidades e a referência, tudo num lugar."
+			/>
 
 			<section>
 				<Suspense
@@ -41,8 +43,16 @@ export default function LearnPage() {
 				</Suspense>
 			</section>
 			<FluencyJourneyCard />
-			<HubGrid eyebrow="Pratique" title="Habilidades" links={LEARN_SKILLS} />
-			<HubGrid eyebrow="Consulte" title="Referência" links={LEARN_REFERENCE} />
+			<HubGrid
+				title="Habilidades"
+				description="Treinos curtos para ouvir, falar, ler e escrever."
+				links={LEARN_SKILLS}
+			/>
+			<HubGrid
+				title="Referência"
+				description="Regras, dicionário, caderninho e portfólio."
+				links={LEARN_REFERENCE}
+			/>
 
 			<div className="defer-render">
 				{idle && (

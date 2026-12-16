@@ -15,16 +15,6 @@ vi.mock("@/contexts/ThemeContext", () => ({
 	useTheme: () => ({ theme: "light", setTheme: vi.fn() }),
 }));
 
-vi.mock("@/hooks/useCurriculumProgress", () => ({
-	useCurriculumProgress: () => ({ userLevel: 5 }),
-}));
-
-vi.mock("@/components/ui/sidebar", () => ({
-	SidebarTrigger: ({ children }: { children: React.ReactNode }) => (
-		<div>{children}</div>
-	),
-}));
-
 vi.mock("@/components/notifications/NotificationCenter", () => ({
 	NotificationCenter: () => (
 		<div data-testid="notification-center">Notifications</div>
@@ -40,25 +30,26 @@ vi.mock("@/components/common/GlobalSearchTrigger", () => ({
 }));
 
 describe("Header", () => {
-	it("renders title, user level, and gems correctly", () => {
-		const onSearchOpen = vi.fn();
+	it("shows the brand, the coins, the search and the notifications", () => {
 		render(
 			<BrowserRouter>
-				<Header onSearchOpen={onSearchOpen} />
+				<Header onSearchOpen={vi.fn()} />
 			</BrowserRouter>,
 		);
 
-		// The title falls back to "PobreLingo" if the path doesn't match an item in allNavItems
 		expect(screen.getAllByText("PobreLingo").length).toBeGreaterThan(0);
-
-		// Gamification stats
-		expect(screen.getByText("Nvl 5")).toBeInTheDocument();
-		expect(screen.getByText("42")).toBeInTheDocument(); // Pobrecoins
-
-		// Notification center mock
+		expect(screen.getByTitle("PobreCoins")).toHaveTextContent("42");
 		expect(screen.getByTestId("notification-center")).toBeInTheDocument();
+		expect(screen.getAllByTestId("search-trigger").length).toBeGreaterThan(0);
+		expect(screen.getByRole("button", { name: "Tema" })).toBeInTheDocument();
+	});
 
-		// Global search mock
-		expect(screen.getByTestId("search-trigger")).toBeInTheDocument();
+	it("keeps no page title of its own: each page brings its h1", () => {
+		render(
+			<BrowserRouter>
+				<Header onSearchOpen={vi.fn()} />
+			</BrowserRouter>,
+		);
+		expect(screen.queryByRole("heading", { level: 1 })).toBeNull();
 	});
 });

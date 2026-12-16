@@ -2,27 +2,30 @@
 // permite script inline.
 (() => {
 	// 1. Tema salvo, para a casca não piscar em branco no tema escuro.
-	//    Mesma regra do ThemeProvider (src/contexts/ThemeContext.tsx).
+	//    Mesma regra de resolveTheme (src/lib/themes.ts).
 	const root = document.documentElement;
-	// `data-theme` é a pele do Sonido; as classes guardam o tema do app.
-	const SONIDO_THEME = {
-		light: "light",
-		dark: "canto",
-		"pobre-lingo": "canto",
-	};
-	let theme = "light";
+	// Os temas são os do Sonido (`data-theme`); os claros não levam `dark`.
+	const THEMES = [
+		"dark",
+		"light",
+		"hueco-mundo",
+		"canto",
+		"canto-claro",
+		"dracula",
+		"glass",
+		"aurora",
+	];
+	const LIGHT = ["light", "canto-claro"];
+	let theme = "canto-claro";
 	try {
-		theme = localStorage.getItem("vite-ui-theme") || "light";
+		const stored = localStorage.getItem("vite-ui-theme");
+		if (stored === "pobre-lingo") theme = "canto";
+		else if (THEMES.includes(stored)) theme = stored;
 	} catch {
-		// Armazenamento bloqueado: segue no tema claro.
+		// Armazenamento bloqueado: segue no tema padrão.
 	}
-	if (theme !== "dark" && theme !== "pobre-lingo") theme = "light";
-	root.setAttribute("data-theme", SONIDO_THEME[theme]);
-	if (theme === "pobre-lingo") {
-		root.classList.add("dark", "pobre-lingo");
-	} else {
-		root.classList.add(theme);
-	}
+	root.setAttribute("data-theme", theme);
+	if (!LIGHT.includes(theme)) root.classList.add("dark");
 
 	// 2. Na tela inicial, adianta os chunks dela. O build deixa a lista em
 	//    <link rel="home-preload" data-home="<base>"> inertes

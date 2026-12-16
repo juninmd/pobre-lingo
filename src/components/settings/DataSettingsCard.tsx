@@ -1,3 +1,4 @@
+import { SettingSwitch } from "@juninmd/sonido";
 import { Check, Download, Upload } from "lucide-react";
 import { type ChangeEvent, useRef, useState } from "react";
 import { ResetProgressDialog } from "@/components/settings/ResetProgressDialog";
@@ -9,8 +10,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import {
 	hasAnalyticsConsent,
 	setAnalyticsConsent,
@@ -132,21 +131,12 @@ export function DataSettingsCard() {
 						{skippedNotice} Recarregando com o restante do backup…
 					</p>
 				)}
-				<div className="flex items-start justify-between gap-4">
-					<Label htmlFor="analytics-consent" className="space-y-1">
-						<span className="block font-semibold">Ajudar a melhorar o app</span>
-						<span className="block text-sm font-normal text-muted-foreground">
-							Grava sessões (LogRocket) para achar bugs. Textos digitados, o
-							chat com o tutor e seus textos importados são ocultados. Desligado
-							por padrão; vale a partir da próxima abertura do app.
-						</span>
-					</Label>
-					<Switch
-						id="analytics-consent"
-						checked={consent}
-						onCheckedChange={handleConsent}
-					/>
-				</div>
+				<SettingSwitch
+					label="Ajudar a melhorar o app"
+					description="Grava sessões (LogRocket) para achar bugs. Textos digitados, o chat com o tutor e seus textos importados são ocultados. Desligado por padrão; vale a partir da próxima abertura do app."
+					checked={consent}
+					onChange={handleConsent}
+				/>
 			</CardContent>
 		</Card>
 	);

@@ -27,9 +27,7 @@ describe("useBrowserAi", () => {
 
 		let reply = "";
 		await act(async () => {
-			reply = await result.current.ask([
-				{ role: "user", content: "Hi" },
-			]);
+			reply = await result.current.ask([{ role: "user", content: "Hi" }]);
 		});
 		expect(provider.load).toHaveBeenCalledWith(
 			"system prompt",

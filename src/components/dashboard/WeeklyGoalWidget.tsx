@@ -1,5 +1,6 @@
 import { Calendar, Check, TrendingUp } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { useCurriculumProgress } from "@/hooks/useCurriculumProgress";
@@ -35,61 +36,59 @@ export function WeeklyGoalWidget() {
 	const days = ["D", "S", "T", "Q", "Q", "S", "S"];
 
 	return (
-		<Card className="glass-card bg-gradient-to-br from-teal-50/50 to-emerald-50/50 dark:from-teal-950/20 dark:to-emerald-950/20 border-teal-200/50 dark:border-teal-800/50">
-			<CardHeader className="pb-2 flex flex-row items-center justify-between">
-				<CardTitle className="text-sm font-bold flex items-center gap-2 text-teal-700 dark:text-teal-400">
-					<Calendar className="w-4 h-4" />
-					Meta Semanal
+		<Card>
+			<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+				<CardTitle className="flex items-center gap-2 font-display text-lg font-bold">
+					<Calendar className="h-5 w-5 text-primary" aria-hidden="true" />
+					Meta semanal
 				</CardTitle>
 				{isCompleted && (
-					<div className="bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 p-1 rounded-full">
-						<Check className="w-3.5 h-3.5" />
-					</div>
+					<Badge tone="success" variant="secondary">
+						<Check className="h-3.5 w-3.5" aria-hidden="true" />
+						Cumprida
+					</Badge>
 				)}
 			</CardHeader>
 			<CardContent className="space-y-4">
 				<div className="flex justify-between items-end mb-1">
 					<div className="space-y-1">
-						<p className="text-2xl font-black text-teal-900 dark:text-teal-300">
+						<p className="font-display text-2xl font-bold">
 							{weeklyCount}{" "}
-							<span className="text-sm font-semibold text-teal-700 dark:text-teal-400">
+							<span className="text-sm font-semibold text-muted-foreground">
 								/ {WEEKLY_GOAL}
 							</span>
 						</p>
-						<p className="text-xs font-medium text-teal-800 dark:text-teal-300">
+						<p className="text-[13px] text-muted-foreground">
 							Lições concluídas nesta semana
 						</p>
 					</div>
 					<TrendingUp
-						className={`w-8 h-8 ${isCompleted ? "text-emerald-500" : "text-teal-400"} opacity-50`}
+						className="h-8 w-8 text-muted-foreground"
+						aria-hidden="true"
 					/>
 				</div>
 
 				<div className="space-y-1.5">
-					<Progress
-						value={progressPct}
-						className="h-2.5 bg-teal-100 dark:bg-teal-950"
-						aria-label="Meta semanal"
-					/>
-					<div className="flex justify-between text-[11px] uppercase font-bold tracking-wider text-teal-800 dark:text-teal-300">
+					<Progress value={progressPct} aria-label="Meta semanal" />
+					<div className="flex justify-between text-[13px] text-muted-foreground">
 						<span>Progresso</span>
 						<span>{progressPct}%</span>
 					</div>
 				</div>
 
 				{/* Weekly mini calendar representation */}
-				<div className="flex justify-between pt-2">
+				<div className="flex justify-between pt-2" aria-hidden="true">
 					{days.map((day, idx) => {
 						const dayKey = `calendar-day-${idx}`;
 						return (
 							<div key={dayKey} className="flex flex-col items-center gap-1">
 								<div
-									className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold transition-all ${
+									className={`flex h-7 w-7 items-center justify-center rounded-full text-[13px] font-semibold ${
 										idx === currentDay
-											? "bg-teal-700 text-white shadow-md ring-2 ring-teal-200 dark:ring-teal-800"
+											? "bg-primary text-primary-foreground"
 											: idx < currentDay
-												? "bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-400"
-												: "bg-muted/50 text-muted-foreground"
+												? "bg-secondary text-foreground"
+												: "bg-muted text-muted-foreground"
 									}`}
 								>
 									{day}

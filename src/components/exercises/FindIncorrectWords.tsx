@@ -1,17 +1,10 @@
 "use client";
 
-import {
-	CheckCircle,
-	Eye,
-	EyeOff,
-	RefreshCw,
-	SearchX,
-	XCircle,
-} from "lucide-react";
+import { Alert, Separator } from "@juninmd/sonido";
+import { Eye, EyeOff, RefreshCw, SearchX } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { LessonProgressBar } from "@/components/curriculum/LessonProgressBar";
 import { GrammarHintBanner } from "@/components/exercises/GrammarHintBanner";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,7 +22,6 @@ import {
 	findIncorrectWordsExercises,
 	type WordToken,
 } from "@/lib/exerciseData";
-import { Separator } from "../ui/separator";
 
 interface FeedbackDetail {
 	status: "correct_identification" | "missed_error" | "wrong_selection";
@@ -345,42 +337,14 @@ export function FindIncorrectWords() {
 										return (
 											<Alert
 												key={token.id}
-												variant={
-													feedback.status === "wrong_selection" ||
-													feedback.status === "missed_error"
-														? "destructive"
-														: "default"
-												}
-												className={
+												tone={
 													feedback.status === "correct_identification"
-														? "bg-green-500/10 border-green-500/30"
-														: feedback.status === "missed_error" ||
-																feedback.status === "wrong_selection"
-															? "bg-yellow-500/10 border-yellow-500/30"
-															: ""
+														? "success"
+														: "warning"
 												}
+												title={alertTitle}
 											>
-												<div className="flex items-center">
-													{feedback.status === "correct_identification" && (
-														<CheckCircle className="h-5 w-5 mr-2 text-green-600" />
-													)}
-													{(feedback.status === "missed_error" ||
-														feedback.status === "wrong_selection") && (
-														<XCircle className="h-5 w-5 mr-2 text-yellow-600" />
-													)}
-													<AlertTitle
-														className={
-															feedback.status === "correct_identification"
-																? "text-green-700"
-																: "text-yellow-700"
-														}
-													>
-														{alertTitle}
-													</AlertTitle>
-												</div>
-												<AlertDescription className="text-foreground/90 mt-1 pl-7">
-													{descriptionElements}
-												</AlertDescription>
+												{descriptionElements}
 											</Alert>
 										);
 									}
@@ -392,15 +356,9 @@ export function FindIncorrectWords() {
 											feedbackDetails[k].status !== "missed_error" &&
 											feedbackDetails[k].status !== "wrong_selection",
 									) && (
-										<Alert className="bg-green-500/10 border-green-500/30">
-											<CheckCircle className="h-5 w-5 text-green-600" />
-											<AlertTitle className="text-green-700">
-												Parabéns!
-											</AlertTitle>
-											<AlertDescription>
-												Não havia erros neste texto, ou você não selecionou
-												nenhuma palavra incorretamente!
-											</AlertDescription>
+										<Alert tone="success" title="Parabéns!">
+											Não havia erros neste texto, ou você não selecionou
+											nenhuma palavra incorretamente!
 										</Alert>
 									)}
 							</div>

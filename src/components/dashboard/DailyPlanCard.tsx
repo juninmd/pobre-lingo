@@ -67,7 +67,7 @@ export function DailyPlanCard() {
 			href: "/content",
 			icon: Library,
 			label: "Prateleira",
-			detail: tip ? tip.title : "dica do dia",
+			detail: tip ? `Dica: ${tip.title}` : "Dica do dia",
 		},
 		{
 			href: "/word-test",
@@ -80,14 +80,14 @@ export function DailyPlanCard() {
 	];
 
 	return (
-		<Card className="glass-card border-primary/20">
-			<CardContent className="space-y-3 p-4 sm:p-5">
+		<Card>
+			<CardContent className="space-y-4 p-5">
 				<div className="flex flex-wrap items-center justify-between gap-2">
-					<h2 className="flex items-center gap-2 text-base font-bold">
+					<h2 className="flex items-center gap-2 font-display text-lg font-bold">
 						<Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />
 						Plano do dia
 					</h2>
-					<span className="flex items-center gap-1 text-xs text-muted-foreground">
+					<span className="flex items-center gap-1 text-[13px] text-muted-foreground">
 						<Timer className="h-3.5 w-3.5" aria-hidden="true" />
 						15 min que cobrem fala, leitura e vocabulário
 					</span>
@@ -98,7 +98,7 @@ export function DailyPlanCard() {
 						<li key={href}>
 							<Link
 								to={href}
-								className="flex h-full items-start gap-2.5 rounded-xl border p-3 hover:border-primary/60 hover:bg-primary/5 focus-visible:outline-2 focus-visible:outline-primary"
+								className="flex h-full items-start gap-2.5 rounded-xl border border-border bg-muted/40 p-3 transition-colors hover:border-primary/60 hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
 							>
 								<Icon
 									className="mt-0.5 h-4 w-4 shrink-0 text-brand-aqua"
@@ -106,7 +106,7 @@ export function DailyPlanCard() {
 								/>
 								<span className="min-w-0 flex-1">
 									<span className="block text-sm font-semibold">{label}</span>
-									<span className="block truncate text-xs text-muted-foreground">
+									<span className="block truncate text-[13px] text-muted-foreground">
 										{detail}
 									</span>
 								</span>
@@ -121,10 +121,10 @@ export function DailyPlanCard() {
 
 				<Link
 					to="/league"
-					className="flex items-center justify-between gap-2 rounded-lg bg-amber-500/10 px-3 py-2 text-xs hover:bg-amber-500/15 focus-visible:outline-2 focus-visible:outline-primary"
+					className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-muted px-3 py-2 text-[13px] transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring"
 				>
 					<span className="flex items-center gap-1.5 font-semibold">
-						<Crown className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
+						<Crown className="h-3.5 w-3.5 text-brand-gold" aria-hidden="true" />
 						Liga {league.division.namePt} · {league.standings.rank}º de{" "}
 						{league.standings.total}
 					</span>

@@ -21,7 +21,7 @@ export default function TracksPage() {
 			/>
 
 			<Tabs defaultValue={tracks[0].id}>
-				<TabsList aria-label="Escolha uma trilha">
+				<TabsList label="Escolha uma trilha">
 					{tracks.map((track) => (
 						<TabsTrigger key={track.id} value={track.id}>
 							{track.title}

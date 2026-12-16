@@ -1,13 +1,7 @@
-import {
-	ArrowRight,
-	BookOpen,
-	Clock,
-	PartyPopper,
-	Play,
-	Star,
-} from "lucide-react";
+import { ArrowRight, BookOpen, Clock, PartyPopper, Star } from "lucide-react";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useCurriculumProgress } from "@/hooks/useCurriculumProgress";
@@ -42,16 +36,14 @@ export function ContinueLearningCard() {
 
 	if (!next) {
 		return (
-			<Card className="border-2 border-green-400/50 bg-gradient-to-r from-green-50/80 to-emerald-50/80 dark:from-green-950/30 dark:to-emerald-950/30">
-				<CardContent className="p-4 sm:p-5 flex items-center gap-4">
-					<div className="p-3 rounded-xl bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400">
-						<PartyPopper className="w-7 h-7" />
-					</div>
-					<div>
-						<p className="font-bold text-green-700 dark:text-green-300 text-base">
-							Curso completo!
-						</p>
-						<p className="text-sm text-green-600/80 dark:text-green-400/70">
+			<Card>
+				<CardContent className="flex items-center gap-4 p-5">
+					<span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-muted text-primary">
+						<PartyPopper className="h-6 w-6" aria-hidden="true" />
+					</span>
+					<div className="min-w-0">
+						<h2 className="font-display text-lg font-bold">Curso completo!</h2>
+						<p className="text-sm text-muted-foreground">
 							Você completou toda a jornada. Parabéns!
 						</p>
 					</div>
@@ -64,66 +56,42 @@ export function ContinueLearningCard() {
 	const ModuleIcon = getIcon(module.icon, BookOpen);
 
 	return (
-		<Card className="next-step lift rounded-3xl border-2 border-primary/25 bg-card relative overflow-hidden group @container">
-			{/* Shimmer effect */}
-			<div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:animate-[shimmer_1.5s_infinite] pointer-events-none" />
-
-			<CardContent className="p-4 sm:p-5 md:p-6 relative z-10">
-				<div className="flex flex-col @2xl:flex-row items-start @2xl:items-center gap-4 @2xl:gap-6">
-					<div className="flex items-center gap-4 flex-1 w-full min-w-0">
-						{/* Module Icon */}
-						<div
-							className={cn(
-								"flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl shrink-0 text-white shadow-lg ring-4 ring-background",
-								module.color,
-							)}
-						>
-							<ModuleIcon className="w-7 h-7 sm:w-8 sm:h-8 drop-shadow-md" />
-						</div>
-
-						{/* Content */}
-						<div className="flex-1 min-w-0">
-							<div className="flex items-center gap-2 mb-1">
-								<span className="eyebrow shrink-0 whitespace-nowrap">
-									Próximo passo
-								</span>
-								<p className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-muted-foreground truncate">
-									{module.title_pt}
-								</p>
-							</div>
-							<h3 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-foreground truncate group-hover:text-primary transition-colors">
-								{lesson.title_pt}
-							</h3>
-							<div className="flex items-center gap-3 mt-1.5 text-xs sm:text-sm font-semibold text-muted-foreground">
-								<span className="flex items-center gap-1.5 bg-primary/10 text-primary px-2.5 py-1 rounded-md border border-primary/20 shadow-sm">
-									<Clock className="w-3.5 h-3.5" />
-									Apenas {lesson.estimatedMinutes} min
-								</span>
-								<span className="flex items-center gap-1.5 text-amber-800 dark:text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-md border border-amber-500/20 shadow-sm">
-									<Star className="w-3.5 h-3.5 fill-current" />+
-									{lesson.xpReward} XP
-								</span>
-							</div>
+		<Card className="next-step @container">
+			<CardContent className="flex flex-col gap-4 p-5 @2xl:flex-row @2xl:items-center @2xl:gap-6 sm:p-6">
+				<div className="flex min-w-0 flex-1 items-center gap-4">
+					<span
+						className={cn(
+							"grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-white",
+							module.color,
+						)}
+					>
+						<ModuleIcon className="h-7 w-7" aria-hidden="true" />
+					</span>
+					<div className="min-w-0 flex-1">
+						<p className="truncate text-[13px] font-semibold text-muted-foreground">
+							Próximo passo · {module.title_pt}
+						</p>
+						<h2 className="font-display text-xl font-bold leading-tight sm:text-2xl">
+							{lesson.title_pt}
+						</h2>
+						<div className="mt-2 flex flex-wrap gap-2">
+							<Badge tone="accent" variant="secondary">
+								<Clock className="h-3.5 w-3.5" aria-hidden="true" />
+								{lesson.estimatedMinutes} min
+							</Badge>
+							<Badge tone="gold" variant="secondary">
+								<Star className="h-3.5 w-3.5" aria-hidden="true" />+
+								{lesson.xpReward} XP
+							</Badge>
 						</div>
 					</div>
-
-					{/* CTA */}
-					<Button
-						asChild
-						variant="gamified"
-						size="lg"
-						className="w-full @2xl:w-auto shrink-0 gap-2 font-black text-base rounded-xl group/btn h-12 sm:h-14 px-6 relative overflow-hidden"
-					>
-						<Link to={link} aria-label={`Começar agora: ${lesson.title_pt}`}>
-							<div className="absolute inset-0 bg-white/20 dark:bg-white/10 w-full h-full -translate-x-full group-hover/btn:animate-[shimmer_1s_infinite] pointer-events-none" />
-							<Play className="w-5 h-5 sm:w-6 sm:h-6 fill-current group-hover/btn:scale-125 transition-transform" />
-							<span className="text-sm sm:text-base">
-								Continuar de onde parei
-							</span>
-							<ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 ml-1 group-hover/btn:translate-x-1.5 transition-transform" />
-						</Link>
-					</Button>
 				</div>
+				<Button asChild size="lg" className="w-full shrink-0 @2xl:w-auto">
+					<Link to={link} aria-label={`Começar agora: ${lesson.title_pt}`}>
+						Continuar de onde parei
+						<ArrowRight className="h-5 w-5" aria-hidden="true" />
+					</Link>
+				</Button>
 			</CardContent>
 		</Card>
 	);

@@ -71,9 +71,7 @@ export function WordTestResult({
 					</p>
 					<div className="flex items-center justify-center gap-2 pt-1">
 						<CefrBadge level={estimate.level} />
-						{xp !== undefined && (
-							<Badge tone="success">+{xp} XP</Badge>
-						)}
+						{xp !== undefined && <Badge tone="success">+{xp} XP</Badge>}
 						{answers.length > 0 && (
 							<span className="text-xs text-muted-foreground">
 								{answers.filter((answer) => answer.correct).length} de{" "}

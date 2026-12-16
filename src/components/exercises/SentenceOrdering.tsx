@@ -1,17 +1,11 @@
 "use client";
 
-import {
-	CheckCircle,
-	Languages,
-	RefreshCw,
-	Shuffle,
-	XCircle,
-} from "lucide-react";
+import { Alert } from "@juninmd/sonido";
+import { Languages, RefreshCw, Shuffle } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { LessonProgressBar } from "@/components/curriculum/LessonProgressBar";
 import { GrammarHintBanner } from "@/components/exercises/GrammarHintBanner";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -239,34 +233,24 @@ export function SentenceOrdering() {
 
 					{isCorrect !== null && (
 						<Alert
-							className={`mt-4 ${isCorrect ? "border-green-500 bg-green-500/10" : "border-red-500 bg-red-500/10"}`}
+							tone={isCorrect ? "success" : "danger"}
+							title={isCorrect ? "Correto!" : "Incorreto!"}
+							className="mt-4"
 						>
-							{isCorrect ? (
-								<CheckCircle className="h-5 w-5 text-green-500" />
-							) : (
-								<XCircle className="h-5 w-5 text-red-500" />
+							{isCorrect
+								? `A frase "${currentExercise.correctSentence}" está correta!`
+								: `Tente novamente. A resposta correta é: "${currentExercise.correctSentence}"`}
+							{showTranslation && currentExercise.translation_pt && (
+								<div className="mt-2 border-t border-border pt-2">
+									<p className="flex items-center font-semibold text-foreground">
+										<Languages className="mr-2 h-4 w-4" />
+										Tradução:{" "}
+										<span className="italic ml-1 font-normal text-foreground/90">
+											"{currentExercise.translation_pt}"
+										</span>
+									</p>
+								</div>
 							)}
-							<AlertTitle
-								className={isCorrect ? "text-green-700" : "text-red-700"}
-							>
-								{isCorrect ? "Correto!" : "Incorreto!"}
-							</AlertTitle>
-							<AlertDescription className="text-sm text-foreground/80">
-								{isCorrect
-									? `A frase "${currentExercise.correctSentence}" está correta!`
-									: `Tente novamente. A resposta correta é: "${currentExercise.correctSentence}"`}
-								{showTranslation && currentExercise.translation_pt && (
-									<div className="mt-2 pt-2 border-t border-green-500/30">
-										<p className="flex items-center font-semibold text-green-700">
-											<Languages className="mr-2 h-4 w-4" />
-											Tradução:{" "}
-											<span className="italic ml-1 font-normal text-foreground/90">
-												"{currentExercise.translation_pt}"
-											</span>
-										</p>
-									</div>
-								)}
-							</AlertDescription>
 						</Alert>
 					)}
 				</CardContent>

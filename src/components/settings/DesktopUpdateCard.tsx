@@ -69,7 +69,7 @@ export function DesktopUpdateCard() {
 							Versão {phase.update.version} disponível.
 						</p>
 						{phase.update.notes && (
-							<p className="whitespace-pre-line text-xs text-muted-foreground">
+							<p className="whitespace-pre-line text-[13px] text-muted-foreground">
 								{phase.update.notes}
 							</p>
 						)}

@@ -6,8 +6,14 @@ import {
 	useMemo,
 	useState,
 } from "react";
+import {
+	applyTheme,
+	DEFAULT_THEME,
+	resolveTheme,
+	type Theme,
+} from "@/lib/themes";
 
-export type Theme = "dark" | "light" | "pobre-lingo";
+export type { Theme } from "@/lib/themes";
 
 type ThemeProviderProps = {
 	children: React.ReactNode;
@@ -21,30 +27,16 @@ type ThemeProviderState = {
 };
 
 const initialState: ThemeProviderState = {
-	theme: "light",
+	theme: DEFAULT_THEME,
 	setTheme: () => null,
 };
 
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
-const THEMES: readonly Theme[] = ["dark", "light", "pobre-lingo"];
-
-/**
- * Tema do Sonido para cada tema do app. O claro usa a pele clara; os dois
- * escuros usam `canto` (azul-noite), e a ponte de tokens em
- * `styles/sonido-bridge.css` troca as cores pelas do PobreLingo.
- */
-const SONIDO_THEME: Record<Theme, "light" | "canto"> = {
-	light: "light",
-	dark: "canto",
-	"pobre-lingo": "canto",
-};
-
 /** Storage may be blocked or hold a stale/edited value: never trust it. */
 function readTheme(storageKey: string, fallback: Theme): Theme {
 	try {
-		const stored = localStorage.getItem(storageKey);
-		return THEMES.find((theme) => theme === stored) ?? fallback;
+		return resolveTheme(localStorage.getItem(storageKey), fallback);
 	} catch {
 		return fallback;
 	}
@@ -52,7 +44,7 @@ function readTheme(storageKey: string, fallback: Theme): Theme {
 
 export function ThemeProvider({
 	children,
-	defaultTheme = "light",
+	defaultTheme = DEFAULT_THEME,
 	storageKey = "vite-ui-theme",
 	...props
 }: ThemeProviderProps) {
@@ -61,18 +53,7 @@ export function ThemeProvider({
 	);
 
 	useEffect(() => {
-		const root = window.document.documentElement;
-
-		root.classList.remove("light", "dark", "pobre-lingo");
-		// `data-theme` é do Sonido; a identidade do PobreLingo fica nas classes
-		// (`dark`, `pobre-lingo`), que os tokens do app continuam lendo.
-		root.setAttribute("data-theme", SONIDO_THEME[theme]);
-
-		if (theme === "pobre-lingo") {
-			root.classList.add("dark", "pobre-lingo");
-		} else {
-			root.classList.add(theme);
-		}
+		applyTheme(theme);
 	}, [theme]);
 
 	const changeTheme = useCallback(

@@ -86,7 +86,7 @@ export function CloudSyncCard() {
 									<Copy className="h-4 w-4" aria-hidden="true" />
 								</Button>
 							</div>
-							<p className="text-xs text-muted-foreground">
+							<p className="text-[13px] text-muted-foreground">
 								{copied ? "Código copiado. " : ""}
 								Guarde-o: quem tem o código acessa o progresso. Cole-o em outro
 								aparelho para conectá-lo.

@@ -15,23 +15,23 @@ export function FeaturedWheel() {
 	return (
 		<section
 			aria-labelledby="featured-wheel"
-			className="next-step grid items-center gap-6 rounded-3xl border p-5 sm:grid-cols-[1fr_auto] sm:p-7"
+			className="next-step sn-card-surface grid items-center gap-6 rounded-2xl p-5 sm:grid-cols-[1fr_auto] sm:p-7"
 		>
 			<div className="space-y-3">
-				<p className="eyebrow">
-					Novo · nível {level + 1} · {puzzle.theme}
+				<p className="text-[13px] font-semibold text-muted-foreground">
+					Nível {level + 1} · {puzzle.theme}
 				</p>
-				<h2 id="featured-wheel" className="text-3xl font-extrabold sm:text-4xl">
+				<h2 id="featured-wheel" className="font-display text-3xl font-bold">
 					Roda de Palavras
 				</h2>
 				<p className="max-w-prose text-muted-foreground">
 					Arraste pelas letras e ache todas as palavras escondidas. Palavras do
 					dicionário que cabem na roda valem bônus.
 				</p>
-				<p className="pixel-num text-sm text-primary">
+				<p className="text-sm font-semibold text-primary">
 					{found.length}/{total} palavras
 				</p>
-				<Button asChild variant="gamified" size="lg" className="gap-2">
+				<Button asChild size="lg">
 					<Link to="/games/word-wheel">
 						Jogar agora <ArrowRight className="h-4 w-4" aria-hidden="true" />
 					</Link>

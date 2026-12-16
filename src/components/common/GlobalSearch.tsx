@@ -26,8 +26,8 @@ export function GlobalSearch({ open, onOpenChange }: GlobalSearchProps) {
 		useGlobalSearch(open, onOpenChange);
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-xl p-0 gap-0 overflow-hidden">
-				<DialogHeader className="p-4 pb-0 space-y-0">
+			<DialogContent className="sm:max-w-xl">
+				<DialogHeader className="pr-12">
 					<DialogTitle className="sr-only">Pesquisa Global</DialogTitle>
 					<DialogDescription className="sr-only">
 						Pesquise páginas e regras. Use as setas para escolher e Enter para
@@ -56,7 +56,7 @@ export function GlobalSearch({ open, onOpenChange }: GlobalSearchProps) {
 						)}
 					</div>
 				</DialogHeader>
-				<div className="border-t max-h-[60vh] overflow-y-auto p-2">
+				<div className="-mx-2 max-h-[60vh] overflow-y-auto border-t px-2 pt-2">
 					{!results.length && (
 						<div className="py-8 text-center">
 							<SearchX className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
@@ -69,7 +69,7 @@ export function GlobalSearch({ open, onOpenChange }: GlobalSearchProps) {
 					{results.map((result, index) => (
 						<div key={result.href}>
 							{result.type !== results[index - 1]?.type && (
-								<p className="px-3 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+								<p className="px-3 py-1.5 text-[13px] font-semibold text-muted-foreground">
 									{labels[result.type]}
 								</p>
 							)}
@@ -81,7 +81,7 @@ export function GlobalSearch({ open, onOpenChange }: GlobalSearchProps) {
 						</div>
 					))}
 				</div>
-				<div className="border-t p-3 text-xs text-muted-foreground bg-muted/30">
+				<div className="border-t pt-3 text-[13px] text-muted-foreground">
 					↑↓ navegar · Enter selecionar · Esc fechar
 				</div>
 			</DialogContent>

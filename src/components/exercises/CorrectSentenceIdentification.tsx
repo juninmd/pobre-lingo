@@ -1,10 +1,12 @@
-"use client";
+import { Checkbox } from "@juninmd/sonido";
 
+("use client");
+
+import { Alert } from "@juninmd/sonido";
 import { CheckSquare, Languages, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { LessonProgressBar } from "@/components/curriculum/LessonProgressBar";
 import { GrammarHintBanner } from "@/components/exercises/GrammarHintBanner";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,8 +17,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import { useLessonFromUrl } from "@/hooks/useLessonFromUrl";
 import { useSrs } from "@/hooks/useSrs";
 import { useToast } from "@/hooks/useToast";
@@ -174,36 +174,23 @@ export function CorrectSentenceIdentification() {
 					<div className="space-y-3">
 						{currentExercise.choices.map(
 							(choice: CorrectSentenceIdentificationChoice) => (
-								<div
+								<Checkbox
 									key={choice.id}
-									className="flex items-start space-x-3 p-3 border rounded-md hover:bg-muted/50 transition-colors"
-								>
-									<Checkbox
-										id={choice.id}
-										checked={selectedChoices.includes(choice.id)}
-										onCheckedChange={(checked) =>
-											handleCheckboxChange(choice.id, Boolean(checked))
-										}
-										disabled={showFeedback}
-										className="mt-1"
-									/>
-									<Label
-										htmlFor={choice.id}
-										className="text-base text-foreground cursor-pointer flex-1"
-									>
-										{choice.sentence}
-									</Label>
-								</div>
+									label={choice.sentence}
+									checked={selectedChoices.includes(choice.id)}
+									onChange={(checked) =>
+										handleCheckboxChange(choice.id, checked)
+									}
+									disabled={showFeedback}
+									className="rounded-xl border border-border p-3"
+								/>
 							),
 						)}
 					</div>
 
 					{showFeedback && (
-						<Alert className="mt-6 bg-primary/10 border-primary/30">
-							<AlertTitle className="font-semibold text-primary">
-								Explicação Detalhada
-							</AlertTitle>
-							<AlertDescription className="text-foreground/80 space-y-2">
+						<Alert tone="info" title="Explicação detalhada" className="mt-6">
+							<div className="space-y-2">
 								<p>{currentExercise.explanation}</p>
 
 								<div>
@@ -231,7 +218,7 @@ export function CorrectSentenceIdentification() {
 										.every((correctChoice) =>
 											selectedChoices.includes(correctChoice.id),
 										) && (
-										<div className="text-green-600">
+										<div className="text-success">
 											<strong>Você acertou em selecionar:</strong>
 											<ul className="list-disc list-inside ml-4 mt-1">
 												{correctUserChoices.map((c) => (
@@ -259,7 +246,7 @@ export function CorrectSentenceIdentification() {
 										</ul>
 									</div>
 								)}
-							</AlertDescription>
+							</div>
 						</Alert>
 					)}
 				</CardContent>

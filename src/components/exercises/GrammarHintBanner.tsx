@@ -1,7 +1,7 @@
-import { BookOpen, X } from "lucide-react";
+import { Alert } from "@juninmd/sonido";
+import { BookOpen } from "lucide-react";
 import React from "react";
 import { Link } from "react-router-dom";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { findRuleCategory, grammarCategories } from "@/lib/grammarRules";
 
 interface GrammarHintBannerProps {
@@ -28,39 +28,22 @@ export function GrammarHintBanner({
 
 	return (
 		<Alert
-			role="status"
-			className="bg-amber-50/80 border-amber-300 dark:bg-amber-950/30 dark:border-amber-700 animate-in fade-in slide-in-from-top-2 duration-300"
+			tone="warning"
+			title="Dica gramatical"
+			icon={<BookOpen className="h-5 w-5" aria-hidden="true" />}
+			onDismiss={onDismiss}
 		>
-			<BookOpen
-				className="w-4 h-4 text-amber-600 dark:text-amber-400"
-				aria-hidden="true"
-			/>
-			<AlertDescription className="flex items-center justify-between gap-2">
-				<span className="text-sm text-amber-800 dark:text-amber-200">
-					<span className="font-semibold">Dica gramatical: </span>
-					{links.map((l, i) => (
-						<React.Fragment key={l.ruleId}>
-							{i > 0 && ", "}
-							<Link
-								to={`/rules/${l.categoryId}/${l.ruleId}`}
-								className="underline underline-offset-2 hover:text-amber-900 dark:hover:text-amber-100 font-medium"
-							>
-								{l.label}
-							</Link>
-						</React.Fragment>
-					))}
-				</span>
-				{onDismiss && (
-					<button
-						type="button"
-						onClick={onDismiss}
-						className="shrink-0 text-amber-600/70 hover:text-amber-800 dark:text-amber-400/70 dark:hover:text-amber-200 transition-colors"
-						aria-label="Fechar dica"
+			{links.map((l, i) => (
+				<React.Fragment key={l.ruleId}>
+					{i > 0 && ", "}
+					<Link
+						to={`/rules/${l.categoryId}/${l.ruleId}`}
+						className="font-medium text-foreground underline underline-offset-2"
 					>
-						<X className="w-4 h-4" />
-					</button>
-				)}
-			</AlertDescription>
+						{l.label}
+					</Link>
+				</React.Fragment>
+			))}
 		</Alert>
 	);
 }

@@ -1,0 +1,1 @@
+import{f as e}from"./router-Cre4dBAa.js";async function t(t,n){let{invoke:r}=await e(async()=>{let{invoke:e}=await import(`./core-D9moTTOf.js`);return{invoke:e}},[]);return r(t,n)}export{t};

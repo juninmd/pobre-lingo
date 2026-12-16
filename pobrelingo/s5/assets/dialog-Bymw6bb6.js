@@ -1,0 +1,1 @@
+import{t as e}from"./react-CyjT0mOp.js";import{pt as t}from"./common-B87vDJxE.js";var n=e();function r(e){return(0,n.jsx)(t,{...e})}t.Trigger,t.Close;var i=t.Content,a=t.Header,o=t.Title,s=t.Description,c=t.Footer;export{a,c as i,i as n,o,s as r,r as t};

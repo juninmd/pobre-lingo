@@ -1,6 +1,6 @@
+import { Alert } from "@juninmd/sonido";
 import { Dices, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -112,13 +112,15 @@ export function WikipediaPicker({ onImport }: WikipediaPickerProps) {
 			</div>
 
 			{error && (
-				<Alert variant="destructive" role="alert">
-					<AlertDescription className="flex items-center justify-between gap-3">
-						{error}
+				<Alert
+					tone="danger"
+					action={
 						<Button size="sm" variant="outline" onClick={runSearch}>
 							Tentar de novo
 						</Button>
-					</AlertDescription>
+					}
+				>
+					{error}
 				</Alert>
 			)}
 

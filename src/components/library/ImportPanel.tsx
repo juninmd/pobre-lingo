@@ -1,6 +1,6 @@
+import { Alert } from "@juninmd/sonido";
 import type React from "react";
 import { useRef, useState } from "react";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -77,7 +77,7 @@ export function ImportPanel({ onImport }: ImportPanelProps) {
 
 	return (
 		<Tabs defaultValue="paste" data-private>
-			<TabsList>
+			<TabsList label="Como importar o texto">
 				<TabsTrigger value="paste">Colar texto</TabsTrigger>
 				<TabsTrigger value="file">Arquivo</TabsTrigger>
 				<TabsTrigger value="wikipedia">Wikipedia</TabsTrigger>
@@ -117,11 +117,7 @@ export function ImportPanel({ onImport }: ImportPanelProps) {
 					aria-label="Escolher arquivo de texto"
 					onChange={handleFile}
 				/>
-				{fileError && (
-					<Alert variant="destructive" role="alert">
-						<AlertDescription>{fileError}</AlertDescription>
-					</Alert>
-				)}
+				{fileError && <Alert tone="danger">{fileError}</Alert>}
 			</TabsContent>
 
 			<TabsContent value="wikipedia">

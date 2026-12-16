@@ -1,10 +1,10 @@
 "use client";
 
+import { Alert } from "@juninmd/sonido";
 import { CheckSquare, Languages, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { LessonProgressBar } from "@/components/curriculum/LessonProgressBar";
 import { GrammarHintBanner } from "@/components/exercises/GrammarHintBanner";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -199,11 +199,8 @@ export function CorrectSentenceIdentification() {
 					</div>
 
 					{showFeedback && (
-						<Alert className="mt-6 bg-primary/10 border-primary/30">
-							<AlertTitle className="font-semibold text-primary">
-								Explicação Detalhada
-							</AlertTitle>
-							<AlertDescription className="text-foreground/80 space-y-2">
+						<Alert tone="info" title="Explicação detalhada" className="mt-6">
+							<div className="space-y-2">
 								<p>{currentExercise.explanation}</p>
 
 								<div>
@@ -231,7 +228,7 @@ export function CorrectSentenceIdentification() {
 										.every((correctChoice) =>
 											selectedChoices.includes(correctChoice.id),
 										) && (
-										<div className="text-green-600">
+										<div className="text-success">
 											<strong>Você acertou em selecionar:</strong>
 											<ul className="list-disc list-inside ml-4 mt-1">
 												{correctUserChoices.map((c) => (
@@ -259,7 +256,7 @@ export function CorrectSentenceIdentification() {
 										</ul>
 									</div>
 								)}
-							</AlertDescription>
+							</div>
 						</Alert>
 					)}
 				</CardContent>

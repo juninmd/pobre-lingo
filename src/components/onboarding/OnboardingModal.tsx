@@ -63,11 +63,7 @@ export function OnboardingModal() {
 
 	return (
 		<Dialog open={true} onOpenChange={() => {}}>
-			<DialogContent
-				className="max-w-sm sm:max-w-md"
-				onPointerDownOutside={(e) => e.preventDefault()}
-				onEscapeKeyDown={(e) => e.preventDefault()}
-			>
+			<DialogContent showClose={false}>
 				<DialogHeader>
 					<div className="flex flex-col items-center text-center gap-4 pt-2">
 						{/* Step dots */}

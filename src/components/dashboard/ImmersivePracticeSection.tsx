@@ -107,7 +107,7 @@ export function ImmersivePracticeSection() {
 				</p>
 			</div>
 			<Tabs defaultValue="digital">
-				<TabsList className="flex flex-wrap gap-2 mb-4">
+				<TabsList label="Tipo de prática" className="mb-4 flex-wrap">
 					<TabsTrigger value="digital">Digital & IA</TabsTrigger>
 					<TabsTrigger value="social">Conexão Humana & Social</TabsTrigger>
 					<TabsTrigger value="cultura">Cultura</TabsTrigger>

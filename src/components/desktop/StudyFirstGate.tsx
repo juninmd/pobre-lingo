@@ -59,10 +59,7 @@ export function StudyFirstGate() {
 
 	return (
 		<Dialog open>
-			<DialogContent
-				onEscapeKeyDown={(e) => e.preventDefault()}
-				onInteractOutside={(e) => e.preventDefault()}
-			>
+			<DialogContent showClose={false}>
 				<DialogHeader>
 					<DialogTitle>Inglês primeiro</DialogTitle>
 					<DialogDescription>

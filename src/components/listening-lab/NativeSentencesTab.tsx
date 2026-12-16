@@ -1,7 +1,7 @@
+import { SegmentedControl } from "@juninmd/sonido";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useWordKnowledge } from "@/hooks/useWordKnowledge";
 import type { CEFRLevel } from "@/lib/cefr";
 import {
@@ -15,6 +15,12 @@ import { ShadowingMode } from "./ShadowingMode";
 import { UnderstandMode } from "./UnderstandMode";
 
 type Mode = "understand" | "dictation" | "shadowing";
+
+const MODES: { value: Mode; label: string }[] = [
+	{ value: "understand", label: "Entender" },
+	{ value: "dictation", label: "Ditado" },
+	{ value: "shadowing", label: "Shadowing" },
+];
 
 export function NativeSentencesTab({
 	onPlayingChange,
@@ -98,13 +104,12 @@ export function NativeSentencesTab({
 						sentence={current}
 						onPlayingChange={onPlayingChange}
 					/>
-					<Tabs value={mode} onValueChange={(v) => setMode(v as Mode)}>
-						<TabsList>
-							<TabsTrigger value="understand">Entender</TabsTrigger>
-							<TabsTrigger value="dictation">Ditado</TabsTrigger>
-							<TabsTrigger value="shadowing">Shadowing</TabsTrigger>
-						</TabsList>
-					</Tabs>
+					<SegmentedControl
+						label="Modo de treino"
+						value={mode}
+						onChange={setMode}
+						options={MODES}
+					/>
 					{mode === "understand" && <UnderstandMode sentence={current} />}
 					{mode === "dictation" && (
 						<DictationMode sentence={current} level={level} />

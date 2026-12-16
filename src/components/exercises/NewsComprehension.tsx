@@ -1,16 +1,14 @@
 "use client";
 
+import { Alert } from "@juninmd/sonido";
 import {
 	ArrowLeft,
-	CheckCircle,
 	FileText,
 	Newspaper,
 	PartyPopper,
-	XCircle,
 } from "lucide-react";
 import { useState } from "react";
 import { PageContainer } from "@/components/common/PageContainer";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -209,31 +207,23 @@ export function NewsComprehension({
 
 						{showFeedback && (
 							<Alert
-								className={`mt-4 ${selectedAnswer === currentQuestion.correctAnswer ? "border-green-500 bg-green-500/10" : "border-red-500 bg-red-500/10"}`}
-							>
-								{selectedAnswer === currentQuestion.correctAnswer ? (
-									<CheckCircle className="h-5 w-5 text-green-500" />
-								) : (
-									<XCircle className="h-5 w-5 text-red-500" />
-								)}
-								<AlertTitle
-									className={
-										selectedAnswer === currentQuestion.correctAnswer
-											? "text-green-700"
-											: "text-red-700"
-									}
-								>
-									{selectedAnswer === currentQuestion.correctAnswer
+								tone={
+									selectedAnswer === currentQuestion.correctAnswer
+										? "success"
+										: "danger"
+								}
+								title={
+									selectedAnswer === currentQuestion.correctAnswer
 										? "Correto!"
-										: "Incorreto!"}
-								</AlertTitle>
-								<AlertDescription className="text-sm text-foreground/80">
-									<span className="font-semibold">Resposta correta:</span>{" "}
-									{currentQuestion.correctAnswer}
-									<br />
-									<span className="font-semibold">Explicação:</span>{" "}
-									{currentQuestion.explanation}
-								</AlertDescription>
+										: "Incorreto!"
+								}
+								className="mt-4"
+							>
+								<span className="font-semibold">Resposta correta:</span>{" "}
+								{currentQuestion.correctAnswer}
+								<br />
+								<span className="font-semibold">Explicação:</span>{" "}
+								{currentQuestion.explanation}
 							</Alert>
 						)}
 					</CardContent>

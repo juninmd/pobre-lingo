@@ -20,7 +20,7 @@ export default function ListeningLabPage() {
 				icon={Headphones}
 			/>
 			<Tabs defaultValue="native">
-				<TabsList>
+				<TabsList label="Fonte do áudio">
 					<TabsTrigger value="native">Frases de nativos</TabsTrigger>
 					<TabsTrigger value="media">Sua mídia + legenda</TabsTrigger>
 				</TabsList>

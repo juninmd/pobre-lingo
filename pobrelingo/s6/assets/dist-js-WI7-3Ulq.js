@@ -1,0 +1,1 @@
+import{invoke as e}from"./core-D9moTTOf.js";async function t(){return await e(`plugin:clipboard-manager|read_text`)}export{t as readText};

@@ -61,42 +61,32 @@ export function LessonCard({
 	);
 
 	const wrapperClass = cn(
-		"flex items-center gap-4 p-5 rounded-xl border transition-[transform,box-shadow,background-color,border-color] duration-300 bg-card",
-		status === "locked" &&
-			"grayscale cursor-not-allowed border-dashed bg-muted/20",
+		"flex min-w-0 items-center gap-3 rounded-2xl border p-4 transition-colors sm:gap-4",
+		status === "locked" && "cursor-not-allowed border-dashed bg-muted/40",
 		status === "active" &&
-			"border-primary/40 shadow-xl shadow-primary/10 bg-gradient-to-r from-primary/15 via-primary/5 to-transparent scale-[1.02] ring-2 ring-primary/30 hover:scale-[1.03]",
-		status === "completed" &&
-			"border-green-500/20 bg-green-500/5 hover:bg-green-500/10",
-		status !== "locked" &&
-			"hover:border-primary/30 hover:shadow-md cursor-pointer",
+			"sn-card-surface border-primary ring-2 ring-primary/30",
+		status === "completed" && "sn-card-surface",
+		status !== "locked" && "hover:border-primary/60",
 	);
 
 	return (
-		<div
-			ref={cardRef}
-			className={cn(
-				"relative pl-8 md:pl-16 py-2 group",
-				isFirstActive &&
-					"animate-in zoom-in-90 fade-in duration-700 ease-out fill-mode-both",
-			)}
-		>
+		<div ref={cardRef} className={cn("group relative py-2 pl-8 md:pl-16")}>
 			{/* Onde Parei Indicator */}
 			{isFirstActive && (
-				<div className="absolute -top-3 left-10 md:left-14 z-20 bg-primary text-primary-foreground text-[11px] font-bold px-3 py-1 rounded-full shadow-lg border-2 border-primary animate-bounce-short whitespace-nowrap flex items-center gap-1.5">
-					<BookOpen className="w-3 h-3" />
+				<div className="absolute -top-2 left-10 z-20 flex items-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-3 py-0.5 text-[13px] font-semibold text-primary-foreground md:left-14">
+					<BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
 					Onde parei
 				</div>
 			)}
 			{/* Timeline Connector Dot */}
 			<div
 				className={cn(
-					"absolute left-[14px] md:left-[30px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 transition-all duration-300 z-10",
+					"absolute left-[14px] top-1/2 z-10 h-3 w-3 -translate-y-1/2 rounded-full border-2 md:left-[30px]",
 					status === "completed"
-						? "bg-green-500 border-green-500"
+						? "border-[var(--sn-color-success)] bg-[var(--sn-color-success)]"
 						: status === "active"
-							? "bg-primary border-primary animate-pulse shadow-[0_0_10px_rgba(var(--primary),0.5)]"
-							: "bg-muted border-muted-foreground/30",
+							? "border-primary bg-primary"
+							: "border-border bg-muted",
 				)}
 			/>
 

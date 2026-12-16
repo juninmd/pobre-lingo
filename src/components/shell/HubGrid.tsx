@@ -1,5 +1,5 @@
+import { Section } from "@juninmd/sonido";
 import { ArrowUpRight } from "lucide-react";
-import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import type { HubLink, HubTone } from "./hubData";
@@ -13,32 +13,32 @@ const TONE: Record<HubTone, string> = {
 
 interface HubGridProps {
 	title: string;
-	eyebrow?: string;
+	/** Uma linha de apoio abaixo do título. */
+	description?: string;
 	links: HubLink[];
 	className?: string;
 }
 
-/** Seção de portas de um hub: cada cartão leva a uma tela do app. */
-export function HubGrid({ title, eyebrow, links, className }: HubGridProps) {
-	const id = `hub-${title.toLowerCase().replace(/\W+/g, "-")}`;
+/** Seção de portas de um hub (`Section` do Sonido): cada cartão leva a uma tela do app. */
+export function HubGrid({
+	title,
+	description,
+	links,
+	className,
+}: HubGridProps) {
 	return (
-		<section aria-labelledby={id} className={cn("space-y-3", className)}>
-			<div>
-				{eyebrow && <p className="eyebrow">{eyebrow}</p>}
-				<h2 id={id} className="text-2xl font-extrabold">
-					{title}
-				</h2>
-			</div>
+		<Section
+			title={title}
+			description={description}
+			spacing="none"
+			className={className}
+		>
 			<ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-				{links.map((link, i) => (
-					<li
-						key={link.href}
-						className="reveal"
-						style={{ "--i": i } as CSSProperties}
-					>
+				{links.map((link) => (
+					<li key={link.href} className="min-w-0">
 						<Link
 							to={link.href}
-							className="lift group flex h-full items-center gap-3 rounded-2xl border bg-card p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+							className="sn-card-surface group flex h-full items-center gap-3 rounded-2xl p-3 transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 						>
 							<span
 								className={cn(
@@ -62,6 +62,6 @@ export function HubGrid({ title, eyebrow, links, className }: HubGridProps) {
 					</li>
 				))}
 			</ul>
-		</section>
+		</Section>
 	);
 }

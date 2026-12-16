@@ -50,7 +50,7 @@ export function RightColumnWidgets() {
 	return (
 		<>
 			{/* Right Column: Quests & Tips */}
-			<div className="reveal-stagger space-y-3 sm:space-y-4 md:space-y-6">
+			<div className="min-w-0 space-y-4">
 				{/* Aula de conversa (Cambly solo) */}
 				<CoachSpotlight />
 
@@ -70,8 +70,8 @@ export function RightColumnWidgets() {
 				<WordOfTheDayWidget />
 				<CalmPracticeCard />
 
-				<details className="group rounded-xl border border-border/50 p-3">
-					<summary className="cursor-pointer text-sm font-semibold text-muted-foreground focus-visible:outline-2 focus-visible:outline-primary">
+				<details className="group rounded-xl border border-border p-3">
+					<summary className="cursor-pointer text-sm font-semibold text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring">
 						Explorar mais
 					</summary>
 					<div className="mt-3 space-y-3 sm:space-y-4">
@@ -79,44 +79,39 @@ export function RightColumnWidgets() {
 					</div>
 				</details>
 
-				{/* Tip of the Day */}
-				<Card className="glass-card bg-gradient-to-br from-primary/10 to-primary/5 border-primary/30 border-l-4 border-l-primary hover:shadow-xl hover:shadow-primary/10 transition-all hover:-translate-y-1 duration-300 backdrop-blur-xl relative overflow-hidden group">
-					<div className="absolute -right-4 -top-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl transition-all duration-700 group-hover:scale-150" />
-					<CardHeader className="pb-2 sm:pb-3 flex flex-row items-center justify-between space-y-0 relative z-10">
-						<CardTitle className="text-sm sm:text-base md:text-lg flex items-center gap-2 text-primary font-bold">
-							<Lightbulb className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
-							<span>Dica do Dia</span>
+				<Card>
+					<CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+						<CardTitle className="flex items-center gap-2 font-display text-lg font-bold">
+							<Lightbulb className="h-5 w-5 text-primary" aria-hidden="true" />
+							Dica do dia
 						</CardTitle>
 						<Button
 							variant="ghost"
 							size="icon"
 							aria-label="Nova dica"
-							className="h-8 w-8 sm:h-9 sm:w-9 text-primary/70 hover:text-primary active:scale-95 transition-transform"
 							onClick={refreshTip}
 						>
-							<RefreshCw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+							<RefreshCw className="h-4 w-4" aria-hidden="true" />
 						</Button>
 					</CardHeader>
-					<CardContent className="pt-0 space-y-4 relative z-10">
-						<p
-							className="text-xs sm:text-sm italic text-foreground font-medium leading-relaxed animate-in fade-in slide-in-from-bottom-2 zoom-in-95 duration-500"
-							key={currentTip}
-						>
+					<CardContent className="space-y-4 pt-0">
+						<p className="text-sm leading-relaxed" key={currentTip}>
 							"{currentTip}"
 						</p>
 						<Button
-							variant={claimedTipReward ? "secondary" : "gamified"}
+							variant={claimedTipReward ? "secondary" : "default"}
 							size="sm"
-							className="w-full text-xs font-bold shadow-sm"
+							className="w-full"
 							disabled={claimedTipReward}
 							onClick={claimTipReward}
 						>
 							{claimedTipReward ? (
-								<>Resgatado!</>
+								"Resgatado!"
 							) : (
-								<span className="flex items-center gap-1.5">
-									Entendi! (+5 <Coins className="w-3.5 h-3.5" />)
-								</span>
+								<>
+									<Coins className="h-4 w-4" aria-hidden="true" />
+									Entendi! +5 PobreCoins
+								</>
 							)}
 						</Button>
 					</CardContent>

@@ -15,8 +15,8 @@ import { TodayQueue } from "@/components/today/TodayQueue";
  */
 export default function DashboardPage() {
 	return (
-		<PageContainer className="space-y-5 sm:space-y-6 relative">
-			<div aria-hidden="true" className="ambient-backdrop hidden md:block" />
+		<PageContainer className="space-y-6">
+			<h1 className="sr-only">Hoje</h1>
 			<SEO
 				title="Hoje"
 				description="Seu próximo passo, a fila do dia e o progresso no PobreLingo."
@@ -28,7 +28,7 @@ export default function DashboardPage() {
 			<DashboardStats />
 			<DailyPlanCard />
 
-			<div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
+			<div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
 				<div className="min-w-0 space-y-6 lg:col-span-2">
 					<DailySessionCard />
 					<TodayQueue />

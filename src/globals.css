@@ -1,6 +1,13 @@
 /* Ordem do Sonido: os tokens e componentes dele vêm antes dos do app, e as
    utilities do Tailwind por último (o className de cada tela ainda manda). */
-@layer theme, base, sonido.tokens, sonido.base, sonido.components, sonido.motion, components, utilities;
+@layer theme,
+	base,
+	sonido.tokens,
+	sonido.base,
+	sonido.components,
+	sonido.motion,
+	components,
+	utilities;
 
 /* Só `src/` gera classes: sem isso o Tailwind varre docs/, scripts e o que mais houver na raiz. */
 @import "tailwindcss" source(".");

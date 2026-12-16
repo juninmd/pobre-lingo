@@ -7,42 +7,45 @@ import { LessonCard } from "./LessonCard";
 
 interface ModuleSectionProps {
 	module: Module;
+	/** Posição do módulo dentro do capítulo, a partir de 1. */
+	position: number;
 	completedLessonsSet: Set<string>;
 	firstIncompleteLessonId: string | null;
 }
 
 export function ModuleSection({
 	module,
+	position,
 	completedLessonsSet,
 	firstIncompleteLessonId,
 }: ModuleSectionProps) {
 	const Icon = getIcon(module.icon);
 
 	return (
-		<div className="relative ml-4 md:ml-8 pb-8 last:pb-0 flex flex-col gap-6">
+		<div className="relative ml-4 flex flex-col gap-4 pb-8 last:pb-0 md:ml-8">
 			{/* Chapter Header (Module) */}
-			<div className="flex items-center gap-4 mb-4 -ml-10 md:-ml-14 group">
+			<div className="-ml-10 mb-2 flex items-center gap-4 md:-ml-14">
 				<div
 					className={cn(
-						"flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-2xl shadow-lg border-4 border-background z-10 transition-transform hover:scale-110 duration-300",
+						"z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-4 border-background",
 						module.color,
 						"text-white",
 					)}
 				>
-					<Icon className="w-7 h-7 md:w-8 md:h-8 drop-shadow-md" />
+					<Icon className="h-7 w-7" aria-hidden="true" />
 				</div>
-				<div className="flex flex-col pt-1">
+				<div className="flex min-w-0 flex-col">
 					<div className="flex items-center gap-2 mb-0.5">
-						<span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-							Capítulo {module.order}
+						<span className="text-[13px] font-semibold text-muted-foreground">
+							Módulo {position}
 						</span>
 						<CefrBadge
 							level={getCEFRLevel(module.unitId)}
 							showDescriptionOnHover={false}
-							className="px-1.5 py-0 text-[11px] sm:text-[11px]"
+							className="px-1.5 py-0"
 						/>
 					</div>
-					<h3 className="text-xl md:text-2xl font-black tracking-tight text-foreground group-hover:text-primary transition-colors">
+					<h3 className="font-display text-xl font-bold leading-tight">
 						{module.title_pt}
 					</h3>
 					<p className="text-sm text-muted-foreground hidden md:block">
@@ -52,7 +55,7 @@ export function ModuleSection({
 			</div>
 
 			{/* Lessons List */}
-			<div className="flex flex-col gap-6">
+			<div className="flex flex-col gap-3">
 				{module.lessons.map((lesson, _idx) => {
 					const isCompleted = completedLessonsSet.has(
 						`${module.id}:${lesson.id}`,

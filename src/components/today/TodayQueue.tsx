@@ -15,7 +15,6 @@ interface QueueItem {
 	href: string;
 	title: string;
 	detail: string;
-	badge: string;
 	icon: typeof Bot;
 	tone: string;
 }
@@ -35,7 +34,6 @@ export function TodayQueue() {
 			detail: due
 				? "Repetição espaçada · poucos minutos"
 				: "Volte amanhã ou adicione palavras",
-			badge: "SRS",
 			icon: Brain,
 			tone: "bg-brand-violet text-ink",
 		},
@@ -43,7 +41,6 @@ export function TodayQueue() {
 			href: "/games/word-wheel",
 			title: `Roda de Palavras · nível ${wheelLevel}`,
 			detail: "Arraste pelas letras · 3 min",
-			badge: "ABC",
 			icon: Disc3,
 			tone: "bg-gold text-gold-foreground",
 		},
@@ -51,7 +48,6 @@ export function TodayQueue() {
 			href: "/buddy",
 			title: "Conversa com a Mika",
 			detail: "4 turnos com correção ao vivo",
-			badge: "MIK",
 			icon: MessageCircleHeart,
 			tone: "bg-brand-aqua text-ink",
 		},
@@ -59,7 +55,6 @@ export function TodayQueue() {
 			href: "/tutor",
 			title: "Tutor de conversa",
 			detail: "IA no seu aparelho, sem conta",
-			badge: "IA",
 			icon: Bot,
 			tone: "bg-coral text-white dark:text-ink",
 		},
@@ -68,10 +63,12 @@ export function TodayQueue() {
 	return (
 		<section aria-labelledby="today-queue" className="space-y-3">
 			<div className="flex items-baseline justify-between">
-				<h2 id="today-queue" className="text-2xl font-extrabold">
+				<h2 id="today-queue" className="font-display text-lg font-bold">
 					Fila do dia
 				</h2>
-				<span className="eyebrow">{items.length} passos</span>
+				<span className="text-[13px] text-muted-foreground">
+					{items.length} passos
+				</span>
 			</div>
 			<ol className="space-y-2">
 				{items.map((item, i) => (
@@ -82,16 +79,16 @@ export function TodayQueue() {
 					>
 						<Link
 							to={item.href}
-							className="lift group flex items-center gap-3 rounded-2xl border bg-card p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+							className="group flex items-center gap-3 rounded-2xl border border-border bg-card p-3 transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 						>
 							<span
 								className={cn(
-									"pixel-num grid h-11 w-11 shrink-0 place-items-center rounded-xl text-[11px]",
+									"grid h-11 w-11 shrink-0 place-items-center rounded-xl",
 									item.tone,
 								)}
 								aria-hidden="true"
 							>
-								{item.badge}
+								<item.icon className="h-5 w-5" />
 							</span>
 							<span className="min-w-0 flex-1">
 								<span className="block font-semibold">{item.title}</span>

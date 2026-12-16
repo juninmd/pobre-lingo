@@ -1,5 +1,6 @@
 import { Check, Trophy } from "lucide-react";
 import { CefrBadge } from "@/components/common/CefrBadge";
+import { Badge } from "@/components/ui/badge";
 import { getCEFRLevel } from "@/lib/cefr";
 import type { Module, Unit } from "@/lib/curriculumData";
 import { cn } from "@/lib/utils";
@@ -27,21 +28,21 @@ export function UnitGroup({
 	);
 
 	return (
-		<div className="mb-8 md:mb-12">
+		<div className="mb-10">
 			{/* Unit Sticky Header */}
 			<div
 				className={cn(
-					"sticky top-0 z-20 py-4 px-3 -mx-3 sm:px-4 sm:-mx-4 mb-8 border-y transition-all duration-300 shadow-sm rounded-none md:rounded-2xl md:border-x",
+					"sticky top-0 z-20 mb-6 rounded-2xl border px-4 py-3",
 					isActiveUnit
-						? "bg-card border-primary/30 shadow-md shadow-primary/5"
-						: "bg-muted border-border/40 grayscale",
+						? "sn-card-surface border-primary/40"
+						: "border-border bg-muted",
 				)}
 			>
-				<div className="container max-w-2xl mx-auto flex items-center justify-between gap-4">
-					<div className="flex items-center gap-3">
+				<div className="flex items-center justify-between gap-3">
+					<div className="flex min-w-0 items-center gap-3">
 						<div
 							className={cn(
-								"flex items-center justify-center w-8 h-8 rounded-lg font-bold text-sm",
+								"flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold",
 								isActiveUnit
 									? "bg-primary text-primary-foreground"
 									: "bg-background text-muted-foreground border border-border",
@@ -49,40 +50,41 @@ export function UnitGroup({
 						>
 							{unit.order}
 						</div>
-						<div>
-							<h2 className="text-sm md:text-base font-bold uppercase tracking-wide leading-none flex items-center gap-2">
+						<div className="min-w-0">
+							<h2 className="flex flex-wrap items-center gap-2 font-display text-base font-bold leading-tight">
 								<span>{unit.title}</span>
 								<CefrBadge level={getCEFRLevel(unit.id)} />
 							</h2>
-							<p className="text-xs text-muted-foreground mt-1 line-clamp-1">
+							<p className="mt-1 line-clamp-1 text-[13px] text-muted-foreground">
 								{unit.description}
 							</p>
 						</div>
 					</div>
 					{unit.difficulty === "avancado" && (
-						<div className="flex items-center gap-1.5 px-2 py-1 bg-yellow-500/10 text-yellow-800 dark:text-yellow-400 rounded-md border border-yellow-500/20 text-xs font-bold">
-							<Trophy className="w-3 h-3" />
-							<span className="sr-only sm:not-sr-only">Expert</span>
-						</div>
+						<Badge tone="gold" variant="secondary">
+							<Trophy className="h-3 w-3" aria-hidden="true" />
+							<span className="sr-only sm:not-sr-only">Avançado</span>
+						</Badge>
 					)}
 					{isCompletedUnit && (
-						<div className="flex items-center gap-1 text-green-600 font-bold text-xs">
-							<Check className="w-4 h-4" />
-							<span>Completa</span>
-						</div>
+						<Badge tone="success" variant="secondary">
+							<Check className="h-3.5 w-3.5" aria-hidden="true" />
+							Completo
+						</Badge>
 					)}
 				</div>
 			</div>
 
 			<div className="relative pl-4 md:pl-0 mt-2">
 				{/* Vertical Spine Line */}
-				<div className="absolute left-8 md:left-8 -top-4 -bottom-4 w-1 bg-border/50 md:bg-gradient-to-b md:from-primary/30 md:via-border/50 md:to-transparent z-0" />
+				<div className="absolute -top-4 -bottom-4 left-8 z-0 w-1 rounded-full bg-border" />
 
 				<div className="flex flex-col gap-8 relative mt-2">
-					{modules.map((module) => (
+					{modules.map((module, index) => (
 						<ModuleSection
 							key={module.id}
 							module={module}
+							position={index + 1}
 							completedLessonsSet={completedLessonsSet}
 							firstIncompleteLessonId={firstIncompleteLessonId}
 						/>

@@ -36,13 +36,13 @@ export function FluencyJourneyCard() {
 
 	if (!level) {
 		return (
-			<Card className="glass-card">
-				<CardContent className="p-4 sm:p-5 space-y-3">
-					<div className="flex items-center gap-2 text-violet-700 dark:text-violet-300">
-						<Compass className="h-4 w-4" />
-						<p className="font-display font-bold text-sm">Rumo à fluência</p>
+			<Card>
+				<CardContent className="space-y-3 p-5">
+					<div className="flex items-center gap-2 text-primary">
+						<Compass className="h-5 w-5" aria-hidden="true" />
+						<p className="font-display text-lg font-bold">Rumo à fluência</p>
 					</div>
-					<p className="text-xs text-muted-foreground">
+					<p className="text-[13px] text-muted-foreground">
 						Faça o nivelamento para descobrir seu nível e sua previsão de
 						fluência.
 					</p>
@@ -57,28 +57,28 @@ export function FluencyJourneyCard() {
 	const { projectionToTarget, weakestStrand } = journey;
 
 	return (
-		<Card className="glass-card">
-			<CardContent className="p-4 sm:p-5 space-y-3">
+		<Card>
+			<CardContent className="space-y-3 p-5">
 				<div className="flex items-center justify-between gap-2">
-					<div className="flex items-center gap-2 text-violet-700 dark:text-violet-300">
-						<Compass className="h-4 w-4" />
-						<p className="font-display font-bold text-sm">Rumo à fluência</p>
+					<div className="flex items-center gap-2 text-primary">
+						<Compass className="h-5 w-5" aria-hidden="true" />
+						<p className="font-display text-lg font-bold">Rumo à fluência</p>
 					</div>
-					<span className="text-xs font-semibold text-muted-foreground">
+					<span className="text-[13px] font-semibold text-muted-foreground">
 						{journey.level} → {journey.target}
 					</span>
 				</div>
 
 				<div className="space-y-1">
 					<Progress value={projectionToTarget.progress * 100} className="h-2" />
-					<p className="text-xs text-muted-foreground">
+					<p className="text-[13px] text-muted-foreground">
 						{projectionToTarget.weeksLeft === null
 							? "Estude esta semana para ver a previsão."
 							: `No ritmo atual: ~${projectionToTarget.weeksLeft} ${projectionToTarget.weeksLeft === 1 ? "semana" : "semanas"} até ${journey.target}.`}
 					</p>
 				</div>
 
-				<div className="grid grid-cols-2 gap-2 text-xs">
+				<div className="grid grid-cols-2 gap-2 text-[13px]">
 					<div className="rounded-lg bg-brand-aqua/10 px-2.5 py-2">
 						<p className="font-bold text-brand-aqua">{journey.wordsRead}</p>
 						<p className="text-muted-foreground">palavras lidas</p>

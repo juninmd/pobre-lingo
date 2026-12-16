@@ -106,11 +106,7 @@
 	translate: -50% -50%;
 	font-size: 1.5rem;
 	color: var(--primary-foreground);
-	background: linear-gradient(
-		135deg,
-		var(--brand-violet),
-		var(--primary)
-	);
+	background: linear-gradient(135deg, var(--brand-violet), var(--primary));
 	transition:
 		transform 200ms var(--ease-out),
 		opacity 200ms;

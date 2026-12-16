@@ -18,13 +18,13 @@ export function DailySessionCard() {
 	return (
 		<section
 			aria-labelledby="daily-session"
-			className="space-y-3 rounded-2xl border bg-card p-4"
+			className="sn-card-surface space-y-3 rounded-2xl p-5"
 		>
 			<div className="flex items-baseline justify-between gap-3">
-				<h2 id="daily-session" className="text-lg font-extrabold">
+				<h2 id="daily-session" className="font-display text-lg font-bold">
 					Meta de hoje
 				</h2>
-				<span className="pixel-num text-sm tabular-nums">
+				<span className="text-sm font-semibold tabular-nums">
 					{today} / {goal} min
 				</span>
 			</div>

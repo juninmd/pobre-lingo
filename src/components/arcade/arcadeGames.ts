@@ -23,7 +23,7 @@ export const arcadeGames = [
 		href: "/games/word-wheel",
 		difficulty: "Novo",
 		cefr: "A1/B1",
-		xp: "10 XP / palavra",
+		xp: "10 XP por palavra",
 	},
 	{
 		id: "hangman",
@@ -36,7 +36,7 @@ export const arcadeGames = [
 		href: "/games/hangman",
 		difficulty: "Médio",
 		cefr: "B1/B2",
-		xp: "20 XP / Win",
+		xp: "20 XP por vitória",
 	},
 	{
 		id: "memory-match",
@@ -74,7 +74,7 @@ export const arcadeGames = [
 		href: "/games/flashcards",
 		difficulty: "Fácil",
 		cefr: "A1/A2",
-		xp: "10 XP / Card",
+		xp: "10 XP por carta",
 	},
 	{
 		id: "speed-match",
@@ -87,7 +87,7 @@ export const arcadeGames = [
 		href: "/games/speed-match",
 		difficulty: "Difícil",
 		cefr: "C1/C2",
-		xp: "Max 1000 XP",
+		xp: "Até 1000 XP",
 	},
 	{
 		id: "word-scramble",
@@ -112,7 +112,7 @@ export const arcadeGames = [
 		href: "/games/sentence-rush",
 		difficulty: "Difícil",
 		cefr: "C1/C2",
-		xp: "Max 500 XP",
+		xp: "Até 500 XP",
 	},
 	{
 		id: "bubble-pop",

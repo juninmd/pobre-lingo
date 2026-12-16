@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/juninmd/pobre-lingo/claude-pr-assets/pobrelingo/s4/sw.js', { scope: '/juninmd/pobre-lingo/claude-pr-assets/pobrelingo/s4/' })})}

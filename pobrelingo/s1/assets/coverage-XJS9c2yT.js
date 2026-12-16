@@ -1,0 +1,4 @@
+var e=3e4,t=`pobrelingo_input_library`;function n(t){return t.replace(/\r\n?/g,`
+`).replace(/[ \t]+/g,` `).replace(/\n{3,}/g,`
+
+`).trim().slice(0,e)}function r(e,t,r){let i=n(t.text),a={id:`t-${r.getTime().toString(36)}-${e.length}`,title:t.title.trim().slice(0,120)||i.slice(0,40),source:t.source,url:t.url,text:i,createdAt:r.toISOString()};return{list:[a,...e].slice(0,40),item:a}}function i(e,t,n){return e.map(e=>e.id===t&&!e.finishedAt?{...e,finishedAt:n.toISOString()}:e)}function a(e,t){return e.filter(e=>e.id!==t)}function o(e,t){let n=0,r=0,i=new Set;for(let a of e)a.kind===`word`&&(n+=1,t(a)?r+=1:i.add(a.key));let a=n===0?1:r/n,o=a>=.98?`comfortable`:a>=.95?`challenging`:`hard`;return{running:n,knownRunning:r,unknownTypes:[...i],ratio:a,band:o}}export{i as a,r as i,t as n,a as o,e as r,o as t};

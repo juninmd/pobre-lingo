@@ -48,7 +48,7 @@ export function LearningTimeline() {
 		: unitsWithModules.slice(0, eagerUnits);
 
 	return (
-		<div className="relative mx-auto flex w-full max-w-2xl flex-col gap-6">
+		<div className="relative flex w-full max-w-3xl flex-col gap-6">
 			<header className="space-y-1">
 				<h2 className="font-display text-2xl font-bold">Sua jornada</h2>
 				<p className="text-sm text-muted-foreground">
@@ -60,7 +60,7 @@ export function LearningTimeline() {
 				// Unidades fora da tela não entram em estilo, layout nem pintura até a
 				// rolagem chegar perto. A margem negativa dá espaço ao cabeçalho da
 				// unidade, que sangra para os lados e seria cortado pela contenção.
-				<div key={unit.id} className="defer-render">
+				<div key={unit.id} className="defer-render -mx-4 px-4">
 					<React.Suspense
 						fallback={
 							<div className="h-32 mb-12 animate-pulse bg-muted/40 rounded-2xl w-full max-w-2xl mx-auto border border-border/40" />

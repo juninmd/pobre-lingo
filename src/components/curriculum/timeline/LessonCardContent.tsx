@@ -1,7 +1,5 @@
 import { Check, Lock, Play, Star } from "lucide-react";
-import { CefrBadge } from "@/components/common/CefrBadge";
 import { Badge } from "@/components/ui/badge";
-import { getCEFRLevel } from "@/lib/cefr";
 import type { Lesson, Module } from "@/lib/curriculumData";
 import { LESSON_TYPE_LABEL } from "@/lib/lessonTypeLabel";
 import { cn } from "@/lib/utils";
@@ -12,11 +10,7 @@ interface LessonCardContentProps {
 	status: "locked" | "active" | "completed";
 }
 
-export function LessonCardContent({
-	module,
-	lesson,
-	status,
-}: LessonCardContentProps) {
+export function LessonCardContent({ lesson, status }: LessonCardContentProps) {
 	return (
 		<>
 			{/* Status Icon Area */}
@@ -76,11 +70,6 @@ export function LessonCardContent({
 					<p className="hidden truncate text-[13px] text-muted-foreground md:block">
 						{lesson.description_pt}
 					</p>
-					<CefrBadge
-						level={getCEFRLevel(module.unitId)}
-						showDescriptionOnHover={false}
-						className="px-1 py-0 text-[11px] sm:text-[11px]"
-					/>
 				</div>
 			</div>
 

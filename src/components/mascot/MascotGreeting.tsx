@@ -90,7 +90,7 @@ export function MascotGreeting({
 				<div className="w-full min-w-0 flex-1">
 					<div
 						className={cn(
-							"relative rounded-2xl rounded-tl-none border border-border bg-muted p-4",
+							"relative rounded-2xl border border-border bg-muted p-4",
 						)}
 					>
 						<h2 className="mb-1 font-display text-lg font-bold text-primary">
@@ -110,14 +110,6 @@ export function MascotGreeting({
 							</div>
 							<Progress value={progressPercent} aria-label={`Nível ${level}`} />
 						</div>
-
-						{/* Speech bubble tail */}
-						<div
-							className={cn(
-								"absolute top-0 -left-2 h-4 w-4 -skew-x-12 border-l border-t border-border bg-muted",
-							)}
-							style={{ clipPath: "polygon(0 0, 100% 0, 100% 100%)" }}
-						></div>
 					</div>
 				</div>
 			</CardContent>

@@ -1,3 +1,4 @@
+import { RadioGroup } from "@juninmd/sonido";
 import { ArrowLeft, CheckCircle2, Star, Trophy } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -12,9 +13,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useCurriculumProgress } from "@/hooks/useCurriculumProgress";
 import { useSrs } from "@/hooks/useSrs";
 import { curriculumData } from "@/lib/curriculumData";
@@ -334,32 +333,18 @@ export default function QuizLessonPage() {
 					</CardHeader>
 					<CardContent>
 						<RadioGroup
-							aria-labelledby="quiz-question-title quiz-question-text"
-							// "" keeps the group controlled; undefined flipped it to uncontrolled and dropped repeat picks.
+							role="radiogroup"
+							variant="cards"
+							label={`Questão ${currentQuestion + 1}: ${currentQ.question}`}
+							className="[&_.sn-radio-group__legend]:sr-only"
+							// "" keeps the group controlled with nothing picked yet.
 							value={selectedAnswers[currentQuestion]?.toString() ?? ""}
-							onValueChange={(value) => handleSelectAnswer(parseInt(value, 10))}
-						>
-							<div className="space-y-3">
-								{currentQ.options.map((option, idx) => (
-									<Label
-										key={option}
-										htmlFor={`option-${idx}`}
-										className={cn(
-											"flex items-center space-x-3 p-4 rounded-lg border-2 cursor-pointer transition-colors",
-											selectedAnswers[currentQuestion] === idx
-												? "border-primary bg-primary/5"
-												: "border-border hover:border-primary/40",
-										)}
-									>
-										<RadioGroupItem
-											value={idx.toString()}
-											id={`option-${idx}`}
-										/>
-										<span className="flex-1">{option}</span>
-									</Label>
-								))}
-							</div>
-						</RadioGroup>
+							onChange={(value) => handleSelectAnswer(parseInt(value, 10))}
+							options={currentQ.options.map((option, idx) => ({
+								value: String(idx),
+								label: option,
+							}))}
+						/>
 					</CardContent>
 				</Card>
 

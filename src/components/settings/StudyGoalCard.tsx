@@ -1,3 +1,4 @@
+import { SettingSwitch } from "@juninmd/sonido";
 import { Target } from "lucide-react";
 import { useState } from "react";
 import {
@@ -9,7 +10,6 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import {
 	clampGoal,
 	loadGoalMinutes,
@@ -62,22 +62,12 @@ export function StudyGoalCard() {
 					/>
 				</div>
 				{IS_DESKTOP && (
-					<div className="flex items-start justify-between gap-4">
-						<div className="min-w-0">
-							<Label htmlFor="study-first" className="font-semibold">
-								Estudar primeiro
-							</Label>
-							<p className="mt-1 text-xs text-muted-foreground">
-								Mostra a meta do dia ao abrir o app, até você cumpri-la. Dá para
-								adiar 30 min, no máximo 2 vezes por dia.
-							</p>
-						</div>
-						<Switch
-							id="study-first"
-							checked={first}
-							onCheckedChange={changeFirst}
-						/>
-					</div>
+					<SettingSwitch
+						label="Estudar primeiro"
+						description="Mostra a meta do dia ao abrir o app, até você cumpri-la. Dá para adiar 30 min, no máximo 2 vezes por dia."
+						checked={first}
+						onChange={changeFirst}
+					/>
 				)}
 			</CardContent>
 		</Card>

@@ -1,12 +1,9 @@
-"use client";
+import { RadioGroup } from "@juninmd/sonido";
+
+("use client");
 
 import { Alert } from "@juninmd/sonido";
-import {
-	ArrowLeft,
-	FileText,
-	Newspaper,
-	PartyPopper,
-} from "lucide-react";
+import { ArrowLeft, FileText, Newspaper, PartyPopper } from "lucide-react";
 import { useState } from "react";
 import { PageContainer } from "@/components/common/PageContainer";
 import { Button } from "@/components/ui/button";
@@ -18,9 +15,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import type {
 	ArticleQuestion,
@@ -182,28 +177,18 @@ export function NewsComprehension({
 					</CardHeader>
 					<CardContent>
 						<RadioGroup
-							value={selectedAnswer ?? undefined}
-							onValueChange={setSelectedAnswer}
-							disabled={showFeedback}
-						>
-							{currentQuestion.options.map((option, index) => (
-								<div
-									key={index}
-									className="flex items-center space-x-2 my-2 p-3 border rounded-md hover:bg-muted/50 transition-colors"
-								>
-									<RadioGroupItem
-										value={option}
-										id={`option-${index}-${currentQuestion.id}`}
-									/>
-									<Label
-										htmlFor={`option-${index}-${currentQuestion.id}`}
-										className="text-base text-foreground cursor-pointer flex-1"
-									>
-										{option}
-									</Label>
-								</div>
-							))}
-						</RadioGroup>
+							role="radiogroup"
+							variant="cards"
+							label={currentQuestion.questionText}
+							className="[&_.sn-radio-group__legend]:sr-only"
+							value={selectedAnswer ?? ""}
+							onChange={setSelectedAnswer}
+							options={currentQuestion.options.map((option) => ({
+								value: option,
+								label: option,
+								disabled: showFeedback,
+							}))}
+						/>
 
 						{showFeedback && (
 							<Alert

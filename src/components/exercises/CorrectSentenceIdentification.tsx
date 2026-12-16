@@ -1,4 +1,6 @@
-"use client";
+import { Checkbox } from "@juninmd/sonido";
+
+("use client");
 
 import { Alert } from "@juninmd/sonido";
 import { CheckSquare, Languages, RefreshCw } from "lucide-react";
@@ -15,8 +17,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import { useLessonFromUrl } from "@/hooks/useLessonFromUrl";
 import { useSrs } from "@/hooks/useSrs";
 import { useToast } from "@/hooks/useToast";
@@ -174,26 +174,16 @@ export function CorrectSentenceIdentification() {
 					<div className="space-y-3">
 						{currentExercise.choices.map(
 							(choice: CorrectSentenceIdentificationChoice) => (
-								<div
+								<Checkbox
 									key={choice.id}
-									className="flex items-start space-x-3 p-3 border rounded-md hover:bg-muted/50 transition-colors"
-								>
-									<Checkbox
-										id={choice.id}
-										checked={selectedChoices.includes(choice.id)}
-										onCheckedChange={(checked) =>
-											handleCheckboxChange(choice.id, Boolean(checked))
-										}
-										disabled={showFeedback}
-										className="mt-1"
-									/>
-									<Label
-										htmlFor={choice.id}
-										className="text-base text-foreground cursor-pointer flex-1"
-									>
-										{choice.sentence}
-									</Label>
-								</div>
+									label={choice.sentence}
+									checked={selectedChoices.includes(choice.id)}
+									onChange={(checked) =>
+										handleCheckboxChange(choice.id, checked)
+									}
+									disabled={showFeedback}
+									className="rounded-xl border border-border p-3"
+								/>
 							),
 						)}
 					</div>

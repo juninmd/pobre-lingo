@@ -1,12 +1,7 @@
 "use client";
 
 import { Alert, Separator } from "@juninmd/sonido";
-import {
-	Eye,
-	EyeOff,
-	RefreshCw,
-	SearchX,
-} from "lucide-react";
+import { Eye, EyeOff, RefreshCw, SearchX } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { LessonProgressBar } from "@/components/curriculum/LessonProgressBar";
 import { GrammarHintBanner } from "@/components/exercises/GrammarHintBanner";

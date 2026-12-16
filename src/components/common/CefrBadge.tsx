@@ -1,10 +1,5 @@
+import { Tooltip } from "@juninmd/sonido";
 import { Badge } from "@/components/ui/badge";
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipProvider,
-	TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { type CEFRLevel, cefrConfig } from "@/lib/cefr";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +20,7 @@ export function CefrBadge({
 	const badge = (
 		<Badge
 			className={cn(
-				"font-black tracking-wide text-[11px] sm:text-xs px-2 py-0.5 shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 border cursor-help select-none",
+				"cursor-help select-none border px-2 py-0.5 text-[13px] font-bold",
 				config.badgeClass,
 				config.borderColor,
 				className,
@@ -40,24 +35,15 @@ export function CefrBadge({
 	}
 
 	return (
-		<TooltipProvider>
-			<Tooltip delayDuration={200}>
-				<TooltipTrigger asChild>{badge}</TooltipTrigger>
-				<TooltipContent className="max-w-xs p-3 space-y-1 bg-popover/95 backdrop-blur-sm border shadow-lg">
-					<p className="font-bold text-sm text-foreground flex items-center gap-2">
-						<span
-							className={cn(
-								"w-2.5 h-2.5 rounded-full inline-block",
-								config.color,
-							)}
-						/>
-						{config.label}
-					</p>
-					<p className="text-xs text-muted-foreground leading-relaxed">
-						{config.description}
-					</p>
-				</TooltipContent>
-			</Tooltip>
-		</TooltipProvider>
+		<Tooltip
+			content={
+				<span className="block max-w-xs space-y-1">
+					<span className="block font-semibold">{config.label}</span>
+					<span className="block text-[13px]">{config.description}</span>
+				</span>
+			}
+		>
+			{badge}
+		</Tooltip>
 	);
 }

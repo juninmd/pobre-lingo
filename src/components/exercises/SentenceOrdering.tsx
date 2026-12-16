@@ -1,11 +1,7 @@
 "use client";
 
 import { Alert } from "@juninmd/sonido";
-import {
-	Languages,
-	RefreshCw,
-	Shuffle,
-} from "lucide-react";
+import { Languages, RefreshCw, Shuffle } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { LessonProgressBar } from "@/components/curriculum/LessonProgressBar";

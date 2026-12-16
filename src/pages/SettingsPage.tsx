@@ -1,4 +1,4 @@
-import { ThemeSwitcher } from "@juninmd/sonido";
+import { SettingSwitch, ThemeSwitcher } from "@juninmd/sonido";
 import { Bell, Palette } from "lucide-react";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageHeader } from "@/components/common/PageHeader";
@@ -18,7 +18,6 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { useNotifications } from "@/contexts/NotificationContext";
 import { type Theme, useTheme } from "@/contexts/ThemeContext";
 import {
@@ -86,26 +85,19 @@ export default function SettingsPage() {
 					</CardDescription>
 				</CardHeader>
 				<CardContent className="space-y-5">
-					<div className="flex items-start justify-between gap-4 rounded-xl border bg-muted/20 p-4">
-						<div className="min-w-0">
-							<Label htmlFor="browser-notifications" className="font-semibold">
-								Avisos do navegador
-							</Label>
-							<p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-								{unsupported
-									? "Seu navegador não suporta notificações."
-									: permissionDenied
-										? "Permissão bloqueada. Libere as notificações nas configurações do site para ativar."
-										: "Recebe alertas mesmo com o PobreLingo em segundo plano."}
-							</p>
-						</div>
-						<Switch
-							id="browser-notifications"
-							checked={prefs.browserEnabled}
-							disabled={unsupported || permissionDenied}
-							onCheckedChange={handleToggleBrowser}
-						/>
-					</div>
+					<SettingSwitch
+						label="Avisos do navegador"
+						description={
+							unsupported
+								? "Seu navegador não suporta notificações."
+								: permissionDenied
+									? "Permissão bloqueada. Libere as notificações nas configurações do site para ativar."
+									: "Recebe alertas mesmo com o PobreLingo em segundo plano."
+						}
+						checked={prefs.browserEnabled}
+						disabled={unsupported || permissionDenied}
+						onChange={handleToggleBrowser}
+					/>
 
 					<div className="space-y-2">
 						<Label htmlFor="reminder-time" className="font-semibold">
@@ -125,27 +117,16 @@ export default function SettingsPage() {
 					</div>
 
 					<div className="space-y-3">
-						<Label className="font-semibold">Tipos de aviso</Label>
+						<p className="text-sm font-semibold">Tipos de aviso</p>
 						{(Object.keys(CATEGORY_LABELS) as NotificationCategory[]).map(
 							(category) => (
-								<div
+								<SettingSwitch
 									key={category}
-									className="flex items-start justify-between gap-4 rounded-xl border border-border/60 p-3"
-								>
-									<div className="min-w-0">
-										<p className="text-sm font-medium">
-											{CATEGORY_LABELS[category]}
-										</p>
-										<p className="text-xs text-muted-foreground leading-relaxed">
-											{CATEGORY_DESCRIPTIONS[category]}
-										</p>
-									</div>
-									<Switch
-										checked={prefs.categories[category]}
-										onCheckedChange={(v) => setCategoryEnabled(category, v)}
-										aria-label={CATEGORY_LABELS[category]}
-									/>
-								</div>
+									label={CATEGORY_LABELS[category]}
+									description={CATEGORY_DESCRIPTIONS[category]}
+									checked={prefs.categories[category]}
+									onChange={(v) => setCategoryEnabled(category, v)}
+								/>
 							),
 						)}
 					</div>

@@ -17,10 +17,16 @@ export function tab({ shift = false } = {}): HTMLElement {
 	return next;
 }
 
-/** Presses a key on the focused element; native buttons click on Enter (keydown) and Space (keyup). */
+/** Presses a key on the focused element; native buttons click on Enter (keydown) and Space (keyup), radios and checkboxes on Space. */
 export function press(key: "Enter" | " "): void {
 	const el = document.activeElement as HTMLElement;
-	const isButton = el instanceof HTMLButtonElement && !el.disabled;
+	const isToggle =
+		el instanceof HTMLInputElement &&
+		(el.type === "radio" || el.type === "checkbox") &&
+		!el.disabled;
+	const isButton =
+		(el instanceof HTMLButtonElement && !el.disabled) ||
+		(isToggle && key === " ");
 	const keyDownDefault = fireEvent.keyDown(el, { key });
 	if (key === "Enter" && isButton && keyDownDefault) fireEvent.click(el);
 	const keyUpDefault = fireEvent.keyUp(el, { key });

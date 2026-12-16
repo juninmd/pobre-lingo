@@ -10,7 +10,7 @@ const Textarea = React.forwardRef<
 	<textarea
 		ref={ref}
 		className={cn(
-			"sn-field__control min-h-20 disabled:cursor-not-allowed disabled:opacity-50",
+			"sn-field__control block min-h-20 disabled:cursor-not-allowed disabled:opacity-50",
 			className,
 		)}
 		{...props}

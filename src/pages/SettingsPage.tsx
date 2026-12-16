@@ -110,7 +110,7 @@ export default function SettingsPage() {
 							onChange={(e) => updatePrefs({ reminderTime: e.target.value })}
 							className="w-40"
 						/>
-						<p className="text-xs text-muted-foreground">
+						<p className="text-[13px] text-muted-foreground">
 							Se você ainda não tiver estudado até esse horário, mandamos um
 							empurrãozinho.
 						</p>

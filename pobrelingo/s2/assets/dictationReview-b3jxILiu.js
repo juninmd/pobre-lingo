@@ -1,0 +1,1 @@
+function e(e){return{id:`dictation-${e.id}`,source:`listening`,front:`Ditado: escreva em inglês "${e.translation}"`,back:e.sentence,href:`/writing`}}export{e as t};

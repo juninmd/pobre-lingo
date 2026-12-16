@@ -1,16 +1,15 @@
-/* Ordem fixa: o Sonido fica acima dos componentes do app (para herdar a pele do
-   design system) e abaixo das utilities (para o className de cada tela ainda
-   mandar). A ponte de tokens vem depois do Sonido, dentro da mesma camada. */
-@layer theme, base, components, sonido, utilities;
+/* Ordem do Sonido: os tokens e componentes dele vêm antes dos do app, e as
+   utilities do Tailwind por último (o className de cada tela ainda manda). */
+@layer theme, base, sonido.tokens, sonido.base, sonido.components, sonido.motion, components, utilities;
 
 /* Só `src/` gera classes: sem isso o Tailwind varre docs/, scripts e o que mais houver na raiz. */
 @import "tailwindcss" source(".");
-@import "@juninmd/sonido/styles.css" layer(sonido);
+@import "@juninmd/sonido/styles.css";
+@import "@juninmd/sonido/tailwind.css";
 @import "./styles/fonts.css";
 @import "./styles/tokens.css";
 @import "./styles/base.css";
 @import "./styles/surfaces.css";
-@import "./styles/theme-pobre-lingo.css";
 @import "./styles/utilities.css";
 @import "./styles/mascot.css";
 @import "./styles/motion.css";
@@ -18,6 +17,5 @@
 @import "./styles/shell.css";
 @import "./styles/skeleton.css";
 @import "./styles/reduced-motion.css";
-@import "./styles/sonido-bridge.css" layer(sonido);
 
 @config "../tailwind.config.ts";

@@ -1,4 +1,5 @@
-import { Bell, Check, Moon, Palette, Sparkles, Sun } from "lucide-react";
+import { ThemeSwitcher } from "@juninmd/sonido";
+import { Bell, Palette } from "lucide-react";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageHeader } from "@/components/common/PageHeader";
 import { SEO } from "@/components/common/SEO";
@@ -27,23 +28,6 @@ import {
 } from "@/lib/notifications";
 import { IS_DESKTOP } from "@/lib/platform";
 import { setStreakReminder } from "@/lib/streakReminder";
-import { cn } from "@/lib/utils";
-
-const THEME_OPTIONS: {
-	value: Theme;
-	label: string;
-	icon: typeof Sun;
-	hint: string;
-}[] = [
-	{ value: "light", label: "Claro", icon: Sun, hint: "Alto contraste de dia" },
-	{ value: "dark", label: "Escuro", icon: Moon, hint: "Confortável à noite" },
-	{
-		value: "pobre-lingo",
-		label: "PobreLingo",
-		icon: Sparkles,
-		hint: "Obsidiana, esmeralda e ouro",
-	},
-];
 
 export default function SettingsPage() {
 	const { theme, setTheme } = useTheme();
@@ -191,29 +175,17 @@ export default function SettingsPage() {
 						<Palette className="h-5 w-5 text-primary" />
 						Aparência
 					</CardTitle>
-					<CardDescription>Escolha o tema da plataforma.</CardDescription>
+					<CardDescription>
+						Os temas do Sonido. O padrão é o Orvalho, claro; o Canto é a versão
+						escura.
+					</CardDescription>
 				</CardHeader>
-				<CardContent className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-					{THEME_OPTIONS.map(({ value, label, icon: Icon, hint }) => (
-						<button
-							key={value}
-							type="button"
-							onClick={() => setTheme(value)}
-							className={cn(
-								"rounded-xl border-2 p-4 text-left transition-all active:scale-[0.98]",
-								theme === value
-									? "border-primary bg-primary/5 shadow-sm"
-									: "border-border/60 hover:border-primary/40 hover:bg-muted/40",
-							)}
-						>
-							<div className="flex items-center justify-between mb-1.5">
-								<Icon className="h-5 w-5 text-primary" />
-								{theme === value && <Check className="h-4 w-4 text-primary" />}
-							</div>
-							<p className="font-semibold text-sm">{label}</p>
-							<p className="text-xs text-muted-foreground mt-0.5">{hint}</p>
-						</button>
-					))}
+				<CardContent>
+					<ThemeSwitcher
+						aria-label="Tema"
+						value={theme}
+						onChange={(id) => setTheme(id as Theme)}
+					/>
 				</CardContent>
 			</Card>
 

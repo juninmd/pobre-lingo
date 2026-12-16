@@ -1,27 +1,40 @@
+import { Button, Kbd } from "@juninmd/sonido";
 import { Search } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 interface GlobalSearchTriggerProps {
 	onClick: () => void;
+	/** Só a lupa, para o topo do celular. */
+	compact?: boolean;
 }
-export function GlobalSearchTrigger({ onClick }: GlobalSearchTriggerProps) {
+
+/** A única porta da busca ⌘K: mora no topo do app. */
+export function GlobalSearchTrigger({
+	onClick,
+	compact,
+}: GlobalSearchTriggerProps) {
+	if (compact) {
+		return (
+			<Button
+				variant="ghost"
+				size="icon"
+				onClick={onClick}
+				aria-label="Pesquisar"
+				aria-keyshortcuts="Control+K Meta+K"
+			>
+				<Search className="h-5 w-5" aria-hidden="true" />
+			</Button>
+		);
+	}
 	return (
 		<Button
-			variant="outline"
+			variant="secondary"
 			onClick={onClick}
-			aria-label="Pesquisar"
 			aria-keyshortcuts="Control+K Meta+K"
-			className="relative h-9 w-9 justify-center px-2 text-sm text-muted-foreground sm:w-full sm:justify-start sm:pr-12 md:w-40 lg:w-64"
+			className="w-full justify-start"
 		>
-			<Search className="h-4 w-4 shrink-0 sm:mr-2" aria-hidden="true" />
-			<span className="hidden lg:inline-flex">Pesquisar...</span>
-			<span className="hidden sm:inline-flex lg:hidden">Pesquisar</span>
-			{/* The shortcut hint is drawn with CSS so the visible text stays "Pesquisar" (WCAG 2.5.3); aria-keyshortcuts announces it. */}
-			<span
-				aria-hidden="true"
-				data-hint="⌘K"
-				className="pointer-events-none absolute right-1.5 top-1/2 hidden h-5 -translate-y-1/2 select-none items-center rounded border bg-muted px-1.5 font-mono text-[11px] font-medium after:content-[attr(data-hint)] sm:flex"
-			/>
+			<Search className="h-4 w-4" aria-hidden="true" />
+			<span className="flex-1 text-left">Pesquisar</span>
+			<Kbd aria-hidden="true">⌘K</Kbd>
 		</Button>
 	);
 }

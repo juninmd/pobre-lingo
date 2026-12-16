@@ -12,10 +12,23 @@ describe("ThemeProvider", () => {
 	afterEach(() => vi.restoreAllMocks());
 
 	it("restores a valid stored theme", () => {
-		localStorage.setItem("test-theme", "dark");
+		localStorage.setItem("test-theme", "dracula");
 		const { result } = renderHook(() => useTheme(), { wrapper });
-		expect(result.current.theme).toBe("dark");
+		expect(result.current.theme).toBe("dracula");
+		expect(document.documentElement.dataset.theme).toBe("dracula");
 		expect(document.documentElement.classList.contains("dark")).toBe(true);
+	});
+
+	it("moves the old PobreLingo theme to Canto", () => {
+		localStorage.setItem("test-theme", "pobre-lingo");
+		const { result } = renderHook(() => useTheme(), { wrapper });
+		expect(result.current.theme).toBe("canto");
+	});
+
+	it("drops the dark class on light themes", () => {
+		localStorage.setItem("test-theme", "light");
+		renderHook(() => useTheme(), { wrapper });
+		expect(document.documentElement.classList.contains("dark")).toBe(false);
 	});
 
 	it.each(["x", "Dark", "null"])(
@@ -23,7 +36,7 @@ describe("ThemeProvider", () => {
 		(raw) => {
 			localStorage.setItem("test-theme", raw);
 			const { result } = renderHook(() => useTheme(), { wrapper });
-			expect(result.current.theme).toBe("light");
+			expect(result.current.theme).toBe("canto-claro");
 		},
 	);
 
@@ -32,13 +45,13 @@ describe("ThemeProvider", () => {
 			throw new DOMException("denied", "SecurityError");
 		});
 		const { result } = renderHook(() => useTheme(), { wrapper });
-		expect(result.current.theme).toBe("light");
+		expect(result.current.theme).toBe("canto-claro");
 	});
 
 	it("persists the choice and still switches when the disk is full", () => {
 		const { result } = renderHook(() => useTheme(), { wrapper });
-		act(() => result.current.setTheme("pobre-lingo"));
-		expect(localStorage.getItem("test-theme")).toBe("pobre-lingo");
+		act(() => result.current.setTheme("canto"));
+		expect(localStorage.getItem("test-theme")).toBe("canto");
 
 		vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
 			throw new DOMException("Full", "QuotaExceededError");

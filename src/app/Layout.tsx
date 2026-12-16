@@ -1,3 +1,4 @@
+import { Container } from "@juninmd/sonido";
 import { useEffect, useRef, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { TabNav } from "@/components/shell/TabNav";
@@ -14,7 +15,7 @@ import { usePageEnter } from "./usePageEnter";
 export default function Layout() {
 	const [searchOpen, setSearchOpen] = useState(false);
 	const scrollContainer = useRef<HTMLDivElement>(null);
-	const pageContent = useRef<HTMLDivElement>(null);
+	const pageContent = useRef<HTMLElement>(null);
 	const { pathname } = useLocation();
 	useBackgroundSync();
 	usePageEnter(scrollContainer, pageContent, pathname);
@@ -33,16 +34,15 @@ export default function Layout() {
 	}, []);
 
 	return (
-		<div className="font-body antialiased h-svh overflow-hidden bg-background text-foreground flex flex-col">
+		<div className="app-shell h-svh overflow-hidden flex flex-col">
 			<SkipLink />
 			<SEO />
-			<div className="flex h-full min-h-0 w-full flex-row overflow-hidden">
-				<TabNav onSearchOpen={() => setSearchOpen(true)} />
+			<Header onSearchOpen={() => setSearchOpen(true)} />
+			<div className="flex min-h-0 w-full flex-1 overflow-hidden">
+				<TabNav />
 
-				<main className="flex h-full min-h-0 min-w-0 w-full flex-1 flex-col overflow-hidden">
+				<main className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
 					<OfflineIndicator />
-					<Header onSearchOpen={() => setSearchOpen(true)} />
-
 					<div
 						ref={scrollContainer}
 						id={MAIN_CONTENT_ID}
@@ -50,12 +50,12 @@ export default function Layout() {
 						tabIndex={0}
 						className="flex-1 overflow-y-auto smooth-scroll min-h-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
 					>
-						<div
+						<Container
 							ref={pageContent}
-							className="container mx-auto px-4 pt-4 pb-28 sm:px-6 sm:py-6 md:pb-8 lg:px-8 max-w-6xl"
+							className="page-content pt-4 pb-28 sm:pt-6 md:pb-10"
 						>
 							<Outlet />
-						</div>
+						</Container>
 					</div>
 				</main>
 			</div>

@@ -17,15 +17,15 @@
 	padding: 0.35rem 0.85rem;
 	font-size: 0.8rem;
 	font-weight: 800;
-	color: hsl(var(--primary));
-	background: hsl(var(--primary) / 0.1);
-	border: 1px solid hsl(var(--primary) / 0.25);
+	color: var(--primary);
+	background: color-mix(in oklab, var(--primary) 10%, transparent);
+	border: 1px solid color-mix(in oklab, var(--primary) 25%, transparent);
 }
 
 .ww-meter {
 	height: 0.5rem;
 	border-radius: 999px;
-	background: hsl(var(--muted));
+	background: var(--muted);
 	overflow: hidden;
 }
 
@@ -35,8 +35,8 @@
 	transform-origin: left;
 	background: linear-gradient(
 		90deg,
-		hsl(var(--brand-violet)),
-		hsl(var(--brand-aqua))
+		var(--brand-violet),
+		var(--brand-aqua)
 	);
 	transition: transform 600ms var(--ease-out);
 }
@@ -63,24 +63,24 @@
 	border-radius: 0.5rem;
 	font-weight: 800;
 	font-size: 0.95rem;
-	background: hsl(var(--muted));
-	border: 1px solid hsl(var(--border));
+	background: var(--muted);
+	border: 1px solid var(--border);
 	transition:
 		background 300ms,
 		color 300ms;
 }
 
 .ww-tile.is-filled {
-	color: hsl(var(--primary-foreground));
-	background: hsl(var(--primary));
+	color: var(--primary-foreground);
+	background: var(--primary);
 	border-color: transparent;
 }
 
 .ww-word.is-done .ww-tile {
 	background: linear-gradient(
 		135deg,
-		hsl(var(--brand-violet)),
-		hsl(var(--primary))
+		var(--brand-violet),
+		var(--primary)
 	);
 }
 
@@ -92,7 +92,7 @@
 .ww-translation {
 	font-size: 0.7rem;
 	font-weight: 600;
-	color: hsl(var(--muted-foreground));
+	color: var(--muted-foreground);
 }
 
 .ww-status {
@@ -108,8 +108,8 @@
 	font-weight: 900;
 	font-size: 1.4rem;
 	letter-spacing: 0.25em;
-	color: hsl(var(--primary-foreground));
-	background: hsl(var(--primary));
+	color: var(--primary-foreground);
+	background: var(--primary);
 	animation: pl-pop 200ms var(--ease-out) both;
 }
 
@@ -131,7 +131,7 @@
 }
 
 .ww-feedback.is-bad {
-	color: hsl(var(--destructive));
-	background: hsl(var(--destructive) / 0.1);
+	color: var(--destructive);
+	background: color-mix(in oklab, var(--destructive) 10%, transparent);
 	animation: ww-shake 380ms both;
 }

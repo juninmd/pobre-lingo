@@ -1,9 +1,8 @@
-
-# Assets antigos do SDK LogRocket (s1..s7): chave pública do app no bundle minificado.
-e39ced9a91d4332249cd23300e22055a2e5cc9a3:pobrelingo/s1/assets/logrocket-BUwb_PSp.js:generic-api-key:4
-2481f5a641b647dcd01bc9a61b6a929a37871ff7:pobrelingo/s2/assets/logrocket-BUwb_PSp.js:generic-api-key:4
-2d318936dc12ff21f91c34d1631e75a7db94fa16:pobrelingo/s3/assets/logrocket-BUwb_PSp.js:generic-api-key:4
-debe984d594a136cb9e2f81820e0784cd2729647:pobrelingo/s4/assets/logrocket-BUwb_PSp.js:generic-api-key:4
-682fc2289ca141a022bdd5c61111cc1ebb65c364:pobrelingo/s5/assets/logrocket-BUwb_PSp.js:generic-api-key:4
-b5b6c53a7d4b5b0b931ad149b6da93750be2d39a:pobrelingo/s6/assets/logrocket-BUwb_PSp.js:generic-api-key:4
+# Falsos positivos do Gitleaks no historico (16/12/2026): ver PR de CI
 1c56a7c4bb65f246eda6cdd1fd871aaaad63f434:pobrelingo/s7/assets/logrocket-BUwb_PSp.js:generic-api-key:4
+b5b6c53a7d4b5b0b931ad149b6da93750be2d39a:pobrelingo/s6/assets/logrocket-BUwb_PSp.js:generic-api-key:4
+682fc2289ca141a022bdd5c61111cc1ebb65c364:pobrelingo/s5/assets/logrocket-BUwb_PSp.js:generic-api-key:4
+debe984d594a136cb9e2f81820e0784cd2729647:pobrelingo/s4/assets/logrocket-BUwb_PSp.js:generic-api-key:4
+2d318936dc12ff21f91c34d1631e75a7db94fa16:pobrelingo/s3/assets/logrocket-BUwb_PSp.js:generic-api-key:4
+2481f5a641b647dcd01bc9a61b6a929a37871ff7:pobrelingo/s2/assets/logrocket-BUwb_PSp.js:generic-api-key:4
+e39ced9a91d4332249cd23300e22055a2e5cc9a3:pobrelingo/s1/assets/logrocket-BUwb_PSp.js:generic-api-key:4

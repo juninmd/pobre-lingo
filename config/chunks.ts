@@ -92,5 +92,10 @@ export const codeSplittingGroups = [
 		priority: 1,
 		maxModuleSize: COMMON_MAX_MODULE_BYTES,
 		minShareCount: COMMON_MIN_SHARE_COUNT,
+		// Sem entriesAware, o grupo inclui dependências recursivamente e todo
+		// dado compartilhado por 6+ telas (vocabulário, currículo, fsrs) entra
+		// no chunk carregado pela casca. Assim cada entrada leva só o seu grupo.
+		entriesAware: true,
+		entriesAwareMergeThreshold: 2048,
 	},
 ];

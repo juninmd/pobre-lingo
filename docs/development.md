@@ -161,6 +161,7 @@ These keep the first load small; `pnpm build` prints chunk sizes to check them.
 
 - Heavy data stays out of the shell. `lib/cefr.ts` and `lib/coreVocabularyMeta.ts` hold the small constants; import `lib/curriculumData.ts`, `lib/coreVocabulary.ts` or `lib/grammarRules.ts` only from the page that renders that data, or load them with `import()` (see `hooks/useWordOfTheDay.ts`).
 - `lib/srsCards.ts` is the read side of the SRS (no `ts-fsrs`); the shell uses it to count due reviews. Scheduling lives in `lib/srs.ts`.
+- Small shared modules are grouped by `common` with `entriesAware` (split by which entries import them). Without it, Rolldown pulls dependencies recursively and lazy-page data (vocabulary, curriculum, FSRS) lands in the chunk preloaded by the shell, inflating first load. Keep the flag when tuning `config/chunks.ts`.
 - Vendor chunks are grouped by exact package name in `config/chunks.ts`. Only what the shell uses on every screen is grouped; the rest is left to the bundler.
 - Animate only `transform` and `opacity`, with the classes in `src/styles/motion.css` (`reveal`, `reveal-stagger`, `grow-x`, `grow-y`, `draw-stroke`, `pop-in`). The reduced-motion rule turns them all off.
 - No `backdrop-filter` or large `blur()` on repeated elements (cards, list rows).

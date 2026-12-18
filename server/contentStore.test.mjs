@@ -13,11 +13,27 @@ const item = {
 
 function fakePool(handler) {
 	const calls = [];
+	const releases = [];
+	let connects = 0;
+	const run = async (connection, sql, params) => {
+		calls.push({ connection, sql, params });
+		return handler?.(sql, params) ?? { rows: [] };
+	};
 	return {
 		calls,
-		query: async (sql, params) => {
-			calls.push({ sql, params });
-			return handler?.(sql, params) ?? { rows: [] };
+		releases,
+		get connects() {
+			return connects;
+		},
+		query: async (sql, params) => run("pool", sql, params),
+		connect: async () => {
+			const connection = ++connects;
+			return {
+				query: async (sql, params) => run(connection, sql, params),
+				release: () => {
+					releases.push(connection);
+				},
+			};
 		},
 	};
 }
@@ -116,5 +132,58 @@ describe("content store", () => {
 			expect.stringContaining("INSERT INTO"),
 			"ROLLBACK",
 		]);
+	});
+
+	it("roda BEGIN, INSERT e COMMIT na mesma conexão e libera no fim", async () => {
+		const pool = fakePool();
+		const store = await createContentStore(null, { pool });
+		await store.upsertMany(
+			[item, { ...item, id: "idiom-hit-the-books", title: "hit the books" }],
+			7,
+		);
+		expect(pool.connects).toBe(1);
+		expect(pool.releases).toEqual([1]);
+		const transaction = pool.calls.filter(
+			(call) =>
+				call.sql === "BEGIN" ||
+				call.sql === "COMMIT" ||
+				call.sql.startsWith("INSERT INTO"),
+		);
+		expect(transaction.map((call) => call.sql.slice(0, 6))).toEqual([
+			"BEGIN",
+			"INSERT",
+			"INSERT",
+			"COMMIT",
+		]);
+		expect(new Set(transaction.map((call) => call.connection))).toEqual(
+			new Set([1]),
+		);
+	});
+
+	it("faz rollback na mesma conexão quando o segundo item falha", async () => {
+		let inserts = 0;
+		const pool = fakePool((sql) => {
+			if (sql.startsWith("INSERT") && ++inserts === 2) {
+				throw new Error("boom");
+			}
+			return { rows: [] };
+		});
+		const store = await createContentStore(null, { pool });
+		await expect(
+			store.upsertMany(
+				[item, { ...item, id: "idiom-hit-the-books", title: "hit the books" }],
+				2,
+			),
+		).rejects.toThrow("boom");
+		expect(pool.calls.map((call) => call.sql.slice(0, 6))).toEqual([
+			"BEGIN",
+			"INSERT",
+			"INSERT",
+			"ROLLBA",
+		]);
+		expect(new Set(pool.calls.map((call) => call.connection))).toEqual(
+			new Set([1]),
+		);
+		expect(pool.releases).toEqual([1]);
 	});
 });

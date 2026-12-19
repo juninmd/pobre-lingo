@@ -12,6 +12,8 @@ const toItem = (row) => ({
  * Conteúdo versionado no Postgres: o cliente pede só o que mudou desde a versão
  * que já tem em cache. O pool é injetável para testar o SQL sem banco, e o
  * driver é carregado sob demanda para os testes não exigirem o pacote `pg`.
+ * Um pool injetado precisa expor `query()` e `connect()` (o cliente devolvido
+ * por `connect()` implementa `query()` e `release()`), como o `pg.Pool`.
  */
 export async function createContentStore(
 	connectionString,
@@ -59,7 +61,9 @@ export async function createContentStore(
 			return rows.map(toItem);
 		},
 		async upsertMany(items, version) {
-			const client = provided ? pool : await pool.connect();
+			// Transação numa conexão dedicada: pool.query() pode trocar de
+			// conexão entre BEGIN, INSERT e COMMIT, quebrando a atomicidade.
+			const client = await pool.connect();
 			try {
 				await client.query("BEGIN");
 				for (const raw of items) {
@@ -89,7 +93,7 @@ export async function createContentStore(
 				await client.query("ROLLBACK");
 				throw error;
 			} finally {
-				if (!provided) client.release();
+				client.release();
 			}
 		},
 		async ping() {

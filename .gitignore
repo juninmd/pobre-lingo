@@ -20,7 +20,15 @@ node_modules
 
 # misc
 .DS_Store
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.key
 *.pem
+*.p12
+secrets/
+config/secrets.yml
 
 # debug
 npm-debug.log*

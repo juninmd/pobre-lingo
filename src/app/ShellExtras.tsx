@@ -17,6 +17,11 @@ const DesktopBridge = lazy(() =>
 		default: module.DesktopBridge,
 	})),
 );
+const AppBadgeSync = lazy(() =>
+	import("@/components/pwa/AppBadgeSync").then((module) => ({
+		default: module.AppBadgeSync,
+	})),
+);
 const PWAInstallPrompt = lazy(
 	() => import("@/components/pwa/PWAInstallPrompt"),
 );
@@ -29,7 +34,8 @@ interface ShellExtrasProps {
 /**
  * Partes da casca que não entram na primeira pintura: a busca só carrega
  * (com o índice de regras de gramática) quando é aberta pela primeira vez;
- * mascote e convite de instalação montam quando o navegador fica ocioso.
+ * mascote, convite de instalação e selo de revisões no ícone montam quando
+ * o navegador fica ocioso.
  */
 export function ShellExtras({
 	searchOpen,
@@ -49,6 +55,7 @@ export function ShellExtras({
 			)}
 			{IS_DESKTOP && <DesktopBridge />}
 			{idle && <PWAInstallPrompt />}
+			{idle && <AppBadgeSync />}
 			{idle && <PobrelingoAssistant />}
 		</Suspense>
 	);

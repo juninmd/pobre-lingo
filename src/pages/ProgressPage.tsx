@@ -6,6 +6,7 @@ import { PageContainer } from "@/components/common/PageContainer";
 import { PageHeader } from "@/components/common/PageHeader";
 import { FourStrandsExplainer } from "@/components/progress/FourStrandsExplainer";
 import { LevelProjectionCard } from "@/components/progress/LevelProjectionCard";
+import { MonthCalendarCard } from "@/components/progress/MonthCalendarCard";
 import { PracticeLinksRow } from "@/components/progress/PracticeLinksRow";
 import { StrandMinutesBars } from "@/components/progress/StrandMinutesBars";
 import { TargetStat } from "@/components/progress/TargetStat";
@@ -71,6 +72,8 @@ export default function ProgressPage() {
 					<StudyActivityChart days={days} dailyGoal={dailyGoalMinutes} />
 				</CardContent>
 			</Card>
+
+			<MonthCalendarCard log={log} />
 
 			<div className="grid gap-4 sm:grid-cols-2">
 				<LevelProjectionCard

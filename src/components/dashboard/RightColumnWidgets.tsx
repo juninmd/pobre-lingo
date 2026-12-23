@@ -1,10 +1,8 @@
 import { Coins, Lightbulb, RefreshCw } from "lucide-react";
 import { useState } from "react";
-import { CoachSpotlight } from "@/components/coach/CoachSpotlight";
 import { CalmPracticeCard } from "@/components/dashboard/CalmPracticeCard";
 import { CertificationPlanCard } from "@/components/dashboard/CertificationPlanCard";
 import { DailyQuestsWidget } from "@/components/dashboard/DailyQuestsWidget";
-import { SmartReviewWidget } from "@/components/dashboard/SmartReviewWidget";
 import { WeeklyGoalWidget } from "@/components/dashboard/WeeklyGoalWidget";
 import { WordOfTheDayWidget } from "@/components/dashboard/WordOfTheDayWidget";
 import { LeagueWidget } from "@/components/league/LeagueWidget";
@@ -49,14 +47,8 @@ export function RightColumnWidgets() {
 
 	return (
 		<>
-			{/* Right Column: Quests & Tips */}
+			{/* Coluna da direita: liga, missões, metas e microaprendizado. A aula de conversa e a revisão ficam em "Para hoje". */}
 			<div className="min-w-0 space-y-4">
-				{/* Aula de conversa (Cambly solo) */}
-				<CoachSpotlight />
-
-				{/* Smart Review */}
-				<SmartReviewWidget />
-
 				{/* Liga semanal */}
 				<LeagueWidget />
 
@@ -68,13 +60,13 @@ export function RightColumnWidgets() {
 
 				{/* Word of the Day - Microlearning */}
 				<WordOfTheDayWidget />
-				<CalmPracticeCard />
 
 				<details className="group rounded-xl border border-border p-3">
 					<summary className="cursor-pointer text-sm font-semibold text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring">
 						Explorar mais
 					</summary>
 					<div className="mt-3 space-y-3 sm:space-y-4">
+						<CalmPracticeCard />
 						<CertificationPlanCard />
 					</div>
 				</details>

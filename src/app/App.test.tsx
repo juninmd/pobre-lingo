@@ -67,7 +67,7 @@ describe("App shell", () => {
 		expect(
 			await screen.findByRole(
 				"heading",
-				{ name: "Fila do dia" },
+				{ name: "Para hoje" },
 				{ timeout: 10000 },
 			),
 		).toBeInTheDocument();

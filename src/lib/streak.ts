@@ -7,7 +7,14 @@
  */
 
 import { differenceInCalendarDays, parseISO } from "date-fns";
+import { localDay } from "@/lib/localDay";
 import { getLocalStorageItem, setLocalStorageItem } from "@/lib/localStorage";
+import {
+	readShields,
+	recordShieldUse,
+	shieldsNeeded,
+	writeShields,
+} from "@/lib/streakShield";
 
 export const STREAK_KEY = "pobrelingo_streak";
 export const LAST_ACTIVITY_KEY = "pobrelingo_last_activity_date";
@@ -31,10 +38,9 @@ export function readStreak(now: Date = new Date()): number {
 	);
 
 	if (!lastActivity) return 0;
-	// Tolera um dia perdido; só quebra após mais de um dia sem estudar.
-	return differenceInCalendarDays(now, lastActivity) > GRACE_DAYS + 1
-		? 0
-		: stored;
+	// Tolera um dia perdido; cada protetor guardado cobre mais um.
+	const gap = differenceInCalendarDays(now, lastActivity);
+	return shieldsNeeded(gap, GRACE_DAYS) <= readShields() ? stored : 0;
 }
 
 export function readLastActivityDate(): string | null {
@@ -58,7 +64,17 @@ export function recordStreakActivity(now: Date = new Date()): number {
 		const gap = differenceInCalendarDays(now, lastActivity);
 		if (gap === 0) return stored; // já contabilizado hoje
 		// Grace by design: a gap of up to GRACE_DAYS + 1 calendar days still extends the streak.
-		next = gap <= GRACE_DAYS + 1 ? stored + 1 : 1;
+		const needed = shieldsNeeded(gap, GRACE_DAYS);
+		const shields = readShields();
+		if (needed > shields) {
+			next = 1;
+		} else {
+			next = stored + 1;
+			if (needed > 0) {
+				writeShields(shields - needed);
+				recordShieldUse({ day: localDay(now), used: needed, streak: stored });
+			}
+		}
 	}
 
 	setLocalStorageItem(STREAK_KEY, next);

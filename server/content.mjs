@@ -28,15 +28,15 @@ const isBody = (value) =>
 
 /** O conteúdo é público, mas continua sendo entrada externa: valida tudo. */
 export function isValidItem(value) {
-	return (
+	return Boolean(
 		value &&
-		typeof value === "object" &&
-		typeof value.id === "string" &&
-		/^[a-z0-9-]{3,60}$/.test(value.id) &&
-		CONTENT_KINDS.includes(value.kind) &&
-		CONTENT_LEVELS.includes(value.level) &&
-		isText(value.title, 120) &&
-		isBody(value.body)
+			typeof value === "object" &&
+			typeof value.id === "string" &&
+			/^[a-z0-9-]{3,60}$/.test(value.id) &&
+			CONTENT_KINDS.includes(value.kind) &&
+			CONTENT_LEVELS.includes(value.level) &&
+			isText(value.title, 120) &&
+			isBody(value.body),
 	);
 }
 

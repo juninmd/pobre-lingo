@@ -59,6 +59,49 @@ describe("validação do pacote", () => {
 		expect(parseSince("abc")).toBeNull();
 		expect(parseSince("999999999")).toBeNull();
 	});
+
+	it("recusa ids maliciosos (SQL injection, XSS)", () => {
+		const payloads = [
+			"id; DROP TABLE content_items; --",
+			"<script>alert('xss')</script>",
+			"../etc/passwd",
+			"id' OR '1'='1",
+			"SELECT * FROM content_items",
+			"<img src=x onerror=alert(1)>",
+		];
+		for (const payload of payloads) {
+			expect(isValidItem({ ...item, id: payload })).toBe(false);
+		}
+	});
+
+	it("guarda títulos com HTML como texto e recusa os longos demais", () => {
+		// O app renderiza o título com React, que escapa o texto: HTML vira texto.
+		for (const title of [
+			"<script>alert(1)</script>",
+			"<img onerror=alert(1) src=x>",
+		]) {
+			expect(isValidItem({ ...item, title })).toBe(true);
+		}
+		expect(isValidItem({ ...item, title: "a".repeat(121) })).toBe(false);
+		expect(isValidItem({ ...item, title: "   " })).toBe(false);
+	});
+
+	it("recusa corpos com valores fora do contrato", () => {
+		expect(
+			isValidItem({
+				...item,
+				body: { pt: "ok", en: "ok", examples: ["a".repeat(301)] },
+			}),
+		).toBe(false);
+		expect(
+			isValidItem({
+				...item,
+				body: { pt: "ok", en: ["array"] },
+			}),
+		).toBe(false);
+		expect(isValidItem({ ...item, body: null })).toBe(false);
+		expect(isValidItem({ ...item, body: { pt: "", en: "" } })).toBe(false);
+	});
 });
 
 describe("content store", () => {

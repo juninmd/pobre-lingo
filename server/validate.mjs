@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 
 /** Chaves que o app grava (espelha APP_STORAGE_PREFIXES em src/lib/backup.ts). */
-const APP_PREFIXES = ["pobrelingo_", "pl_", "daily_"];
+export const APP_PREFIXES = ["pobrelingo_", "pl_", "daily_"];
 const EXCLUDED_KEY = /consent|analytics/i;
 const SYNC_KEY = /^[A-Za-z0-9_-]{32,128}$/;
 

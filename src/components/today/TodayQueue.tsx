@@ -1,73 +1,34 @@
-import {
-	Bot,
-	Brain,
-	ChevronRight,
-	Disc3,
-	MessageCircleHeart,
-} from "lucide-react";
-import type { CSSProperties } from "react";
+import { ChevronRight, Shuffle } from "lucide-react";
+import { type CSSProperties, useMemo } from "react";
 import { Link } from "react-router-dom";
+import { reviewItem, todayCatalog } from "@/components/today/todayCatalog";
 import { useSrs } from "@/hooks/useSrs";
+import { localDayNumber } from "@/lib/localDay";
+import { pickToday } from "@/lib/today/dailyPicks";
 import { cn } from "@/lib/utils";
-import { loadSave } from "@/lib/wordWheel/logic";
 
-interface QueueItem {
-	href: string;
-	title: string;
-	detail: string;
-	icon: typeof Bot;
-	tone: string;
-}
-
-/** Fila do dia: revisão, um jogo e uma conversa, na ordem em que valem mais. */
+/**
+ * Uma lista só para o dia: a revisão vencida primeiro e três ou quatro
+ * atividades que mudam a cada dia, no lugar do "Plano do dia" e da "Fila do
+ * dia" que repetiam os mesmos convites.
+ */
 export function TodayQueue() {
 	const { dueCards } = useSrs();
-	const wheelLevel = loadSave().level + 1;
 	const due = dueCards.length;
-
-	const items: QueueItem[] = [
-		{
-			href: "/review",
-			title: due
-				? `Revisar ${due} ${due === 1 ? "carta" : "cartas"}`
-				: "Revisão em dia",
-			detail: due
-				? "Repetição espaçada · poucos minutos"
-				: "Volte amanhã ou adicione palavras",
-			icon: Brain,
-			tone: "bg-brand-violet text-ink",
-		},
-		{
-			href: "/games/word-wheel",
-			title: `Roda de Palavras · nível ${wheelLevel}`,
-			detail: "Arraste pelas letras · 3 min",
-			icon: Disc3,
-			tone: "bg-gold text-gold-foreground",
-		},
-		{
-			href: "/buddy",
-			title: "Conversa com a Mika",
-			detail: "4 turnos com correção ao vivo",
-			icon: MessageCircleHeart,
-			tone: "bg-brand-aqua text-ink",
-		},
-		{
-			href: "/tutor",
-			title: "Tutor de conversa",
-			detail: "IA no seu aparelho, sem conta",
-			icon: Bot,
-			tone: "bg-coral text-white dark:text-ink",
-		},
-	];
+	const items = useMemo(() => {
+		const day = localDayNumber();
+		return pickToday(reviewItem(due), todayCatalog(day), day);
+	}, [due]);
 
 	return (
 		<section aria-labelledby="today-queue" className="space-y-3">
-			<div className="flex items-baseline justify-between">
+			<div className="flex items-baseline justify-between gap-3">
 				<h2 id="today-queue" className="font-display text-lg font-bold">
-					Fila do dia
+					Para hoje
 				</h2>
-				<span className="text-[13px] text-muted-foreground">
-					{items.length} passos
+				<span className="flex items-center gap-1 text-[13px] text-muted-foreground">
+					<Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+					Muda todo dia
 				</span>
 			</div>
 			<ol className="space-y-2">
@@ -92,7 +53,7 @@ export function TodayQueue() {
 							</span>
 							<span className="min-w-0 flex-1">
 								<span className="block font-semibold">{item.title}</span>
-								<span className="block text-sm text-muted-foreground">
+								<span className="block truncate text-sm text-muted-foreground">
 									{item.detail}
 								</span>
 							</span>

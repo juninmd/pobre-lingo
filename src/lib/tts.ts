@@ -1,3 +1,9 @@
+import {
+	createRepeatTracker,
+	effectiveRate,
+	loadVoicePrefs,
+} from "./voiceSpeed";
+
 // Text-to-Speech Utility
 // Handles voice selection to prioritize high-quality voices (Edge/Google)
 // and ensures voices are loaded before speaking.
@@ -64,6 +70,8 @@ function getBestVoice(lang: string): SpeechSynthesisVoice | null {
 	return langVoices[0];
 }
 
+const isRepeat = createRepeatTracker();
+
 export const tts = {
 	/**
 	 * Speaks the given text using the best available voice.
@@ -89,7 +97,12 @@ export const tts = {
 
 		const utterance = new SpeechSynthesisUtterance(text);
 		utterance.lang = lang;
-		utterance.rate = rate;
+		utterance.rate = effectiveRate(
+			rate,
+			lang,
+			loadVoicePrefs(),
+			isRepeat(text, Date.now()),
+		);
 		utterance.pitch = pitch;
 		if (handlers?.onStart) utterance.onstart = handlers.onStart;
 		if (handlers?.onEnd) {

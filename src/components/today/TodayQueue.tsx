@@ -3,6 +3,7 @@ import { type CSSProperties, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { reviewItem, todayCatalog } from "@/components/today/todayCatalog";
 import { useSrs } from "@/hooks/useSrs";
+import { hardCards } from "@/lib/hardCards";
 import { localDayNumber } from "@/lib/localDay";
 import { pickToday } from "@/lib/today/dailyPicks";
 import { cn } from "@/lib/utils";
@@ -13,12 +14,13 @@ import { cn } from "@/lib/utils";
  * dia" que repetiam os mesmos convites.
  */
 export function TodayQueue() {
-	const { dueCards } = useSrs();
+	const { cards, dueCards } = useSrs();
 	const due = dueCards.length;
+	const hard = hardCards(cards).length;
 	const items = useMemo(() => {
 		const day = localDayNumber();
-		return pickToday(reviewItem(due), todayCatalog(day), day);
-	}, [due]);
+		return pickToday(reviewItem(due, hard), todayCatalog(day), day);
+	}, [due, hard]);
 
 	return (
 		<section aria-labelledby="today-queue" className="space-y-3">

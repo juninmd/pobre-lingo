@@ -8,6 +8,7 @@ import {
 	Library,
 	type LucideIcon,
 	MessageCircleHeart,
+	Target,
 } from "lucide-react";
 import { loadSessions } from "@/lib/coach/sessionStore";
 import { loadCache, shelfFromCache } from "@/lib/contentPacks/store";
@@ -25,8 +26,20 @@ export interface TodayItem {
 	tone: string;
 }
 
-/** Cartão da revisão, só quando há cartas vencidas: "volte amanhã" não é tarefa. */
-export function reviewItem(due: number): TodayItem | null {
+/**
+ * Cartão da revisão, só quando há o que fazer: cartas vencidas primeiro; sem
+ * elas, o treino das palavras que mais escapam. "Volte amanhã" não é tarefa.
+ */
+export function reviewItem(due: number, hard = 0): TodayItem | null {
+	if (due <= 0 && hard > 0) {
+		return {
+			href: "/review",
+			title: `Treinar ${hard} ${hard === 1 ? "palavra difícil" : "palavras difíceis"}`,
+			detail: "As que você mais erra · 2 min",
+			icon: Target,
+			tone: "bg-coral text-white dark:text-ink",
+		};
+	}
 	if (due <= 0) return null;
 	return {
 		href: "/review",

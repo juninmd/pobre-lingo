@@ -12,6 +12,10 @@ export const gameRoutes = (page: PageLoader) => [
 		Component: page(() => import("@/pages/games/BubblePopPage")),
 	},
 	{
+		path: "games/duel",
+		Component: page(() => import("@/pages/games/DuelPage")),
+	},
+	{
 		path: "games/speed-match",
 		Component: page(() => import("@/pages/games/SpeedMatchPage")),
 	},

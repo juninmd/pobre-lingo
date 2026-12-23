@@ -15,6 +15,8 @@ const HEADLINE: Record<DuelOutcome, string> = {
 interface Props {
 	score: number;
 	outcome: DuelOutcome;
+	/** XP que este desafio rendeu. */
+	xp: number;
 	rival: { name: string | null; score: number | null } | null;
 	myName: string | null;
 	shareUrl: string;
@@ -25,6 +27,7 @@ interface Props {
 export function DuelResult({
 	score,
 	outcome,
+	xp,
 	rival,
 	myName,
 	shareUrl,
@@ -66,6 +69,11 @@ export function DuelResult({
 				<p className="text-4xl font-bold tabular-nums">
 					{score}/{DUEL_LENGTH}
 				</p>
+				{xp > 0 && (
+					<p className="font-semibold text-amber-600 dark:text-amber-400">
+						+{xp} XP
+					</p>
+				)}
 				{rival && rival.score !== null && (
 					<p className="text-muted-foreground">
 						{rival.name ?? "Quem te desafiou"} fez {rival.score}/{DUEL_LENGTH}.

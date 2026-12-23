@@ -58,3 +58,16 @@ export function shareMessage(name: string | null, score: number): string {
 	const who = name ? `${name} fez` : "Eu fiz";
 	return `${who} ${score}/${DUEL_LENGTH} no desafio de inglês do Pobre Lingo. Consegue bater? Mesmas 10 perguntas:`;
 }
+
+/** XP do desafio: 2 por acerto, mais 10 por vencer quem desafiou ou 5 pelo empate. No máximo 30. */
+export const DUEL_XP_PER_RIGHT = 2;
+const DUEL_XP_BONUS: Record<DuelOutcome, number> = {
+	win: 10,
+	tie: 5,
+	lose: 0,
+	solo: 0,
+};
+
+export function duelXp(score: number, outcome: DuelOutcome): number {
+	return Math.max(0, score) * DUEL_XP_PER_RIGHT + DUEL_XP_BONUS[outcome];
+}

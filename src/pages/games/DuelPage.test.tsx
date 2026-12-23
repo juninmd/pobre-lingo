@@ -7,6 +7,7 @@ import DuelPage from "./DuelPage";
 const mocks = vi.hoisted(() => ({
 	logActivity: vi.fn(),
 	fireConfetti: vi.fn(),
+	addXp: vi.fn(),
 }));
 const entries = vi.hoisted(() =>
 	Array.from({ length: 14 }, (_, i) => ({
@@ -19,6 +20,9 @@ const entries = vi.hoisted(() =>
 
 vi.mock("@/hooks/useActivityLog", () => ({
 	useActivityLog: () => ({ logActivity: mocks.logActivity }),
+}));
+vi.mock("@/contexts/GamificationContext", () => ({
+	useGamification: () => ({ addXp: mocks.addXp }),
 }));
 vi.mock("@/lib/confetti", () => ({ fireConfetti: mocks.fireConfetti }));
 vi.mock("@/lib/dictionaryData", () => ({ dictionaryEntries: entries }));
@@ -74,6 +78,8 @@ describe("DuelPage", () => {
 		expect(screen.getByText("Ana fez 3/10.")).toBeInTheDocument();
 		expect(mocks.logActivity).toHaveBeenCalledTimes(1);
 		expect(mocks.fireConfetti).toHaveBeenCalledTimes(1);
+		expect(mocks.addXp).toHaveBeenCalledWith(24);
+		expect(screen.getByText("+24 XP")).toBeInTheDocument();
 		expect(localStorage.getItem("pobrelingo_duel_name")).toContain("Beto");
 	});
 
@@ -85,6 +91,7 @@ describe("DuelPage", () => {
 			screen.getByRole("heading", { name: "Dessa vez não deu." }),
 		).toBeInTheDocument();
 		expect(mocks.fireConfetti).not.toHaveBeenCalled();
+		expect(mocks.addXp).toHaveBeenCalledWith(4);
 		fireEvent.click(screen.getByRole("button", { name: /Novo desafio/ }));
 		expect(
 			screen.getByRole("heading", { name: "Desafie um amigo" }),

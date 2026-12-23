@@ -4,6 +4,7 @@ import { PageContainer } from "@/components/common/PageContainer";
 import { DuelIntro } from "@/components/duel/DuelIntro";
 import { DuelQuestionCard } from "@/components/duel/DuelQuestionCard";
 import { DuelResult } from "@/components/duel/DuelResult";
+import { useGamification } from "@/contexts/GamificationContext";
 import { useActivityLog } from "@/hooks/useActivityLog";
 import { usePersistentState } from "@/hooks/usePersistentState";
 import { fireConfetti } from "@/lib/confetti";
@@ -12,6 +13,7 @@ import {
 	challengePath,
 	cleanName,
 	duelOutcome,
+	duelXp,
 	readChallenge,
 } from "@/lib/duel/duelLink";
 import { buildDuel, newDuelSeed } from "@/lib/duel/duelQuiz";
@@ -31,6 +33,7 @@ export default function DuelPage() {
 	const [score, setScore] = useState(0);
 	const [picked, setPicked] = useState<string | null>(null);
 	const { logActivity } = useActivityLog();
+	const { addXp } = useGamification();
 
 	const pick = (option: string) => {
 		const question = questions[index];
@@ -44,8 +47,9 @@ export default function DuelPage() {
 			if (index + 1 < questions.length) return setIndex(index + 1);
 			setPhase("done");
 			logActivity();
-			if (duelOutcome(total, challenge?.score ?? null) !== "lose")
-				fireConfetti();
+			const outcome = duelOutcome(total, challenge?.score ?? null);
+			addXp(duelXp(total, outcome));
+			if (outcome !== "lose") fireConfetti();
 		}, NEXT_QUESTION_MS);
 	};
 
@@ -82,6 +86,7 @@ export default function DuelPage() {
 				<DuelResult
 					score={score}
 					outcome={duelOutcome(score, challenge?.score ?? null)}
+					xp={duelXp(score, duelOutcome(score, challenge?.score ?? null))}
 					rival={challenge}
 					myName={myName}
 					shareUrl={duelShareUrl(challengePath({ seed, name: myName, score }))}

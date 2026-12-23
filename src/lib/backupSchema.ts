@@ -36,6 +36,7 @@ const KNOWN_KEYS: Record<string, (value: unknown) => boolean> = {
 	pl_gems: isNonNegativeNumber,
 	pl_achievements: isStringArray,
 	pobrelingo_streak: isNonNegativeNumber,
+	pobrelingo_streak_shields: isNonNegativeNumber,
 	pobrelingo_srs_cards: isArray,
 	pobrelingo_notifications: isArray,
 	pobrelingo_notification_prefs: isRecord,

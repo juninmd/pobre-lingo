@@ -13,9 +13,6 @@ const addGem = vi.hoisted(() => vi.fn());
 vi.mock("@/contexts/GamificationContext", () => ({
 	useGamification: () => ({ addGem }),
 }));
-vi.mock("@/components/dashboard/SmartReviewWidget", () => ({
-	SmartReviewWidget: () => null,
-}));
 vi.mock("@/components/dashboard/DailyQuestsWidget", () => ({
 	DailyQuestsWidget: () => null,
 }));

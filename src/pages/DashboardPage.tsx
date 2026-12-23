@@ -1,17 +1,17 @@
 import { PageContainer } from "@/components/common/PageContainer";
 import { SEO } from "@/components/common/SEO";
 import { ContinueLearningCard } from "@/components/dashboard/ContinueLearningCard";
-import { DailyPlanCard } from "@/components/dashboard/DailyPlanCard";
-import { DashboardStats } from "@/components/dashboard/DashboardStats";
 import { RightColumnWidgets } from "@/components/dashboard/RightColumnWidgets";
 import { MascotGreeting } from "@/components/mascot/MascotGreeting";
 import { OnboardingModal } from "@/components/onboarding/OnboardingModal";
 import { DailySessionCard } from "@/components/today/DailySessionCard";
+import { StreakShieldCard } from "@/components/today/StreakShieldCard";
 import { TodayQueue } from "@/components/today/TodayQueue";
 
 /**
- * Aba Hoje: o mascote narra, o próximo passo vem primeiro e a fila do dia
- * mostra o resto. A trilha e o deck de métodos moraram para Aprender.
+ * Aba Hoje: o mascote narra, o próximo passo vem primeiro, a ofensiva mostra a
+ * semana e o protetor, e uma lista só ("Para hoje") muda a cada dia. Cada tela
+ * aparece uma vez: nada de liga ou aula de conversa repetidas.
  */
 export default function DashboardPage() {
 	return (
@@ -19,19 +19,18 @@ export default function DashboardPage() {
 			<h1 className="sr-only">Hoje</h1>
 			<SEO
 				title="Hoje"
-				description="Seu próximo passo, a fila do dia e o progresso no PobreLingo."
+				description="Seu próximo passo, a ofensiva e o que fazer hoje no PobreLingo."
 			/>
 			<OnboardingModal />
 
 			<MascotGreeting />
 			<ContinueLearningCard />
-			<DashboardStats />
-			<DailyPlanCard />
 
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
 				<div className="min-w-0 space-y-6 lg:col-span-2">
-					<DailySessionCard />
+					<StreakShieldCard />
 					<TodayQueue />
+					<DailySessionCard />
 				</div>
 				<RightColumnWidgets />
 			</div>

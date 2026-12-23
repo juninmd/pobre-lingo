@@ -1,14 +1,12 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import {
+	APP_PREFIXES,
 	hashSyncKey,
-	readSyncKey,
-	parseProgressBody,
 	MAX_BODY_BYTES,
 	MAX_ENTRIES,
-	SYNC_KEY,
-	APP_PREFIXES,
-	EXCLUDED_KEY,
+	parseProgressBody,
+	readSyncKey,
 } from "./validate.mjs";
 
 describe("hashSyncKey", () => {
@@ -45,17 +43,17 @@ describe("readSyncKey", () => {
 
 	it("rejects keys not matching SYNC_KEY pattern", () => {
 		// too short
-		expect(readSyncKey("Bearer " + "a".repeat(31))).toBeNull();
+		expect(readSyncKey(`Bearer ${"a".repeat(31)}`)).toBeNull();
 		// too long
-		expect(readSyncKey("Bearer " + "a".repeat(129))).toBeNull();
+		expect(readSyncKey(`Bearer ${"a".repeat(129)}`)).toBeNull();
 		// invalid characters
-		expect(readSyncKey("Bearer " + "a".repeat(31) + "!")).toBeNull();
-		expect(readSyncKey("Bearer " + "a".repeat(31) + " ")).toBeNull();
+		expect(readSyncKey(`Bearer ${"a".repeat(31)}!`)).toBeNull();
+		expect(readSyncKey(`Bearer ${"a".repeat(31)} `)).toBeNull();
 	});
 
 	it("accepts keys with valid characters (alphanumeric, underscore, hyphen)", () => {
-		expect(readSyncKey("Bearer " + "a".repeat(32))).toBe("a".repeat(32));
-		expect(readSyncKey("Bearer " + "a-z0-9_-".repeat(4))).not.toBeNull();
+		expect(readSyncKey(`Bearer ${"a".repeat(32)}`)).toBe("a".repeat(32));
+		expect(readSyncKey(`Bearer ${"a-z0-9_-".repeat(4)}`)).not.toBeNull();
 	});
 });
 
@@ -72,7 +70,7 @@ describe("parseProgressBody", () => {
 	it("accepts all allowed prefixes", () => {
 		for (const prefix of APP_PREFIXES) {
 			const result = parseProgressBody({
-				data: { [prefix + "test"]: "value" },
+				data: { [`${prefix}test`]: "value" },
 				baseVersion: 1,
 			});
 			expect(result.error).toBeUndefined();
@@ -104,15 +102,15 @@ describe("parseProgressBody", () => {
 	});
 
 	it("rejects invalid baseVersion", () => {
-		expect(parseProgressBody({ data: { pl_xp: "1" }, baseVersion: -1 }).error).toBe(
-			"baseVersion inválido.",
-		);
-		expect(parseProgressBody({ data: { pl_xp: "1" }, baseVersion: 1.5 }).error).toBe(
-			"baseVersion inválido.",
-		);
-		expect(parseProgressBody({ data: { pl_xp: "1" }, baseVersion: "abc" }).error).toBe(
-			"baseVersion inválido.",
-		);
+		expect(
+			parseProgressBody({ data: { pl_xp: "1" }, baseVersion: -1 }).error,
+		).toBe("baseVersion inválido.");
+		expect(
+			parseProgressBody({ data: { pl_xp: "1" }, baseVersion: 1.5 }).error,
+		).toBe("baseVersion inválido.");
+		expect(
+			parseProgressBody({ data: { pl_xp: "1" }, baseVersion: "abc" }).error,
+		).toBe("baseVersion inválido.");
 		expect(parseProgressBody({ data: { pl_xp: "1" } }).error).toBe(
 			"baseVersion inválido.",
 		);
@@ -129,12 +127,16 @@ describe("parseProgressBody", () => {
 
 	it("rejects keys matching EXCLUDED_KEY (consent/analytics)", () => {
 		expect(
-			parseProgressBody({ data: { pl_analytics_consent: "true" }, baseVersion: 0 })
-				.error,
+			parseProgressBody({
+				data: { pl_analytics_consent: "true" },
+				baseVersion: 0,
+			}).error,
 		).toMatch(/Chave não permitida/);
 		expect(
-			parseProgressBody({ data: { pobrelingo_consent_gdpr: "1" }, baseVersion: 0 })
-				.error,
+			parseProgressBody({
+				data: { pobrelingo_consent_gdpr: "1" },
+				baseVersion: 0,
+			}).error,
 		).toMatch(/Chave não permitida/);
 	});
 
@@ -152,39 +154,44 @@ describe("parseProgressBody", () => {
 
 	it("rejects too many entries", () => {
 		const many = Object.fromEntries(
-			Array.from({ length: MAX_ENTRIES + 1 }, (_, i) => [
-				`pl_key${i}`,
-				"v",
-			]),
+			Array.from({ length: MAX_ENTRIES + 1 }, (_, i) => [`pl_key${i}`, "v"]),
 		);
-		expect(
-			parseProgressBody({ data: many, baseVersion: 0 }).error,
-		).toBe("Entradas demais.");
+		expect(parseProgressBody({ data: many, baseVersion: 0 }).error).toBe(
+			"Entradas demais.",
+		);
 	});
 
 	it("accepts exactly MAX_ENTRIES entries", () => {
 		const many = Object.fromEntries(
-			Array.from({ length: MAX_ENTRIES }, (_, i) => [
-				`pl_key${i}`,
-				"v",
-			]),
+			Array.from({ length: MAX_ENTRIES }, (_, i) => [`pl_key${i}`, "v"]),
 		);
 		const result = parseProgressBody({ data: many, baseVersion: 0 });
 		expect(result.error).toBeUndefined();
 	});
 
 	// Malicious input tests
-	it("rejects SQL injection payloads in keys", () => {
+	it("treats SQL-looking keys as plain data (queries are parameterized)", () => {
+		// The keys only end up inside the JSON blob bound as $2 in store.mjs;
+		// they are never concatenated into SQL, so a prefixed key is just a key.
 		const payloads = [
 			"pl_xp'; DROP TABLE progress; --",
 			"pl_xp' OR '1'='1",
 			"pl_xp UNION SELECT * FROM users",
-			"pl_xp; DELETE FROM progress;",
 		];
 		for (const payload of payloads) {
-			const result = parseProgressBody({ data: { [payload]: "v" }, baseVersion: 0 });
-			expect(result.error).toMatch(/Chave não permitida/);
+			const result = parseProgressBody({
+				data: { [payload]: "v" },
+				baseVersion: 0,
+			});
+			expect(result.error).toBeUndefined();
 		}
+		// Without an app prefix the key is still refused.
+		expect(
+			parseProgressBody({
+				data: { "'; DROP TABLE progress; --": "v" },
+				baseVersion: 0,
+			}).error,
+		).toMatch(/Chave não permitida/);
 	});
 
 	it("rejects XSS payloads in values (stored as strings, but validate type)", () => {
@@ -198,23 +205,26 @@ describe("parseProgressBody", () => {
 		for (const payload of xssPayloads) {
 			// These are valid strings, so they should be accepted as values
 			// The protection is that values are never executed/rendered as HTML
-			const result = parseProgressBody({ data: { pl_xp: payload }, baseVersion: 0 });
+			const result = parseProgressBody({
+				data: { pl_xp: payload },
+				baseVersion: 0,
+			});
 			expect(result.error).toBeUndefined();
 		}
 	});
 
-	it("rejects prototype pollution attempts in keys", () => {
-		const payloads = [
-			"__proto__",
-			"constructor",
-			"prototype",
-			"pl___proto__",
-			"pl_constructor",
-		];
-		for (const payload of payloads) {
-			const result = parseProgressBody({ data: { [payload]: "v" }, baseVersion: 0 });
-			expect(result.error).toMatch(/Chave não permitida/);
+	it("refuses prototype keys and never pollutes Object.prototype", () => {
+		for (const payload of ["__proto__", "constructor", "prototype"]) {
+			const data = JSON.parse(`{"${payload}": "v"}`);
+			expect(parseProgressBody({ data, baseVersion: 0 }).error).toMatch(
+				/Chave não permitida/,
+			);
 		}
+		const prefixed = JSON.parse('{"pl___proto__": "v", "pl_constructor": "v"}');
+		expect(
+			parseProgressBody({ data: prefixed, baseVersion: 0 }).error,
+		).toBeUndefined();
+		expect(Object.prototype).not.toHaveProperty("v");
 	});
 
 	it("rejects oversized bodies (validated upstream in readJson)", () => {

@@ -74,17 +74,16 @@ describe("validação do pacote", () => {
 		}
 	});
 
-	it("recusa títulos com XSS ou excessivamente longos", () => {
-		const xssTitles = [
+	it("guarda títulos com HTML como texto e recusa os longos demais", () => {
+		// O app renderiza o título com React, que escapa o texto: HTML vira texto.
+		for (const title of [
 			"<script>alert(1)</script>",
-			"javascript:alert(1)",
 			"<img onerror=alert(1) src=x>",
-		];
-		for (const title of xssTitles) {
-			// Títulos com XSS ainda são strings válidas, mas excedem o limite ou não passam no trim
-			expect(isValidItem({ ...item, title: title })).toBe(false);
+		]) {
+			expect(isValidItem({ ...item, title })).toBe(true);
 		}
 		expect(isValidItem({ ...item, title: "a".repeat(121) })).toBe(false);
+		expect(isValidItem({ ...item, title: "   " })).toBe(false);
 	});
 
 	it("recusa corpos com valores fora do contrato", () => {

@@ -1,0 +1,1 @@
+import{t as e}from"./react-C1lqggtE.js";import{T as t}from"./common~index~GlobalSearch~PWAInstallPrompt~ArcadePage~ArticlesPage~CheckpointsPage~CoachRep~kempl35i-B8tZ7KJa.js";var n=e();function r(e){return(0,n.jsx)(t,{...e})}t.Trigger,t.Close;var i=t.Content,a=t.Header,o=t.Title,s=t.Description,c=t.Footer;export{a,c as i,i as n,o,s as r,r as t};

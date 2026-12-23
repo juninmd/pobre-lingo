@@ -1,0 +1,1 @@
+var e={A1:1500,A2:2500,B1:3250,B2:3750,C1:4500,C2:5e3},t={1:`1k · essencial`,2:`2k · frequente`,3:`3k · intermediário`,4:`4k · avançado`,5:`5k · acadêmico`};export{e as n,t};

@@ -44,4 +44,19 @@ describe("Caderninho", () => {
 			JSON.parse(localStorage.getItem("pobrelingo_notebook_tab") ?? "null"),
 		).toBe("ditado");
 	});
+
+	it("oferece exportar o caderninho quando há palavras salvas", () => {
+		renderPage();
+		expect(
+			screen.getByRole("button", { name: "Exportar CSV para Anki" }),
+		).toBeVisible();
+	});
+
+	it("não mostra exportação com o caderninho vazio", () => {
+		localStorage.setItem("pobrelingo_vocabulary_notebook", "[]");
+		renderPage();
+		expect(
+			screen.queryByRole("button", { name: "Exportar CSV para Anki" }),
+		).not.toBeInTheDocument();
+	});
 });

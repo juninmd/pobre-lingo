@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ExportNotebookButton } from "@/components/vocabulary/ExportNotebookButton";
 import { WordDictation } from "@/components/vocabulary/WordDictation";
 import { usePersistentState } from "@/hooks/usePersistentState";
 import { useSrs } from "@/hooks/useSrs";
@@ -82,7 +83,9 @@ export default function NotebookPage() {
 				description="Palavras que você salvou para revisar, ouvir e treinar."
 				icon={BookMarked}
 				iconClassName="text-primary"
-			/>
+			>
+				{entries.length > 0 && <ExportNotebookButton entries={entries} />}
+			</PageHeader>
 
 			{entries.length === 0 ? (
 				<EmptyState

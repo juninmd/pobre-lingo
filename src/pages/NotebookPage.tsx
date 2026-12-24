@@ -17,10 +17,17 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { WordDictation } from "@/components/vocabulary/WordDictation";
+import { usePersistentState } from "@/hooks/usePersistentState";
 import { useSrs } from "@/hooks/useSrs";
 import { useVocabularyNotebook } from "@/hooks/useVocabularyNotebook";
 import { type DictionaryEntry, dictionaryEntries } from "@/lib/dictionaryData";
 import { tts } from "@/lib/tts";
+
+type NotebookTab = "lista" | "revisar" | "ditado";
+
+const isNotebookTab = (value: unknown): value is NotebookTab =>
+	value === "lista" || value === "revisar" || value === "ditado";
 
 function shuffleArray<T>(arr: T[]): T[] {
 	const a = [...arr];
@@ -35,6 +42,11 @@ export default function NotebookPage() {
 	const { savedWords, removeWord } = useVocabularyNotebook();
 	const { cards, addCard } = useSrs();
 	const srsIds = useMemo(() => new Set(cards.map((c) => c.id)), [cards]);
+	const [tab, setTab] = usePersistentState<NotebookTab>(
+		"pobrelingo_notebook_tab",
+		"lista",
+		isNotebookTab,
+	);
 
 	/** Manda a palavra para a fila de repetição espaçada em /review. */
 	const sendToSrs = useCallback(
@@ -67,7 +79,7 @@ export default function NotebookPage() {
 			/>
 			<PageHeader
 				title="Caderninho"
-				description="Palavras que você salvou para revisar."
+				description="Palavras que você salvou para revisar, ouvir e treinar."
 				icon={BookMarked}
 				iconClassName="text-primary"
 			/>
@@ -80,10 +92,16 @@ export default function NotebookPage() {
 					description="No Dicionário, clique no ícone de marcador para salvar uma palavra."
 				/>
 			) : (
-				<Tabs defaultValue="lista">
+				<Tabs
+					value={tab}
+					onValueChange={(value) => {
+						if (isNotebookTab(value)) setTab(value);
+					}}
+				>
 					<TabsList label="Caderninho" className="mb-6">
 						<TabsTrigger value="lista">Lista ({entries.length})</TabsTrigger>
 						<TabsTrigger value="revisar">Revisar</TabsTrigger>
+						<TabsTrigger value="ditado">Ditado</TabsTrigger>
 					</TabsList>
 
 					<TabsContent value="lista">
@@ -97,6 +115,10 @@ export default function NotebookPage() {
 
 					<TabsContent value="revisar">
 						<FlashcardReview entries={entries} />
+					</TabsContent>
+
+					<TabsContent value="ditado">
+						<WordDictation entries={entries} />
 					</TabsContent>
 				</Tabs>
 			)}

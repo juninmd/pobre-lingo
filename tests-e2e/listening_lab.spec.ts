@@ -62,6 +62,14 @@ function wavBuffer(): Buffer {
 	return header;
 }
 
+function silentWav(seconds: number): Buffer {
+	const header = wavBuffer();
+	const data = Buffer.alloc(8000 * seconds, 128);
+	header.writeUInt32LE(36 + data.length, 4);
+	header.writeUInt32LE(data.length, 40);
+	return Buffer.concat([header, data]);
+}
+
 test.beforeEach(async ({ page }) => {
 	await page.addInitScript(() => {
 		localStorage.setItem("vite-ui-theme", "pobre-lingo");
@@ -130,4 +138,59 @@ test("legenda inválida mostra erro", async ({ page }) => {
 	});
 
 	await expect(page.getByRole("alert")).toContainText("Arquivo inválido");
+});
+
+test("loop A–B: marca início e fim, mostra o trecho e limpa", async ({
+	page,
+}) => {
+	await page.goto("/listening-lab");
+	await page.getByRole("tab", { name: /Sua mídia/ }).click();
+	await page.getByLabel(/Áudio ou vídeo/).setInputFiles({
+		name: "clip.wav",
+		mimeType: "audio/wav",
+		buffer: silentWav(4),
+	});
+	await page.getByLabel(/Legenda/).setInputFiles({
+		name: "legenda.srt",
+		mimeType: "text/plain",
+		buffer: Buffer.from(SRT),
+	});
+
+	const audio = page.locator("audio");
+	await audio.evaluate(
+		(el) =>
+			new Promise<void>((resolve) => {
+				const media = el as HTMLAudioElement;
+				if (media.readyState >= 1) return resolve();
+				media.addEventListener("loadedmetadata", () => resolve(), {
+					once: true,
+				});
+				media.load();
+			}),
+	);
+
+	const markB = page.getByRole("button", { name: "Marcar B" });
+	await expect(markB).toBeDisabled();
+	await expect(
+		page.getByText("Marque A e B para repetir só um trecho."),
+	).toBeVisible();
+
+	await audio.evaluate((el) => {
+		(el as HTMLAudioElement).currentTime = 1;
+	});
+	await page.getByRole("button", { name: "Marcar A" }).click();
+	await expect(page.getByText(/A em 0:01\.0/)).toBeVisible();
+	await expect(markB).toBeEnabled();
+
+	await audio.evaluate((el) => {
+		(el as HTMLAudioElement).currentTime = 2.5;
+	});
+	await markB.click();
+	await expect(page.getByText("Repetindo 0:01.0 → 0:02.5")).toBeVisible();
+
+	await page.getByRole("button", { name: "Limpar" }).click();
+	await expect(
+		page.getByText("Marque A e B para repetir só um trecho."),
+	).toBeVisible();
+	await expect(markB).toBeDisabled();
 });

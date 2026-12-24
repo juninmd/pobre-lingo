@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { useAbLoop } from "@/hooks/useAbLoop";
 import {
 	activeCueIndex,
 	type Cue,
 	parseSubtitles,
 } from "@/lib/input/subtitles";
 import { isSubtitleFileValid, mediaKindFor } from "@/lib/listeningLab";
+import { AbLoopControls } from "./AbLoopControls";
 import { CueList } from "./CueList";
 import { MediaFileInputs } from "./MediaFileInputs";
 import { MediaPlayerControls } from "./MediaPlayerControls";
@@ -23,6 +25,7 @@ export function MediaSubtitleTab({
 	const [hidden, setHidden] = useState(false);
 	const [loop, setLoop] = useState(false);
 	const mediaRef = useRef<HTMLVideoElement | HTMLAudioElement>(null);
+	const abLoop = useAbLoop(mediaRef);
 
 	useEffect(() => {
 		return () => {
@@ -32,6 +35,7 @@ export function MediaSubtitleTab({
 
 	const handleMediaFile = (file: File) => {
 		if (mediaUrl) URL.revokeObjectURL(mediaUrl);
+		abLoop.clear();
 		setMediaFile(file);
 		setMediaUrl(URL.createObjectURL(file));
 	};
@@ -49,6 +53,7 @@ export function MediaSubtitleTab({
 	const handleTimeUpdate = () => {
 		const media = mediaRef.current;
 		if (!media) return;
+		abLoop.applyLoop(media);
 		const index = activeCueIndex(cues, media.currentTime);
 		setActiveIndex(index);
 		if (loop && index >= 0 && media.currentTime >= cues[index].end) {
@@ -112,6 +117,12 @@ export function MediaSubtitleTab({
 						hidden={hidden}
 						onToggleHidden={() => setHidden((v) => !v)}
 						disabled={activeIndex < 0}
+					/>
+					<AbLoopControls
+						loop={abLoop.loop}
+						onMarkStart={abLoop.markStart}
+						onMarkEnd={abLoop.markEnd}
+						onClear={abLoop.clear}
 					/>
 					{cues.length > 0 && (
 						<CueList

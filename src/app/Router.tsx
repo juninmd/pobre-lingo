@@ -24,7 +24,8 @@ export const appRoutes: RouteObject[] = [
 				// A page that fails (e.g. a stale chunk) keeps the sidebar and header.
 				errorElement: <RouteError />,
 				children: [
-					{ path: "curriculum", element: <Navigate to="/" replace /> },
+					// Endereço antigo da jornada, que hoje mora na aba Aprender.
+					{ path: "curriculum", element: <Navigate to="/learn" replace /> },
 					...pageRoutes.map(({ Component, ...route }) => ({
 						...route,
 						element: (

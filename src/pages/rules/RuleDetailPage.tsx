@@ -23,6 +23,7 @@ import { Progress } from "@/components/ui/progress";
 import { useStudiedRules } from "@/hooks/useStudiedRules";
 import { useStudyTimer } from "@/hooks/useStudyLog";
 import { getCategoryById, getRuleById } from "@/lib/grammarRules";
+import { lessonRuleSteps } from "@/lib/lessonRules";
 import { tts } from "@/lib/tts";
 import { cn } from "@/lib/utils";
 
@@ -75,25 +76,21 @@ export default function RulePage() {
 		);
 	}
 
-	const rulesInThisCategory = category.rules;
-	const currentRuleIndex = rulesInThisCategory.findIndex(
-		(r) => r.id === ruleId,
-	);
-	const totalRules = rulesInThisCategory.length;
+	// Vindo da trilha, a sequência é a da lição; fora dela, a categoria inteira.
+	const lessonSteps = lessonRuleSteps(moduleId, lessonId, rule.id);
+	const steps =
+		lessonSteps.length > 0
+			? lessonSteps
+			: category.rules.map((r) => ({ categoryId: category.id, rule: r }));
+	const currentRuleIndex = steps.findIndex((s) => s.rule.id === rule.id);
+	const totalRules = steps.length;
 	const progressPercentage = ((currentRuleIndex + 1) / totalRules) * 100;
-
-	const previousRuleId =
-		currentRuleIndex > 0
-			? rulesInThisCategory[currentRuleIndex - 1].id
-			: undefined;
-	const nextRuleId =
-		currentRuleIndex < totalRules - 1
-			? rulesInThisCategory[currentRuleIndex + 1].id
-			: undefined;
+	const previousStep = steps[currentRuleIndex - 1];
+	const nextStep = steps[currentRuleIndex + 1];
 
 	// Construir URL mantendo parâmetros do currículo
-	const buildRuleUrl = (newRuleId: string) => {
-		const baseUrl = `/rules/${categoryId}/${newRuleId}`;
+	const buildRuleUrl = (step: (typeof steps)[number]) => {
+		const baseUrl = `/rules/${step.categoryId}/${step.rule.id}`;
 		if (isFromCurriculum) {
 			return `${baseUrl}?module=${moduleId}&lesson=${lessonId}`;
 		}
@@ -137,7 +134,9 @@ export default function RulePage() {
 
 					<div className="flex-1 max-w-xs">
 						<div className="flex items-center justify-between text-xs text-muted-foreground mb-1">
-							<span>{category.name_pt}</span>
+							<span>
+								{lessonSteps.length > 0 ? "Regras da lição" : category.name_pt}
+							</span>
 							<span>
 								{currentRuleIndex + 1}/{totalRules}
 							</span>
@@ -387,9 +386,9 @@ export default function RulePage() {
 				{/* Navegação entre regras */}
 				<Card className="p-4">
 					<div className="flex items-center justify-between gap-4">
-						{previousRuleId ? (
+						{previousStep ? (
 							<Button
-								onClick={() => navigate(buildRuleUrl(previousRuleId))}
+								onClick={() => navigate(buildRuleUrl(previousStep))}
 								variant="outline"
 								className="flex items-center gap-2"
 							>
@@ -401,25 +400,25 @@ export default function RulePage() {
 						)}
 
 						<div className="flex items-center gap-2">
-							{rulesInThisCategory.map((r, idx) => (
+							{steps.map((step, idx) => (
 								<button
 									type="button"
-									key={r.id}
-									onClick={() => navigate(buildRuleUrl(r.id))}
+									key={step.rule.id}
+									onClick={() => navigate(buildRuleUrl(step))}
 									className={cn(
 										"w-2.5 h-2.5 rounded-full transition-all",
 										idx === currentRuleIndex
 											? "bg-primary scale-125"
 											: "bg-muted hover:bg-muted-foreground/30",
 									)}
-									title={r.title_pt}
+									title={step.rule.title_pt}
 								/>
 							))}
 						</div>
 
-						{nextRuleId ? (
+						{nextStep ? (
 							<Button
-								onClick={() => navigate(buildRuleUrl(nextRuleId))}
+								onClick={() => navigate(buildRuleUrl(nextStep))}
 								variant="default"
 								className="flex items-center gap-2"
 							>

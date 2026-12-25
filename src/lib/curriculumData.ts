@@ -1415,6 +1415,7 @@ export const curriculumData: LearningPath = {
 					type: "grammar",
 					estimatedMinutes: 25,
 					xpReward: 100,
+					grammarRuleIds: ["past-simple", "present-perfect-simple"],
 					order: 3,
 				},
 				{
@@ -1582,6 +1583,7 @@ export const curriculumData: LearningPath = {
 					type: "grammar",
 					estimatedMinutes: 35,
 					xpReward: 150,
+					grammarRuleIds: ["passive-voice"],
 					order: 2,
 				},
 				{

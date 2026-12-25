@@ -7,10 +7,12 @@ import { OnboardingModal } from "@/components/onboarding/OnboardingModal";
 import { DailySessionCard } from "@/components/today/DailySessionCard";
 import { StreakShieldCard } from "@/components/today/StreakShieldCard";
 import { TodayQueue } from "@/components/today/TodayQueue";
+import { WeekVsLastCard } from "@/components/today/WeekVsLastCard";
 
 /**
  * Aba Hoje: o mascote narra, o próximo passo vem primeiro, a ofensiva mostra a
- * semana e o protetor, e uma lista só ("Para hoje") muda a cada dia. Cada tela
+ * semana e o protetor, uma lista só ("Para hoje") muda a cada dia e "Sua
+ * semana" compara com a semana passada até o mesmo dia. Cada tela
  * aparece uma vez: nada de liga ou aula de conversa repetidas.
  */
 export default function DashboardPage() {
@@ -31,6 +33,7 @@ export default function DashboardPage() {
 					<StreakShieldCard />
 					<TodayQueue />
 					<DailySessionCard />
+					<WeekVsLastCard />
 				</div>
 				<RightColumnWidgets />
 			</div>

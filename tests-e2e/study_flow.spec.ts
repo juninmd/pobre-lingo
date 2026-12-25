@@ -1,4 +1,28 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
+import { curriculumData } from "@/lib/curriculumData";
+import { getRuleById } from "@/lib/grammarRules";
+import { getLessonLink } from "@/lib/lessonLink";
+
+const GRAMMAR_LESSONS = curriculumData.modules.flatMap((module) =>
+	module.lessons
+		.filter((lesson) => lesson.type === "grammar")
+		.map((lesson) => ({ module, lesson })),
+);
+
+/** Abre a lição pelo mesmo endereço que a trilha usa e confere a regra na tela. */
+async function openGrammarLesson(
+	page: Page,
+	{ module, lesson }: (typeof GRAMMAR_LESSONS)[number],
+) {
+	const rule = getRuleById(lesson.grammarRuleIds?.[0] ?? "");
+	expect(rule, `${lesson.id} sem regra cadastrada`).toBeTruthy();
+	await page.goto(getLessonLink(module, lesson));
+	await expect(page).toHaveURL(new RegExp(`/rules/[^/]+/${rule?.id}\\?`));
+	await expect(
+		page.getByRole("heading", { name: rule?.title_pt, exact: true }).first(),
+	).toBeVisible();
+	await expect(page.getByText("Regra ou Categoria não encontrada")).toHaveCount(0);
+}
 
 test.describe("Study flow", () => {
 	test.beforeEach(async ({ page }) => {
@@ -32,48 +56,38 @@ test.describe("Study flow", () => {
 	test("clicar na licao ativa abre a licao", async ({ page }) => {
 		await page.goto("/");
 
-		// Pega o card da lição que tem botão de ação DISPONÍVEL
-		const cardLink = page.locator("a:has-text('DISPONÍVEL'), a:has([aria-label='Iniciar lição'])").first();
-		await expect(cardLink).toBeVisible();
+		// Na aba Hoje, o próximo passo traz a primeira lição ainda não feita.
+		const next = page
+			.getByRole("link")
+			.filter({ hasText: "Continuar de onde parei" });
+		const href = (await next.getAttribute("href")) ?? "sem-endereco";
+		await next.click();
 
-		const href = await cardLink.getAttribute("href");
-		await cardLink.click();
-
-		await expect(async () => {
-			expect(page.url().includes(href ?? "not-found")).toBeTruthy();
-		}).toPass({ timeout: 5000 });
+		await expect(page).toHaveURL((url) => url.pathname + url.search === href);
+		await expect(
+			page.getByRole("heading", { name: "Alfabeto e Pronúncia" }).first(),
+		).toBeVisible();
 	});
 
 	test("licoes de presente, passado e futuro ensinam o conteudo", async ({
 		page,
 	}) => {
-		// Presente (Básico)
-		await page.goto("/lesson/grammar/a1-02/1");
-		await expect(page.locator(".container")).toBeVisible({ timeout: 10000 });
-
-		// Passado
-		await page.goto("/lesson/grammar/a2-01/1");
-		await expect(page.locator(".container")).toBeVisible({ timeout: 10000 });
-
-		// Futuro
-		await page.goto("/lesson/grammar/a2-02/1");
-		await expect(page.locator(".container")).toBeVisible({ timeout: 10000 });
+		for (const ruleId of ["present-tenses", "past-tenses", "future-tenses"]) {
+			const found = GRAMMAR_LESSONS.find(({ lesson }) =>
+				lesson.grammarRuleIds?.includes(ruleId),
+			);
+			expect(found, `nenhuma lição ensina ${ruleId}`).toBeTruthy();
+			if (found) await openGrammarLesson(page, found);
+			// A lição ensina: tem exemplos em inglês para ler e ouvir.
+			await expect(page.getByRole("heading", { name: "Exemplos" })).toBeVisible();
+		}
 	});
 
 	test("toda licao de gramatica encontra a regra (sem regra quebrada)", async ({
 		page,
 	}) => {
-		// Módulos que têm lições de gramática
-		const mods = ["a1-02", "a2-01", "a2-02", "b1-01", "b1-02", "b2-01"];
-		for (const mod of mods) {
-			await page.goto(`/lesson/grammar/${mod}/1`);
-			// Se a regra não existisse, a página renderizaria "Conteúdo não encontrado" ou quebraria.
-			// Verifica se existe o container principal da lição.
-			await expect(page.locator(".container")).toBeVisible();
-			// Não pode ter texto de fallback genérico ou tela em branco total
-			expect(await page.locator("body").innerText()).not.toContain(
-				"Conteúdo não encontrado",
-			);
-		}
+		test.setTimeout(120_000);
+		expect(GRAMMAR_LESSONS.length).toBeGreaterThan(20);
+		for (const item of GRAMMAR_LESSONS) await openGrammarLesson(page, item);
 	});
 });

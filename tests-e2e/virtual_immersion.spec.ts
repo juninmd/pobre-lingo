@@ -8,42 +8,17 @@ test.describe("VirtualImmersionWidget", () => {
 			window.localStorage.removeItem("daily_vr_immersion_claimed");
 		});
 
-		await page.goto("/");
+		// O deck de métodos fica no fim da aba Aprender e monta com o navegador ocioso.
+		await page.goto("/learn");
+		const deck = page.getByRole("region", { name: "Deck de métodos" });
+		await deck.scrollIntoViewIfNeeded();
+		await deck.getByRole("tab", { name: "Interativas" }).click();
 
-		// Wait for main content to load
-		await expect(page.locator("body")).toBeVisible();
-
-		const immersiveSectionTitle = page.getByRole("heading", { name: "Tendências 2025 & Prática Imersiva" });
-
-		// The ImmersivePracticeSection is visible if you scroll down.
-		await immersiveSectionTitle.scrollIntoViewIfNeeded();
-
-		if (!(await immersiveSectionTitle.isVisible())) {
-		   console.log("ImmersivePracticeSection not visible on dashboard. Skipping test.");
-		   return;
-		}
-
-		// Force click the Interativas tab to reveal the widget
-		const interativasTab = page.getByRole("tab", { name: "Interativas" });
-		await interativasTab.scrollIntoViewIfNeeded();
-		await interativasTab.click({ force: true });
-
-		// Since Tabs component might have animations or dynamic mounting, wait a bit
-		await page.waitForTimeout(500);
-
-		// Locate the widget
-		const widget = page.locator(".glass-card", {
+		const widget = deck.locator(".glass-card", {
 			hasText: "Imersão 360° / VR",
 		});
-
-		// Fallback check: if the tab content is completely hidden, skip test to prevent flaky fail
-		if (!(await widget.isVisible())) {
-		   console.log("Widget not visible after tab click. Skipping test.");
-		   return;
-		}
-
 		await widget.scrollIntoViewIfNeeded();
-		await expect(widget).toBeVisible({ timeout: 10000 });
+		await expect(widget).toBeVisible();
 
 		// Click to start
 		const startButton = widget.getByRole("button");

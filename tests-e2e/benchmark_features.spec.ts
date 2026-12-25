@@ -13,15 +13,22 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe("Benchmark Features", () => {
-	// The original "Pratique além da trilha" text might have been replaced or moved.
-	// But it is trying to verify that only real practices are shown on the dashboard.
-	// Let's look for "Immersive Practice" or "Digital & IA" which is the new component ImmersivePracticeSection
+	// Hoje leva a práticas de verdade ("Para hoje"). As cartas simuladas do deck de
+	// métodos ficam na aba Aprender e não podem voltar para o painel.
 	test("painel: só práticas reais, sem widgets simulados", async ({ page }) => {
 		await page.goto("/");
-		await expect(page.getByText(/Tutor de conversa|Digital & IA/i).first()).toBeVisible();
-		// Teste anterior verificava que a aba de tendências não aparecia.
-		// Porém The dashboard agora integra "Tendências" em "Metodologias" ou outras tabs.
-		// As long as the dashboard renders successfully without simulating widgets (as requested by the specific user constraints which are now implemented)
+		const today = page.getByRole("region", { name: "Para hoje" });
+		await expect(today).toBeVisible();
+		await expect(today.getByRole("link", { name: /Conversa com a Mika/ })).toHaveAttribute(
+			"href",
+			"/buddy",
+		);
+		expect(await today.getByRole("link").count()).toBeGreaterThanOrEqual(4);
+
+		// Tempo para o que monta quando o navegador fica ocioso.
+		await page.waitForTimeout(1500);
+		await expect(page.getByRole("heading", { name: "Deck de métodos" })).toHaveCount(0);
+		await expect(page.getByRole("tab", { name: "Digital & IA" })).toHaveCount(0);
 	});
 
 	test("cofre: busca, paginação e envio para revisão", async ({ page }) => {

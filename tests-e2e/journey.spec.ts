@@ -20,8 +20,13 @@ test.describe("Learning Journey - Interactive Book Interface", () => {
 		for (const tab of ["Hoje", "Aprender", "Jogar", "Eu"]) {
 			await expect(nav.getByRole("link", { name: tab })).toBeVisible();
 		}
-		const box = await nav.boundingBox();
-		expect(box?.width ?? 999).toBeLessThan(120);
+		// Tela larga: trilho com rótulos. Entre 768 e 1023 px: só os ícones.
+		const wide = await nav.boundingBox();
+		expect(wide?.width ?? 999).toBeLessThan(260);
+		await page.setViewportSize({ width: 900, height: 720 });
+		await expect
+			.poll(async () => (await nav.boundingBox())?.width ?? 999)
+			.toBeLessThan(120);
 		await expect(page.getByRole("button", { name: "Alternar menu" })).toHaveCount(0);
 	});
 
@@ -35,8 +40,11 @@ test.describe("Learning Journey - Interactive Book Interface", () => {
 		const nav = page.getByRole("navigation", { name: "Menu principal" });
 		const viewport = page.viewportSize();
 		const box = await nav.boundingBox();
-		expect(box?.width).toBeGreaterThanOrEqual((viewport?.width ?? 0) - 1);
-		expect((box?.y ?? 0) + (box?.height ?? 0)).toBeGreaterThanOrEqual((viewport?.height ?? 0) - 1);
+		// Barra flutuante: 8 px de respiro nas laterais e embaixo, sem sair da tela.
+		const gap = 8;
+		expect(box?.x).toBeCloseTo(gap, 0);
+		expect(box?.width).toBeCloseTo((viewport?.width ?? 0) - 2 * gap, 0);
+		expect((box?.y ?? 0) + (box?.height ?? 0)).toBeCloseTo((viewport?.height ?? 0) - gap, 0);
 
 		await nav.getByRole("link", { name: "Aprender" }).click();
 		await expect(page).toHaveURL(/\/learn$/);
@@ -48,24 +56,18 @@ test.describe("Learning Journey - Interactive Book Interface", () => {
 	}) => {
 		await page.goto("/learn");
 
-		// Espera a timeline ser renderizada (substitui o antigo LessonMap)
-		const timeline = page.locator(".max-w-2xl").first();
-		await expect(timeline).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Sua Jornada" })).toBeVisible();
+		await expect(page.getByText("Onde parei", { exact: true })).toBeVisible();
 
-		const bookmark = page.getByText("Onde parei").first();
-		await expect(bookmark).toBeVisible();
-
-		// Pega o card da lição ativa e clica nele
-		const cardLink = page
-			.locator("a:has-text('DISPONÍVEL'), a:has([aria-label='Iniciar lição'])")
-			.first();
-		await expect(cardLink).toBeVisible();
-
-		const href = await cardLink.getAttribute("href");
+		// Quem está começando tem uma única lição aberta: a primeira.
+		const cardLink = page.getByRole("link", { name: /Começar/ });
+		await expect(cardLink).toHaveCount(1);
+		const href = (await cardLink.getAttribute("href")) ?? "sem-endereco";
 		await cardLink.click();
 
-		await expect(async () => {
-			expect(page.url().includes(href ?? "not-found")).toBeTruthy();
-		}).toPass({ timeout: 5000 });
+		await expect(page).toHaveURL((url) => url.pathname + url.search === href);
+		await expect(
+			page.getByRole("heading", { name: "Alfabeto e Pronúncia" }).first(),
+		).toBeVisible();
 	});
 });

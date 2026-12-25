@@ -1,0 +1,33 @@
+/* CSS do @juninmd/sonido, só dos componentes que o app usa: o pacote inteiro
+   (styles.css) soma mais de 400 kB que travam a primeira pintura.
+   Usou um componente novo? Some a linha dele aqui; `sonidoCss.test.ts` acusa a falta. */
+@import "@juninmd/sonido/css/base.css";
+@import "@juninmd/sonido/css/Alert.css";
+@import "@juninmd/sonido/css/AlertDialog.css";
+@import "@juninmd/sonido/css/AppHeader.css";
+@import "@juninmd/sonido/css/Badge.css";
+@import "@juninmd/sonido/css/BottomNav.css";
+@import "@juninmd/sonido/css/Button.css";
+@import "@juninmd/sonido/css/Card.css";
+@import "@juninmd/sonido/css/Checkbox.css";
+@import "@juninmd/sonido/css/Container.css";
+@import "@juninmd/sonido/css/Dialog.css";
+@import "@juninmd/sonido/css/DropdownMenu.css";
+@import "@juninmd/sonido/css/EmptyState.css";
+@import "@juninmd/sonido/css/Kbd.css";
+@import "@juninmd/sonido/css/Label.css";
+@import "@juninmd/sonido/css/NavRail.css";
+@import "@juninmd/sonido/css/PageHeader.css";
+@import "@juninmd/sonido/css/ProgressBar.css";
+@import "@juninmd/sonido/css/RadarChart.css";
+@import "@juninmd/sonido/css/RadioGroup.css";
+@import "@juninmd/sonido/css/Section.css";
+@import "@juninmd/sonido/css/SegmentedControl.css";
+@import "@juninmd/sonido/css/Separator.css";
+@import "@juninmd/sonido/css/SettingRow.css";
+@import "@juninmd/sonido/css/StatTile.css";
+@import "@juninmd/sonido/css/Tabs.css";
+@import "@juninmd/sonido/css/TextArea.css";
+@import "@juninmd/sonido/css/TextField.css";
+@import "@juninmd/sonido/css/ThemeSwitcher.css";
+@import "@juninmd/sonido/css/Tooltip.css";

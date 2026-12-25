@@ -87,7 +87,10 @@ export function ContinueLearningCard() {
 					</div>
 				</div>
 				<Button asChild size="lg" className="w-full shrink-0 @2xl:w-auto">
-					<Link to={link} aria-label={`Começar agora: ${lesson.title_pt}`}>
+					<Link
+						to={link}
+						aria-label={`Continuar de onde parei: ${lesson.title_pt}`}
+					>
 						Continuar de onde parei
 						<ArrowRight className="h-5 w-5" aria-hidden="true" />
 					</Link>

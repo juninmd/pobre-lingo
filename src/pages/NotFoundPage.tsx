@@ -1,4 +1,4 @@
-import { Compass, Home, Search } from "lucide-react";
+import { Compass, GraduationCap, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PageContainer } from "@/components/common/PageContainer";
 import { SEO } from "@/components/common/SEO";
@@ -22,8 +22,8 @@ export default function NotFoundPage() {
 				</p>
 				<div className="flex flex-col sm:flex-row gap-2 justify-center pt-2">
 					<Button asChild variant="gamified" className="gap-2 font-bold">
-						<Link to="/">
-							<Home className="h-4 w-4" />
+						<Link to="/learn">
+							<GraduationCap className="h-4 w-4" />
 							Minha Jornada
 						</Link>
 					</Button>

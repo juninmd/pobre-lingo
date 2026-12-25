@@ -12,10 +12,9 @@ import { useSrs } from "@/hooks/useSrs";
 import type { CEFRLevel } from "@/lib/cefr";
 import { CEFR_LEVELS } from "@/lib/cefr";
 import { getWordsByLevel } from "@/lib/coreVocabulary";
+import { coreWordCard, coreWordCardId } from "@/lib/coreWordCard";
 
 const PAGE_SIZE = 60;
-
-const vocabCardId = (wordId: string) => `core-${wordId}`;
 
 export default function VocabularyVaultPage() {
 	const [level, setLevel] = useState<CEFRLevel>("A1");
@@ -93,17 +92,9 @@ export default function VocabularyVaultPage() {
 						key={word.id}
 						word={word}
 						known={isKnown(word.id)}
-						inReview={reviewIds.has(vocabCardId(word.id))}
+						inReview={reviewIds.has(coreWordCardId(word.id))}
 						onToggleKnown={() => toggleKnown(word.id)}
-						onReview={() =>
-							addCard({
-								id: vocabCardId(word.id),
-								source: "vocabulary",
-								front: word.word,
-								back: word.translation,
-								href: "/vocabulary",
-							})
-						}
+						onReview={() => addCard(coreWordCard(word))}
 					/>
 				))}
 			</div>

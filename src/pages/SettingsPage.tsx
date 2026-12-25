@@ -8,6 +8,7 @@ import { DataSettingsCard } from "@/components/settings/DataSettingsCard";
 import { DesktopShellCard } from "@/components/settings/DesktopShellCard";
 import { DesktopUpdateCard } from "@/components/settings/DesktopUpdateCard";
 import { StudyGoalCard } from "@/components/settings/StudyGoalCard";
+import { VoiceSpeedCard } from "@/components/settings/VoiceSpeedCard";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -172,6 +173,7 @@ export default function SettingsPage() {
 
 			<CloudSyncCard />
 			<StudyGoalCard />
+			<VoiceSpeedCard />
 			{IS_DESKTOP && <DesktopShellCard />}
 			{IS_DESKTOP && <DesktopUpdateCard />}
 			<DataSettingsCard />

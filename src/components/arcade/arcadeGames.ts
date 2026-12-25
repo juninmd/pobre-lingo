@@ -10,6 +10,7 @@ import {
 	Search,
 	Zap,
 } from "lucide-react";
+import { duelGame } from "./duelGame";
 
 /** Jogos listados no Arcade, na ordem em que aparecem. */
 export const arcadeGames = [
@@ -26,6 +27,7 @@ export const arcadeGames = [
 		cefr: "A1/B1",
 		xp: "10 XP por palavra",
 	},
+	duelGame,
 	{
 		id: "hangman",
 		title: "Forca",

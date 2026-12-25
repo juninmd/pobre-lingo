@@ -37,7 +37,7 @@ export function LessonCardContent({ lesson, status }: LessonCardContentProps) {
 
 			{/* Lesson Info Area */}
 			<div className="flex-1 min-w-0 py-1">
-				<div className="flex items-center gap-2 mb-1">
+				<div className="flex flex-wrap items-center gap-x-2 mb-1 whitespace-nowrap">
 					<span
 						className={cn(
 							"text-[13px] font-semibold",
@@ -73,23 +73,24 @@ export function LessonCardContent({ lesson, status }: LessonCardContentProps) {
 				</div>
 			</div>
 
-			<div className="flex-shrink-0 ml-2">
+			{/* No celular repetiria o ícone da esquerda e tiraria espaço do título; segue para leitor de tela. */}
+			<div className="sr-only sm:not-sr-only sm:ml-2 sm:shrink-0">
 				{status === "locked" && (
 					<Badge tone="neutral" variant="secondary">
 						<Lock className="h-3 w-3" aria-hidden="true" />
-						<span className="sr-only sm:not-sr-only">Bloqueada</span>
+						<span>Bloqueada</span>
 					</Badge>
 				)}
 				{status === "active" && (
 					<Badge tone="accent" appearance="solid">
 						<Play className="h-3 w-3 fill-current" aria-hidden="true" />
-						<span className="sr-only sm:not-sr-only">Começar</span>
+						<span>Começar</span>
 					</Badge>
 				)}
 				{status === "completed" && (
 					<Badge tone="success" variant="secondary">
 						<Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />
-						<span className="sr-only sm:not-sr-only">Concluída</span>
+						<span>Concluída</span>
 					</Badge>
 				)}
 			</div>

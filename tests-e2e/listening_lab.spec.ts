@@ -91,7 +91,7 @@ test("frases de nativos: atribuição e fluxo de ditado", async ({ page }) => {
 		page.getByText(/Áudio: CK · CC BY 2.0 FR · Tatoeba/),
 	).toBeVisible();
 
-	await page.getByRole("tab", { name: "Ditado" }).click();
+	await page.getByRole("radio", { name: "Ditado" }).click();
 	const textarea = page.getByLabel("Escreva o que ouviu");
 
 	await textarea.fill("I go to work every day.");

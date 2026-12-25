@@ -9,8 +9,9 @@ import { expect, test } from "@playwright/test";
 type Screen = { name: string; path: string; expect?: RegExp };
 
 const SCREENS: Screen[] = [
-	{ name: "01-home", path: "/", expect: /Sua Jornada|Minha Jornada/ },
-	{ name: "02-arcade", path: "/arcade", expect: /Arcade/ },
+	{ name: "01-home", path: "/", expect: /Continuar de onde parei/ },
+	{ name: "45-learn", path: "/learn", expect: /Sua jornada/ },
+	{ name: "02-arcade", path: "/arcade", expect: /Minigames/ },
 	{ name: "03-game-bubble-pop", path: "/games/bubble-pop" },
 	{ name: "04-game-speed-match", path: "/games/speed-match" },
 	{ name: "05-game-memory-match", path: "/games/memory-match" },

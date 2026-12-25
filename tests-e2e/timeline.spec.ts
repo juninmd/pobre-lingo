@@ -21,29 +21,41 @@ test.describe("Learning Timeline", () => {
 		await expect(page.getByText("Capítulo 1: Primeiros Passos")).toBeVisible();
 	});
 
-	test("should adapt to mobile layout", async ({ page, isMobile }) => {
-		if (isMobile) {
-			// Check if main container has padding/margins
-			await expect(page.locator(".max-w-2xl").first()).toBeVisible();
-		}
+	test("o cartão da lição cabe na largura da tela", async ({ page }) => {
+		const card = page.getByRole("link", { name: /Começar/ });
+		await expect(card).toBeVisible();
+		const box = await card.boundingBox();
+		const width = page.viewportSize()?.width ?? 0;
+		expect(box?.x).toBeGreaterThan(0);
+		expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThan(width);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 	});
 
 	test("should visually emphasize the active lesson bookmark", async ({
 		page,
 	}) => {
-		// Find the first available lesson which has the animate-pulse class
-		const activeLesson = page.locator(".animate-pulse").first();
-		await expect(activeLesson).toBeVisible({ timeout: 10000 });
+		// O marcador é um só e fica no cartão da lição aberta, encostado no topo dele.
+		const bookmark = page.getByText("Onde parei", { exact: true });
+		await expect(bookmark).toHaveCount(1);
+		await expect(bookmark).toBeVisible({ timeout: 10000 });
+		const activeLesson = page.getByRole("link", { name: /Começar/ });
+		const tag = await bookmark.boundingBox();
+		const card = await activeLesson.boundingBox();
+		expect(Math.abs((tag?.y ?? 0) + (tag?.height ?? 0) - (card?.y ?? 0))).toBeLessThan(24);
+
+		// E o cartão aberto se destaca do bloqueado.
+		const border = (el: Element) => getComputedStyle(el).borderColor;
+		const locked = page.locator("div.cursor-not-allowed").first();
+		expect(await activeLesson.evaluate(border)).not.toBe(await locked.evaluate(border));
 	});
 
 	test("should navigate directly to lesson when clicking a lesson link", async ({
 		page,
 	}) => {
-		// Find a direct lesson link within the new TimelineModule
-		// Because of lazy loading, we wait for a lesson link to appear.
-		// On Mobile, the sidebar has hidden links, so we make sure to target the timeline container
+		// Só a trilha: a página também tem atalhos para habilidades e referência.
 		const lessonLink = page
-			.locator(".max-w-2xl") // target timeline container to avoid hidden sidebar links
+			.locator("section")
+			.filter({ has: page.getByRole("heading", { name: "Sua Jornada" }) })
 			.locator(
 				'a[href*="/vocabulary/"], a[href*="/exercises/"], a[href*="/quiz/"], a[href*="/rules"]',
 			)
@@ -52,20 +64,10 @@ test.describe("Learning Timeline", () => {
 		// Wait for lazy loaded elements
 		await lessonLink.waitFor({ state: "visible", timeout: 10000 });
 
-		if (await lessonLink.isVisible()) {
-			const href = await lessonLink.getAttribute("href");
-
-			// Check if it's not locked
-			const classes = await lessonLink.getAttribute("class");
-			if (classes && classes.includes("cursor-not-allowed")) {
-				console.log("First link is locked, skipping navigation assertion.");
-				return;
-			}
-
-			await lessonLink.click();
-			// Verify URL - checking path prefix mostly
-			const expectedPath = href!.split("?")[0];
-			await expect(page).toHaveURL(new RegExp(expectedPath));
-		}
+		// Lição bloqueada não é link, então o primeiro link da trilha abre a lição.
+		const href = await lessonLink.getAttribute("href");
+		await lessonLink.click();
+		const expectedPath = href!.split("?")[0];
+		await expect(page).toHaveURL(new RegExp(expectedPath));
 	});
 });

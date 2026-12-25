@@ -133,14 +133,15 @@ export function PobrelingoAssistant() {
 				}
 				aria-expanded={isOpen}
 				className={cn(
-					"h-12 w-12 md:h-14 md:w-14 rounded-full shadow-2xl pointer-events-auto flex items-center justify-center transition-all duration-300 scale-100 hover:scale-105 active:scale-95 border border-primary/20 bg-primary text-primary-foreground",
-					isOpen ? "bg-zinc-800 border-zinc-700 text-white" : "",
+					// O padding e o overflow do Button cortavam o mascote e o ponto; sem o corte, o brilho (::before) vazaria.
+					"h-12 w-12 md:h-14 md:w-14 p-0 overflow-visible before:hidden rounded-full shadow-2xl pointer-events-auto flex items-center justify-center transition-all duration-300 scale-100 hover:scale-105 active:scale-95 border-0 bg-primary text-primary-foreground",
+					isOpen ? "bg-zinc-800 text-white" : "",
 				)}
 			>
 				{isOpen ? (
 					<X className="h-6 w-6" />
 				) : (
-					<div className="relative flex items-center justify-center">
+					<div className="relative flex w-12 shrink-0 items-center justify-center">
 						<Pobrelingo width={48} height={48} emotion="happy" decorative />
 						<div className="absolute -top-1 -right-1 flex h-3 w-3">
 							<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>

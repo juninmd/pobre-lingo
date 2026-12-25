@@ -3,6 +3,7 @@ import {
 	challengePath,
 	cleanName,
 	duelOutcome,
+	duelXp,
 	readChallenge,
 	shareMessage,
 } from "./duelLink";
@@ -61,5 +62,16 @@ describe("link e resultado", () => {
 	it("mensagem com e sem nome", () => {
 		expect(shareMessage("Ana", 8)).toMatch(/^Ana fez 8\/10/);
 		expect(shareMessage(null, 3)).toMatch(/^Eu fiz 3\/10/);
+	});
+});
+
+describe("duelXp", () => {
+	it("2 por acerto, mais 10 por vencer ou 5 pelo empate", () => {
+		expect(duelXp(7, "win")).toBe(24);
+		expect(duelXp(8, "tie")).toBe(21);
+		expect(duelXp(2, "lose")).toBe(4);
+		expect(duelXp(10, "solo")).toBe(20);
+		expect(duelXp(10, "win")).toBe(30);
+		expect(duelXp(0, "lose")).toBe(0);
 	});
 });

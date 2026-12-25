@@ -14,8 +14,14 @@ import {
 	hasAnalyticsConsent,
 	setAnalyticsConsent,
 } from "@/lib/analyticsConsent";
-import { collectBackupData, parseBackup, restoreBackup } from "@/lib/backup";
-import { localDay } from "@/lib/localDay";
+import { parseBackup, restoreBackup } from "@/lib/backup";
+import { downloadBackup } from "@/lib/backupDownload";
+import {
+	daysSinceBackup,
+	lastBackupLabel,
+	markBackupDone,
+	readLastBackup,
+} from "@/lib/backupReminder";
 import { hardNavigate } from "@/lib/pageReload";
 import { SKIPPED_NOTICE_MS, skippedMessage } from "@/lib/restoreNotice";
 
@@ -27,18 +33,12 @@ export function DataSettingsCard() {
 	const [skippedNotice, setSkippedNotice] = useState<string | null>(null);
 	const [consent, setConsent] = useState(hasAnalyticsConsent);
 	const fileInput = useRef<HTMLInputElement>(null);
+	const [lastBackup, setLastBackup] = useState(readLastBackup);
 
 	const handleExport = () => {
-		const blob = new Blob([JSON.stringify(collectBackupData(), null, 2)], {
-			type: "application/json",
-		});
-		const url = URL.createObjectURL(blob);
-		const link = document.createElement("a");
-		link.href = url;
-		link.download = `pobrelingo-backup-${localDay()}.json`;
-		link.click();
-		URL.revokeObjectURL(url);
+		downloadBackup();
 		setExported(true);
+		setLastBackup(readLastBackup());
 	};
 
 	const handleImport = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -67,6 +67,7 @@ export function DataSettingsCard() {
 			return;
 		}
 		setImportError(null);
+		markBackupDone();
 		if (restored.skipped.length === 0) {
 			goHome();
 			return;
@@ -121,6 +122,9 @@ export function DataSettingsCard() {
 					/>
 					<ResetProgressDialog />
 				</div>
+				<p className="text-sm text-muted-foreground">
+					Último backup: {lastBackupLabel(daysSinceBackup(lastBackup))}
+				</p>
 				{importError && (
 					<p role="alert" className="text-sm text-destructive">
 						{importError}

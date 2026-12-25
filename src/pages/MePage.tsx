@@ -1,6 +1,7 @@
 import { PageContainer } from "@/components/common/PageContainer";
 import { SEO } from "@/components/common/SEO";
 import { WeeklyGoalWidget } from "@/components/dashboard/WeeklyGoalWidget";
+import { BackupReminderCard } from "@/components/me/BackupReminderCard";
 import { ProfileCard } from "@/components/me/ProfileCard";
 import { HubGrid } from "@/components/shell/HubGrid";
 import { ME_LINKS } from "@/components/shell/hubData";
@@ -14,6 +15,7 @@ export default function MePage() {
 				description="Seu nível, sequência, conquistas e ajustes no PobreLingo."
 			/>
 			<ProfileCard />
+			<BackupReminderCard />
 			<WeeklyGoalWidget />
 			<HubGrid
 				title="Progresso e ajustes"

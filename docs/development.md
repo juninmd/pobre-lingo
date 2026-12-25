@@ -136,7 +136,7 @@ src/
   styles/           globals.css imports these: tokens, base, surfaces, motion, mascot, skeleton, ...
   test-utils/       shared test helpers
 server/             progress sync API (Node + Postgres), own package.json and Dockerfile
-scripts/            audit-page.mjs, capture-screens.mjs (before/after screenshots), generate-pwa-icons.mjs
+scripts/            audit-page.mjs, capture-screens.mjs (before/after screenshots), capture-readme.mjs (README images), generate-pwa-icons.mjs
 tests-e2e/          Playwright specs
 tests/              Vitest component tests (tests/components/)
 ```

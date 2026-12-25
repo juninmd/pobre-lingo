@@ -1,6 +1,41 @@
-/* Barra de abas do celular (BottomNav do Sonido): respeita a área segura. */
+/* Barra de abas do celular (visual da BottomNav do Sonido): respeita a área segura. */
 .tab-nav {
 	margin-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* O Sonido só estiliza `button` dentro da barra; aqui as abas são links. */
+.tab-nav a {
+	position: relative;
+	display: grid;
+	flex: 1;
+	justify-items: center;
+	gap: var(--sn-space-1);
+	min-width: 0;
+	min-height: 52px;
+	padding: var(--sn-space-2) 0;
+	border-radius: var(--sn-radius);
+	color: var(--sn-color-text-dim);
+	font: 600 var(--sn-text-xs) / 1.2 var(--sn-font);
+}
+
+.tab-nav a[aria-current] {
+	background: var(--sn-color-surface-hover);
+	color: var(--sn-color-text);
+}
+
+.tab-nav a:focus-visible {
+	box-shadow: var(--sn-ring);
+	outline: none;
+}
+
+@media (forced-colors: active) {
+	.tab-nav a[aria-current] {
+		border: 2px solid highlight;
+	}
+
+	.tab-nav a:focus-visible {
+		outline: 2px solid highlight;
+	}
 }
 
 /* Flutuantes (mascote, convite de instalação) ficam acima da barra de abas no celular. */

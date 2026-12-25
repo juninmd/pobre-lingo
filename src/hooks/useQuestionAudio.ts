@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { effectiveRate, loadVoicePrefs } from "@/lib/voiceSpeed";
 
 export function useQuestionAudio() {
 	const [heard, setHeard] = useState(false);
@@ -42,7 +43,7 @@ export function useQuestionAudio() {
 		active.current = utterance;
 		utterance.voice = voice;
 		utterance.lang = voice.lang;
-		utterance.rate = 0.85;
+		utterance.rate = effectiveRate(0.85, voice.lang, loadVoicePrefs());
 		utterance.onend = () => {
 			setHeard(true);
 			setStatus("finished");

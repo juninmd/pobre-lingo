@@ -11,23 +11,25 @@ test.describe("SEO Verification", () => {
 		page,
 	}) => {
 		await page.goto("/");
-		await expect(page).toHaveTitle(/Dashboard | PobreLingo/);
+		await expect(page).toHaveTitle("Hoje | PobreLingo");
 
 		const description = page.locator('meta[name="description"]').last();
 		await expect(description).toHaveAttribute(
 			"content",
-			/Acompanhe seu progresso/,
+			/Seu próximo passo, a ofensiva e o que fazer hoje/,
 			{ timeout: 10000 },
 		);
 
 		// Open Graph
 		await expect(
 			page.locator('meta[property="og:title"]').last(),
-		).toHaveAttribute("content", /Dashboard | PobreLingo/);
+		).toHaveAttribute("content", "Hoje | PobreLingo");
 	});
 
 	test("Curriculum page should have correct title", async ({ page }) => {
 		await page.goto("/curriculum");
-		await expect(page).toHaveTitle(/Jornada de Aprendizado | PobreLingo/);
+		// Endereço antigo da jornada: leva à aba Aprender, onde ela mora hoje.
+		await expect(page).toHaveURL(/\/learn$/);
+		await expect(page).toHaveTitle("Aprender | PobreLingo");
 	});
 });

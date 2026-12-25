@@ -1,5 +1,5 @@
-import { BottomNav, NavRail } from "@juninmd/sonido";
-import { useLocation, useNavigate } from "react-router-dom";
+import { NavRail } from "@juninmd/sonido";
+import { Link, useLocation } from "react-router-dom";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { routeHref } from "@/lib/baseUrl";
 import { NAV_TABS, type NavTab, tabForPath } from "./navTabs";
@@ -11,19 +11,16 @@ const icon = (tab: NavTab) => (
 
 /**
  * As quatro abas. Do md para cima, o `NavRail` do Sonido (só ícones até o lg);
- * no celular, a `BottomNav` fixa ao alcance do polegar.
+ * no celular, a barra fixa ao alcance do polegar. A `BottomNav` do Sonido só
+ * desenha botões; aqui cada aba é um link, como no trilho: toque longo abre em
+ * outra aba e o leitor de tela anuncia "link". O visual vem de `.sn-bottomnav`.
  */
 export function TabNav() {
 	const { pathname } = useLocation();
-	const navigate = useNavigate();
 	const active = tabForPath(pathname);
 	const onClickCapture = useSpaLinks();
 	const md = useMediaQuery("(min-width: 768px)");
 	const wide = useMediaQuery("(min-width: 1024px)");
-	const goTo = (id: string) => {
-		const tab = NAV_TABS.find((t) => t.id === id);
-		if (tab) navigate(tab.href);
-	};
 
 	// Só um menu fica montado: dois landmarks com o mesmo nome confundem leitores de tela.
 	if (md)
@@ -48,16 +45,22 @@ export function TabNav() {
 			/>
 		);
 	return (
-		<BottomNav
-			label="Menu principal"
-			className="tab-nav fixed inset-x-2 bottom-2 z-30 md:hidden"
-			value={active}
-			onChange={goTo}
-			items={NAV_TABS.map((tab) => ({
-				id: tab.id,
-				label: tab.label,
-				icon: icon(tab),
-			}))}
-		/>
+		<nav
+			aria-label="Menu principal"
+			className="sn-bottomnav tab-nav fixed inset-x-2 bottom-2 z-30 md:hidden"
+		>
+			{NAV_TABS.map((tab) => (
+				<Link
+					key={tab.id}
+					to={tab.href}
+					aria-current={tab.id === active ? "page" : undefined}
+				>
+					<span className="sn-bottomnav__icon" aria-hidden="true">
+						{icon(tab)}
+					</span>
+					{tab.label}
+				</Link>
+			))}
+		</nav>
 	);
 }

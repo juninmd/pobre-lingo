@@ -53,7 +53,8 @@ const PERSONAS: Persona[] = [
 			const toggle = page.getByRole("switch", { name: /Ofensiva/i });
 			await expect(toggle).toBeVisible();
 			const antes = await toggle.getAttribute("aria-checked");
-			await toggle.click();
+			// No Switch do Sonido o input fica sob a trilha: a pessoa toca no rótulo.
+			await page.getByText("Ofensiva", { exact: true }).click();
 			await expect(toggle).not.toHaveAttribute("aria-checked", antes ?? "true");
 		},
 	},
@@ -114,7 +115,7 @@ const PERSONAS: Persona[] = [
 		id: 10,
 		nome: "Usuário entrando no arcade",
 		rotas: ["/arcade"],
-		esperado: /Arcade|Jogos/i,
+		esperado: /Jogar[\s\S]*Minigames/,
 	},
 	{
 		id: 11,

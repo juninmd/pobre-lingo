@@ -11,7 +11,7 @@
 
 /* Só `src/` gera classes: sem isso o Tailwind varre docs/, scripts e o que mais houver na raiz. */
 @import "tailwindcss" source(".");
-@import "@juninmd/sonido/styles.css";
+@import "./styles/sonido.css";
 @import "@juninmd/sonido/tailwind.css";
 @import "./styles/fonts.css";
 @import "./styles/tokens.css";

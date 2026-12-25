@@ -75,7 +75,8 @@ export function NotificationCenter() {
 							? `Notificações, ${badgeCount} ${unreadCount === 1 ? "não lida" : "não lidas"}`
 							: "Notificações"
 					}
-					className="relative h-11 w-11 md:h-9 md:w-9 text-muted-foreground hover:text-foreground transition-all hover:bg-muted/50 active:scale-95"
+					// O Button do Sonido corta o que passa da borda; o selo fica na quina.
+					className="relative overflow-visible h-11 w-11 md:h-9 md:w-9 text-muted-foreground hover:text-foreground transition-all hover:bg-muted/50 active:scale-95"
 				>
 					<Bell className={cn("h-5 w-5", unreadCount > 0 && "text-primary")} />
 					{unreadCount > 0 && (

@@ -135,5 +135,11 @@ describe("DataSettingsCard", () => {
 		expect(JSON.parse(await (exported as Blob).text())).toEqual({
 			pl_xp: "10",
 		});
+		expect(screen.getByText("Último backup: hoje")).toBeTruthy();
+	});
+
+	it("shows when the last backup was made", () => {
+		render(<DataSettingsCard />);
+		expect(screen.getByText("Último backup: nunca")).toBeTruthy();
 	});
 });

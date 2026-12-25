@@ -47,4 +47,8 @@ export const gameRoutes = (page: PageLoader) => [
 		path: "games/hangman",
 		Component: page(() => import("@/pages/games/HangmanPage")),
 	},
+	{
+		path: "games/false-friends",
+		Component: page(() => import("@/pages/games/FalseFriendsPage")),
+	},
 ];

@@ -6,6 +6,7 @@ import {
 	GraduationCap,
 	Grid,
 	Headphones,
+	Languages,
 	Search,
 	Zap,
 } from "lucide-react";
@@ -140,5 +141,18 @@ export const arcadeGames = [
 		difficulty: "Difícil",
 		cefr: "B1/B2",
 		xp: "100 XP",
+	},
+	{
+		id: "false-friends",
+		title: "Falsos Amigos",
+		description:
+			"Pretend, actually, library… Escolha a tradução que não cai na armadilha.",
+		icon: Languages,
+		color: "text-amber-600",
+		bgColor: "bg-amber-500/10",
+		href: "/games/false-friends",
+		difficulty: "Fácil",
+		cefr: "A2/B1",
+		xp: "5 XP por acerto",
 	},
 ];

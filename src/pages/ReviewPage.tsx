@@ -13,6 +13,7 @@ import { Link } from "react-router-dom";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageHeader } from "@/components/common/PageHeader";
 import { SEO } from "@/components/common/SEO";
+import { HardCardsSection } from "@/components/review/HardCardsSection";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -21,6 +22,7 @@ import { useNotifications } from "@/contexts/NotificationContext";
 import { useSrs } from "@/hooks/useSrs";
 import { useStudyTimer } from "@/hooks/useStudyLog";
 import { triggerConfetti } from "@/lib/confetti";
+import { hardCards } from "@/lib/hardCards";
 import {
 	GRADE_AGAIN,
 	GRADE_EASY,
@@ -65,7 +67,7 @@ const GRADE_BUTTONS: {
 
 export default function ReviewPage() {
 	useStudyTimer("study");
-	const { dueCards, stats, gradeCard, removeCard } = useSrs();
+	const { cards, dueCards, stats, gradeCard, removeCard } = useSrs();
 	const { addGem, addXp } = useGamification();
 	const { notify } = useNotifications();
 
@@ -154,6 +156,8 @@ export default function ReviewPage() {
 			{queue.length === 0 && <EmptyState nextDueAt={stats.nextDueAt} />}
 
 			{done && <SessionSummary total={queue.length} hits={sessionHits} />}
+
+			{!current && <HardCardsSection cards={hardCards(cards)} />}
 
 			{current && (
 				<Card className="glass-card border-2 border-primary/15 shadow-lg overflow-hidden">

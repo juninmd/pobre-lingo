@@ -3,7 +3,10 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { TodayQueue } from "./TodayQueue";
 
-const srs = vi.hoisted(() => ({ dueCards: [] as unknown[] }));
+const srs = vi.hoisted(() => ({
+	cards: [] as { lapses: number }[],
+	dueCards: [] as unknown[],
+}));
 vi.mock("@/hooks/useSrs", () => ({ useSrs: () => srs }));
 
 const renderQueue = () =>
@@ -32,5 +35,15 @@ describe("Para hoje", () => {
 		expect(hrefs()[0]).toBe("/review");
 		expect(screen.getByText("Revisar 3 cartas")).toBeVisible();
 		expect(hrefs()).toHaveLength(4);
+	});
+
+	it("sem cartas vencidas, oferece o treino das palavras que mais escapam", () => {
+		srs.dueCards = [];
+		srs.cards = [{ lapses: 3 }, { lapses: 2 }, { lapses: 1 }];
+		renderQueue();
+		expect(hrefs()[0]).toBe("/review");
+		expect(screen.getByText("Treinar 2 palavras difíceis")).toBeVisible();
+		expect(hrefs()).toHaveLength(4);
+		srs.cards = [];
 	});
 });

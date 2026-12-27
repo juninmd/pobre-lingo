@@ -6,3 +6,5 @@ debe984d594a136cb9e2f81820e0784cd2729647:pobrelingo/s4/assets/logrocket-BUwb_PSp
 2d318936dc12ff21f91c34d1631e75a7db94fa16:pobrelingo/s3/assets/logrocket-BUwb_PSp.js:generic-api-key:4
 2481f5a641b647dcd01bc9a61b6a929a37871ff7:pobrelingo/s2/assets/logrocket-BUwb_PSp.js:generic-api-key:4
 e39ced9a91d4332249cd23300e22055a2e5cc9a3:pobrelingo/s1/assets/logrocket-BUwb_PSp.js:generic-api-key:4
+# Chave publica do Sentry dentro do pacote npm do LogRocket, em outro build de prints (branch claude-pr-assets)
+d07292b2dd4d6361d9ea874e9ce3d175420a57f7:streak-home/assets/logrocket-BUwb_PSp.js:generic-api-key:4

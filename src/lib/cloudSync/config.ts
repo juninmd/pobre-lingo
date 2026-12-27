@@ -12,3 +12,7 @@ export const CLOUD_SYNC_AVAILABLE = API_URL !== "";
  */
 export const SYNC_KEY_STORAGE = "plsync_key";
 export const SYNC_META_STORAGE = "plsync_meta";
+export const SYNC_BASE_STORAGE = "plsync_base";
+export const SYNC_PENDING_STORAGE = "plsync_pending";
+export const SYNC_RECEIVED_STORAGE = "plsync_received";
+export const SYNC_DEVICE_STORAGE = "plsync_device";

@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import type { PutResult, RemoteProgress, SyncClient } from "./client";
-import { keepLocal, keepRemote, mergeProgressData, syncNow } from "./engine";
+import { keepLocal, keepRemote, syncNow } from "./engine";
 import { hashData, loadMeta, saveMeta } from "./meta";
+import { withoutReceipts } from "./receipts";
 
 /** Servidor falso com a mesma regra de versão da API. */
 function fakeClient(initial: RemoteProgress | null = null) {
@@ -26,6 +27,10 @@ function fakeClient(initial: RemoteProgress | null = null) {
 	return { state, client };
 }
 
+/** Progresso guardado na nuvem, sem os recibos de envio. */
+const stored = (state: { remote: RemoteProgress | null }) =>
+	withoutReceipts(state.remote?.data ?? {});
+
 const remote = (
 	data: Record<string, string>,
 	version: number,
@@ -47,7 +52,7 @@ describe("syncNow", () => {
 		localStorage.setItem("pl_xp", "10");
 		const { client, state } = fakeClient();
 		expect(await syncNow(client)).toEqual({ status: "pushed" });
-		expect(state.remote?.data).toEqual({ pl_xp: "10" });
+		expect(stored(state)).toEqual({ pl_xp: "10" });
 		expect(loadMeta()?.version).toBe(1);
 	});
 
@@ -58,11 +63,16 @@ describe("syncNow", () => {
 		expect(loadMeta()?.version).toBe(3);
 	});
 
-	it("pede escolha quando os dois lados têm dados e o aparelho é novo", async () => {
+	it("aparelho novo com dados junta sem somar o que pode ser o mesmo estudo", async () => {
 		localStorage.setItem("pl_xp", "10");
-		const { client } = fakeClient(remote({ pl_xp: "50" }, 3));
-		expect((await syncNow(client)).status).toBe("conflict");
-		expect(localStorage.getItem("pl_xp")).toBe("10");
+		localStorage.setItem("pl_achievements", '["first_steps"]');
+		const { client, state } = fakeClient(remote({ pl_xp: "50" }, 3));
+		expect(await syncNow(client)).toEqual({ status: "merged" });
+		expect(localStorage.getItem("pl_xp")).toBe("50");
+		expect(stored(state)).toEqual({
+			pl_xp: "50",
+			pl_achievements: '["first_steps"]',
+		});
 	});
 
 	it("sobe só o que mudou desde o último sync", async () => {
@@ -72,7 +82,8 @@ describe("syncNow", () => {
 		expect(await syncNow(client)).toEqual({ status: "synced" });
 		localStorage.setItem("pl_xp", "20");
 		expect(await syncNow(client)).toEqual({ status: "pushed" });
-		expect(state.remote).toMatchObject({ version: 2, data: { pl_xp: "20" } });
+		expect(state.remote?.version).toBe(2);
+		expect(stored(state)).toEqual({ pl_xp: "20" });
 	});
 
 	it("baixa quando outro aparelho avançou e este não mudou", async () => {
@@ -84,15 +95,15 @@ describe("syncNow", () => {
 		expect(localStorage.getItem("pl_xp")).toBe("99");
 	});
 
-	it("detecta conflito quando os dois lados mudaram", async () => {
+	it("soma o que cada lado ganhou quando os dois mudaram", async () => {
 		localStorage.setItem("pl_xp", "10");
 		const { client, state } = fakeClient();
 		await syncNow(client);
 		localStorage.setItem("pl_xp", "15");
 		state.remote = remote({ pl_xp: "99" }, 2);
-		const outcome = await syncNow(client);
-		expect(outcome.status).toBe("conflict");
-		expect(localStorage.getItem("pl_xp")).toBe("15");
+		expect(await syncNow(client)).toEqual({ status: "merged" });
+		expect(localStorage.getItem("pl_xp")).toBe("104");
+		expect(stored(state)).toEqual({ pl_xp: "104" });
 	});
 
 	it("nunca sobe estado vazio (progresso apagado)", async () => {
@@ -102,7 +113,7 @@ describe("syncNow", () => {
 		localStorage.clear();
 		saveMeta({ version: 1, hash: hashData({ pl_xp: "10" }) });
 		expect(await syncNow(client)).toEqual({ status: "synced" });
-		expect(state.remote?.data).toEqual({ pl_xp: "10" });
+		expect(stored(state)).toEqual({ pl_xp: "10" });
 	});
 
 	it("reporta falha de rede sem lançar", async () => {
@@ -115,39 +126,35 @@ describe("syncNow", () => {
 describe("merge automático no conflito (#285)", () => {
 	beforeEach(() => localStorage.clear());
 
-	it("mergeProgressData une chaves disjuntas sem perder nada de nenhum lado", () => {
-		expect(mergeProgressData({ pl_a: "1" }, { pl_b: "2" })).toEqual({
-			pl_a: "1",
-			pl_b: "2",
-		});
+	it("pede escolha só quando os dois mudaram um dado sem regra", async () => {
+		localStorage.setItem("pl_chave_nova", "1");
+		const { client, state } = fakeClient();
+		await syncNow(client);
+		localStorage.setItem("pl_chave_nova", "2");
+		state.remote = remote({ pl_chave_nova: "3" }, 2);
+		expect((await syncNow(client)).status).toBe("conflict");
+		expect(localStorage.getItem("pl_chave_nova")).toBe("2");
 	});
 
-	it("mesma chave: vence o maior updatedAt, depois o maior XP", () => {
-		const older = JSON.stringify({ updatedAt: 100, xp: 999 });
-		const newer = JSON.stringify({ updatedAt: 200, xp: 1 });
-		expect(mergeProgressData({ pl_s: older }, { pl_s: newer })).toEqual({
-			pl_s: newer,
+	it("no meio do estudo não junta, e junta quando a pessoa volta ao app", async () => {
+		localStorage.setItem("pl_xp", "10");
+		const { client, state } = fakeClient();
+		await syncNow(client);
+		localStorage.setItem("pl_xp", "15");
+		state.remote = remote({ pl_xp: "30" }, 2);
+		expect(await syncNow(client, { quiet: true })).toEqual({
+			status: "deferred",
 		});
-		expect(
-			mergeProgressData(
-				{ pl_s: JSON.stringify({ xp: 10 }) },
-				{ pl_s: JSON.stringify({ xp: 50 }) },
-			),
-		).toEqual({ pl_s: JSON.stringify({ xp: 50 }) });
-	});
-
-	it("mesma chave ambígua (sem updatedAt/XP comparável) devolve null", () => {
-		expect(mergeProgressData({ pl_xp: "15" }, { pl_xp: "99" })).toBeNull();
-		expect(
-			mergeProgressData({ pl_s: '{"v":1}' }, { pl_s: '{"v":2}' }),
-		).toBeNull();
+		expect(localStorage.getItem("pl_xp")).toBe("15");
+		expect(await syncNow(client)).toEqual({ status: "merged" });
+		expect(localStorage.getItem("pl_xp")).toBe("35");
 	});
 
 	it("dois aparelhos offline com chaves disjuntas convergem sem perda", async () => {
 		localStorage.setItem("pl_local", "a");
 		const { client, state } = fakeClient(remote({ pl_remote: "b" }, 3));
-		expect(await syncNow(client)).toEqual({ status: "pushed" });
-		expect(state.remote?.data).toEqual({ pl_local: "a", pl_remote: "b" });
+		expect(await syncNow(client)).toEqual({ status: "merged" });
+		expect(stored(state)).toEqual({ pl_local: "a", pl_remote: "b" });
 		expect(localStorage.getItem("pl_remote")).toBe("b");
 		expect(localStorage.getItem("pl_local")).toBe("a");
 	});
@@ -166,9 +173,9 @@ describe("merge automático no conflito (#285)", () => {
 			}
 			return realPut(data, baseVersion);
 		};
-		expect(await syncNow(client)).toEqual({ status: "pushed" });
+		expect(await syncNow(client)).toEqual({ status: "merged" });
 		expect(puts).toBe(2);
-		expect(state.remote?.data).toEqual({
+		expect(stored(state)).toEqual({
 			pl_local: "a",
 			pl_remote: "b",
 			pl_third: "c",
@@ -185,7 +192,8 @@ describe("resolução de conflito", () => {
 		expect(await keepLocal(client, state.remote as RemoteProgress)).toEqual({
 			status: "pushed",
 		});
-		expect(state.remote).toMatchObject({ version: 4, data: { pl_xp: "10" } });
+		expect(state.remote?.version).toBe(4);
+		expect(stored(state)).toEqual({ pl_xp: "10" });
 	});
 
 	it("keepRemote troca os dados locais pelos da nuvem", () => {

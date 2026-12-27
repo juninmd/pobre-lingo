@@ -54,7 +54,7 @@ pnpm exec playwright test <name>  # e2e: builds and serves on port 5187
 - **Mascot**: render at multiples of 24 px. Never set `shape-rendering` in CSS on `svg`: it overrides the attribute. Animations use `steps()` and stop under reduced motion.
 - **Tests**: `window.location` cannot be stubbed under `vmThreads`; go through `src/lib/pageReload.ts` and mock that module. Matchers come from `@testing-library/jest-dom/vitest`.
 - **First load**: keep `curriculumData`, `coreVocabulary`, `grammarRules` and `three` out of the shell. See "Performance rules" in `docs/development.md`.
-- **Cloud sync**: `plsync_*` keys stay outside `APP_STORAGE_PREFIXES`, or sync data leaks into backups. Never push an empty snapshot.
+- **Cloud sync**: `plsync_*` keys stay outside `APP_STORAGE_PREFIXES`, or sync data leaks into backups. Never push an empty snapshot. A new storage key needs a merge rule in `src/lib/cloudSync/merge/rules.ts`.
 - **AI**: runs in the browser only (Chrome Prompt API or WebLLM on WebGPU, via `useBrowserAi`). Without a provider the tutor and Mika say so, and the lesson coach falls back to script mode.
 - **Word wheel**: keep the selected path in a ref (`useSyncedPath`); `pointerup` can arrive before the last `pointermove` re-render.
 - **Server secret** (name only): `pobre_lingo_api_database_password` in `sops-master-secret`, needed before the first API deploy.

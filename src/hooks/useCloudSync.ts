@@ -32,7 +32,9 @@ export function useCloudSync() {
 	const [remote, setRemote] = useState<RemoteProgress | null>(null);
 
 	const apply = useCallback((outcome: SyncOutcome) => {
-		if (outcome.status === "pulled") return reloadPage();
+		if (outcome.status === "pulled" || outcome.status === "merged") {
+			return reloadPage();
+		}
 		if (outcome.status === "conflict") {
 			setRemote(outcome.remote);
 			return setStatus("conflict");
@@ -48,7 +50,9 @@ export function useCloudSync() {
 		const pending = runSync();
 		if (!pending) return;
 		setStatus("syncing");
-		apply(await pending);
+		const outcome = await pending;
+		// Desconectado durante a espera: o resultado não interessa mais.
+		if (loadSyncKey()) apply(outcome);
 	}, [apply]);
 
 	useEffect(() => {

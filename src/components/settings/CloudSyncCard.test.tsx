@@ -44,7 +44,7 @@ describe("CloudSyncCard", () => {
 		).value;
 		expect(code).toMatch(/^[A-Za-z0-9_-]{32}$/);
 		const put = fetchMock.mock.calls.find(([, init]) => init.method === "PUT");
-		expect(JSON.parse(put?.[1].body as string)).toEqual({
+		expect(JSON.parse(put?.[1].body as string)).toMatchObject({
 			data: { pl_xp: "10" },
 			baseVersion: 0,
 		});

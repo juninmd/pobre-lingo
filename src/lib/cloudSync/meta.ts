@@ -1,6 +1,13 @@
 import { getLocalStorageItem, setLocalStorageItem } from "@/lib/localStorage";
 import { isRecord } from "@/lib/storageGuards";
-import { SYNC_KEY_STORAGE, SYNC_META_STORAGE } from "./config";
+import {
+	SYNC_BASE_STORAGE,
+	SYNC_DEVICE_STORAGE,
+	SYNC_KEY_STORAGE,
+	SYNC_META_STORAGE,
+	SYNC_PENDING_STORAGE,
+	SYNC_RECEIVED_STORAGE,
+} from "./config";
 
 /** Última versão trocada com a nuvem e o hash dos dados locais naquele momento. */
 export type SyncMeta = { version: number; hash: string };
@@ -43,8 +50,16 @@ export const saveMeta = (meta: SyncMeta) =>
 	setLocalStorageItem(SYNC_META_STORAGE, meta);
 
 export function clearSyncState(storage: Storage = localStorage) {
-	storage.removeItem(SYNC_KEY_STORAGE);
-	storage.removeItem(SYNC_META_STORAGE);
+	for (const key of [
+		SYNC_KEY_STORAGE,
+		SYNC_META_STORAGE,
+		SYNC_BASE_STORAGE,
+		SYNC_PENDING_STORAGE,
+		SYNC_DEVICE_STORAGE,
+		SYNC_RECEIVED_STORAGE,
+	]) {
+		storage.removeItem(key);
+	}
 }
 
 /** 24 bytes aleatórios em base64url: 32 caracteres, 192 bits. */

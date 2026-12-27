@@ -51,8 +51,8 @@ export function CloudSyncCard() {
 				</CardTitle>
 				<CardDescription>
 					Guarda seu progresso de estudos no servidor para você continuar de
-					onde parou em outro aparelho. Sem conta: um código secreto identifica
-					seus dados.
+					onde parou em outro aparelho. Estudou nos dois? Cartões, tempo e XP
+					são somados. Sem conta: um código secreto identifica seus dados.
 				</CardDescription>
 			</CardHeader>
 			<CardContent className="space-y-4">

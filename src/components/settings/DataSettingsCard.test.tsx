@@ -20,8 +20,20 @@ const chooseFile = (contents: unknown) => {
 	});
 };
 
+const choose = async (name: "Juntar" | "Substituir" | "Cancelar") =>
+	fireEvent.click(await screen.findByRole("button", { name }));
+
 describe("DataSettingsCard", () => {
-	beforeEach(() => localStorage.clear());
+	beforeEach(() => {
+		localStorage.clear();
+		// O DOM dos testes não abre <dialog>.
+		HTMLDialogElement.prototype.showModal ??= function () {
+			this.open = true;
+		};
+		HTMLDialogElement.prototype.close ??= function () {
+			this.open = false;
+		};
+	});
 	afterEach(() => vi.restoreAllMocks());
 
 	it("keeps the current progress and explains why when the restore cannot be saved", async () => {
@@ -41,6 +53,7 @@ describe("DataSettingsCard", () => {
 		render(<DataSettingsCard />);
 
 		chooseFile({ pl_xp: "1", pl_gems: "2" });
+		await choose("Substituir");
 
 		const alert = await screen.findByRole("alert");
 		expect(alert).toHaveTextContent(/espaço/i);
@@ -67,6 +80,7 @@ describe("DataSettingsCard", () => {
 			render(<DataSettingsCard />);
 
 			chooseFile({ pl_xp: "120", pl_achievements: "{}", pl_gems: "x" });
+			await choose("Substituir");
 
 			const notice = await screen.findByRole("status");
 			expect(notice).toHaveTextContent(
@@ -83,19 +97,68 @@ describe("DataSettingsCard", () => {
 			render(<DataSettingsCard />);
 
 			chooseFile({ pl_xp: "120", pl_achievements: "{}" });
+			await choose("Substituir");
 
 			expect(await screen.findByRole("status")).toHaveTextContent(
 				"1 item do backup foi ignorado por estar inválido",
 			);
 		});
 
-		it("reloads right away when nothing was ignored", async () => {
+		it("restores and reloads without asking when nothing here would be lost", async () => {
 			render(<DataSettingsCard />);
 
-			chooseFile({ pl_xp: "120" });
+			chooseFile({ pl_xp: "120", pl_achievements: '["first_steps"]' });
 
 			await waitFor(() => expect(hrefWrites).toEqual(["/"]));
 			expect(screen.queryByRole("status")).toBeNull();
+		});
+	});
+
+	it("does not ask on a new device, where the app only wrote its own notices", async () => {
+		vi.mocked(hardNavigate).mockReset();
+		localStorage.setItem("pobrelingo_notifications", "[]");
+		localStorage.setItem("pobrelingo_srs_migrated_v1", "true");
+		render(<DataSettingsCard />);
+
+		chooseFile({ pl_xp: "120" });
+
+		await waitFor(() => expect(hardNavigate).toHaveBeenCalledWith("/"));
+		expect(localStorage.getItem("pl_xp")).toBe("120");
+	});
+
+	describe("when this device already has progress", () => {
+		beforeEach(() => {
+			vi.mocked(hardNavigate).mockReset();
+			localStorage.setItem("pl_xp", "300");
+			localStorage.setItem("pobrelingo_studied_rules", '["a","b"]');
+		});
+		const file = { pl_xp: "120", pobrelingo_studied_rules: '["b","c"]' };
+		const rules = () =>
+			JSON.parse(
+				localStorage.getItem("pobrelingo_studied_rules") ?? "[]",
+			).sort();
+
+		it("merges the file, twice without counting double", async () => {
+			render(<DataSettingsCard />);
+			for (const _ of [1, 2]) {
+				chooseFile(file);
+				await choose("Juntar");
+				expect(rules()).toEqual(["a", "b", "c"]);
+				expect(localStorage.getItem("pl_xp")).toBe("300");
+			}
+			expect(hardNavigate).toHaveBeenCalledWith("/");
+			expect(localStorage.getItem("pobrelingo_last_backup")).toBeNull();
+		});
+
+		it("replaces everything only when asked", async () => {
+			render(<DataSettingsCard />);
+			chooseFile(file);
+			await choose("Cancelar");
+			expect(rules()).toEqual(["a", "b"]);
+			chooseFile(file);
+			await choose("Substituir");
+			expect(rules()).toEqual(["b", "c"]);
+			expect(localStorage.getItem("pl_xp")).toBe("120");
 		});
 	});
 

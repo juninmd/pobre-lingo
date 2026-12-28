@@ -2,6 +2,7 @@ import { SettingSwitch } from "@juninmd/sonido";
 import { Check, Download, Upload } from "lucide-react";
 import { type ChangeEvent, useRef, useState } from "react";
 import { ResetProgressDialog } from "@/components/settings/ResetProgressDialog";
+import { RestoreChoiceDialog } from "@/components/settings/RestoreChoiceDialog";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -10,30 +11,24 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { useBackupRestore } from "@/hooks/useBackupRestore";
 import {
 	hasAnalyticsConsent,
 	setAnalyticsConsent,
 } from "@/lib/analyticsConsent";
-import { parseBackup, restoreBackup } from "@/lib/backup";
 import { downloadBackup } from "@/lib/backupDownload";
 import {
 	daysSinceBackup,
 	lastBackupLabel,
-	markBackupDone,
 	readLastBackup,
 } from "@/lib/backupReminder";
-import { hardNavigate } from "@/lib/pageReload";
-import { SKIPPED_NOTICE_MS, skippedMessage } from "@/lib/restoreNotice";
-
-const goHome = () => hardNavigate("/");
 
 export function DataSettingsCard() {
 	const [exported, setExported] = useState(false);
-	const [importError, setImportError] = useState<string | null>(null);
-	const [skippedNotice, setSkippedNotice] = useState<string | null>(null);
 	const [consent, setConsent] = useState(hasAnalyticsConsent);
 	const fileInput = useRef<HTMLInputElement>(null);
 	const [lastBackup, setLastBackup] = useState(readLastBackup);
+	const restore = useBackupRestore();
 
 	const handleExport = () => {
 		downloadBackup();
@@ -41,40 +36,10 @@ export function DataSettingsCard() {
 		setLastBackup(readLastBackup());
 	};
 
-	const handleImport = async (event: ChangeEvent<HTMLInputElement>) => {
+	const handleImport = (event: ChangeEvent<HTMLInputElement>) => {
 		const file = event.target.files?.[0];
 		event.target.value = "";
-		if (!file) return;
-		let text: string;
-		try {
-			text = await file.text();
-		} catch {
-			setImportError("Não foi possível ler o arquivo de backup.");
-			return;
-		}
-		const parsed = parseBackup(text);
-		if (!parsed.ok) {
-			setImportError(parsed.error);
-			return;
-		}
-		const restored = restoreBackup(
-			parsed.entries,
-			localStorage,
-			parsed.skipped,
-		);
-		if (!restored.ok) {
-			setImportError(restored.error);
-			return;
-		}
-		setImportError(null);
-		markBackupDone();
-		if (restored.skipped.length === 0) {
-			goHome();
-			return;
-		}
-		// The reload still runs if the user leaves: in-memory state is stale after a restore.
-		setSkippedNotice(skippedMessage(restored.skipped.length));
-		setTimeout(goHome, SKIPPED_NOTICE_MS);
+		if (file) void restore.open(file);
 	};
 
 	const handleConsent = (checked: boolean) => {
@@ -120,19 +85,25 @@ export function DataSettingsCard() {
 						aria-label="Arquivo de backup"
 						onChange={handleImport}
 					/>
+					<RestoreChoiceDialog
+						open={restore.choosing}
+						onCancel={restore.cancel}
+						onReplace={restore.replace}
+						onMerge={restore.merge}
+					/>
 					<ResetProgressDialog />
 				</div>
 				<p className="text-sm text-muted-foreground">
 					Último backup: {lastBackupLabel(daysSinceBackup(lastBackup))}
 				</p>
-				{importError && (
+				{restore.error && (
 					<p role="alert" className="text-sm text-destructive">
-						{importError}
+						{restore.error}
 					</p>
 				)}
-				{skippedNotice && (
+				{restore.notice && (
 					<p role="status" className="text-sm text-muted-foreground">
-						{skippedNotice} Recarregando com o restante do backup…
+						{restore.notice} Recarregando com o restante do backup…
 					</p>
 				)}
 				<SettingSwitch

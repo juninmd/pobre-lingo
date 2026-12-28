@@ -1,47 +1,35 @@
-import { useCallback, useState } from "react";
-import { getLocalStorageItem, setLocalStorageItem } from "@/lib/localStorage";
+import { useCallback } from "react";
+import { usePersistentState } from "@/hooks/usePersistentState";
+import { isStringArray } from "@/lib/storageGuards";
 
 const NOTEBOOK_KEY = "pobrelingo_vocabulary_notebook";
 const MAX_WORDS = 200;
 
-function loadSaved(): string[] {
-	return getLocalStorageItem<string[]>(NOTEBOOK_KEY, []);
-}
-
 export function useVocabularyNotebook() {
-	const [savedWords, setSavedWords] = useState<string[]>(loadSaved);
+	const [savedWords, setSavedWords] = usePersistentState<string[]>(
+		NOTEBOOK_KEY,
+		[],
+		isStringArray,
+	);
 
-	const _persist = useCallback((words: string[]) => {
-		setLocalStorageItem(NOTEBOOK_KEY, words);
-		setSavedWords(words);
-	}, []);
+	const saveWord = useCallback(
+		(id: string) => {
+			setSavedWords((prev) => {
+				if (prev.includes(id)) return prev;
+				// Over the cap, the oldest entries leave.
+				return [...prev, id].slice(-MAX_WORDS);
+			});
+		},
+		[setSavedWords],
+	);
 
-	const saveWord = useCallback((id: string) => {
-		setSavedWords((prev) => {
-			if (prev.includes(id)) return prev;
-			const updated = [...prev, id];
-			// Remove oldest entries if over cap
-			const capped =
-				updated.length > MAX_WORDS
-					? updated.slice(updated.length - MAX_WORDS)
-					: updated;
-			setLocalStorageItem(NOTEBOOK_KEY, capped);
-			return capped;
-		});
-	}, []);
-
-	const removeWord = useCallback((id: string) => {
-		setSavedWords((prev) => {
-			const updated = prev.filter((w) => w !== id);
-			setLocalStorageItem(NOTEBOOK_KEY, updated);
-			return updated;
-		});
-	}, []);
+	const removeWord = useCallback(
+		(id: string) => setSavedWords((prev) => prev.filter((w) => w !== id)),
+		[setSavedWords],
+	);
 
 	const isWordSaved = useCallback(
-		(id: string): boolean => {
-			return savedWords.includes(id);
-		},
+		(id: string): boolean => savedWords.includes(id),
 		[savedWords],
 	);
 

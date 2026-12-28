@@ -1,15 +1,15 @@
 import { useCallback, useMemo, useState } from "react";
+import { usePersistentState } from "@/hooks/usePersistentState";
 import {
 	classifyGuess,
 	emptySave,
 	type GuessResult,
 	HINTS_PER_LEVEL,
-	loadSave,
+	isWordWheelSave,
 	nextHintTarget,
 	normalizeWord,
-	persistSave,
+	STORAGE_KEY,
 	shuffleOrder,
-	type WordWheelSave,
 } from "@/lib/wordWheel/logic";
 import { WORD_WHEEL_PUZZLES } from "@/lib/wordWheel/puzzles";
 
@@ -22,7 +22,11 @@ export interface GuessFeedback {
 
 /** Estado de um nível da Roda de Palavras, salvo no aparelho a cada mudança. */
 export function useWordWheel(bonusPool: ReadonlySet<string>) {
-	const [save, setSave] = useState<WordWheelSave>(loadSave);
+	const [save, update] = usePersistentState(
+		STORAGE_KEY,
+		emptySave(),
+		isWordWheelSave,
+	);
 	const puzzle = WORD_WHEEL_PUZZLES[save.level % WORD_WHEEL_PUZZLES.length];
 	const targets = useMemo(
 		() =>
@@ -36,10 +40,13 @@ export function useWordWheel(bonusPool: ReadonlySet<string>) {
 	);
 	const [feedback, setFeedback] = useState<GuessFeedback | null>(null);
 
-	const update = useCallback((next: WordWheelSave) => {
-		setSave(next);
-		persistSave(next);
-	}, []);
+	// O nível muda aqui ou em outra aba: as letras são outras, então a roda recomeça.
+	const [wheelLevel, setWheelLevel] = useState(save.level);
+	if (wheelLevel !== save.level) {
+		setWheelLevel(save.level);
+		setOrder(shuffleOrder([...puzzle.letters].map((_, i) => i)));
+		setFeedback(null);
+	}
 
 	const submit = useCallback(
 		(raw: string): GuessResult => {
@@ -70,13 +77,10 @@ export function useWordWheel(bonusPool: ReadonlySet<string>) {
 		});
 	}, [save, targets, update]);
 
-	const nextLevel = useCallback(() => {
-		const level = save.level + 1;
-		const next = WORD_WHEEL_PUZZLES[level % WORD_WHEEL_PUZZLES.length];
-		update(emptySave(level));
-		setOrder(shuffleOrder([...next.letters].map((_, i) => i)));
-		setFeedback(null);
-	}, [save.level, update]);
+	const nextLevel = useCallback(
+		() => update(emptySave(save.level + 1)),
+		[save.level, update],
+	);
 
 	return {
 		puzzle,

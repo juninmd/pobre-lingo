@@ -29,16 +29,28 @@ export default function WordWheelPage() {
 	const game = useWordWheel(wheelBonusPool);
 	const { puzzle, feedback, complete } = game;
 	const [draft, setDraft] = useState("");
-	const celebrated = useRef(complete);
+	const celebratedLevel = useRef(-1);
+	// Nível fechado em outra aba já contou lá: comemorar aqui contaria o estudo duas vezes.
+	const finishedHere =
+		complete &&
+		feedback?.result === "found" &&
+		game.found[game.found.length - 1] === feedback.word;
 	const translate = (w: string) => puzzle.words[w] ?? wheelDictionary.get(w);
 
 	useEffect(() => {
-		if (!complete || celebrated.current) return;
-		celebrated.current = true;
+		if (!finishedHere || celebratedLevel.current === game.level) return;
+		celebratedLevel.current = game.level;
 		fireConfetti({ particleCount: 180, spread: 100, origin: { y: 0.6 } });
 		logActivity();
 		if (moduleId && lessonId) completeLesson(moduleId, lessonId, 100);
-	}, [complete, completeLesson, lessonId, logActivity, moduleId]);
+	}, [
+		completeLesson,
+		finishedHere,
+		game.level,
+		lessonId,
+		logActivity,
+		moduleId,
+	]);
 
 	const onSubmit = (word: string) => {
 		const result = game.submit(word);
@@ -53,7 +65,6 @@ export default function WordWheelPage() {
 
 	const next = () => {
 		if (moduleId) return navigate("/");
-		celebrated.current = false;
 		game.nextLevel();
 	};
 

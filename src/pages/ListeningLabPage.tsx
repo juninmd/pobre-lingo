@@ -22,8 +22,8 @@ export default function ListeningLabPage() {
 			/>
 			<Tabs defaultValue="native">
 				<TabsList label="Fonte do áudio" className="flex-wrap">
-					<TabsTrigger value="native">Frases de nativos</TabsTrigger>
-					<TabsTrigger value="media">Sua mídia + legenda</TabsTrigger>
+					<TabsTrigger value="native">Nativos</TabsTrigger>
+					<TabsTrigger value="media">Sua mídia</TabsTrigger>
 					<TabsTrigger value="hands-free">Mãos livres</TabsTrigger>
 				</TabsList>
 				<TabsContent value="native" className="mt-4">

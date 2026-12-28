@@ -1,37 +1,33 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import { getLocalStorageItem, setLocalStorageItem } from "@/lib/localStorage";
+import { useCallback } from "react";
+import { usePersistentState } from "@/hooks/usePersistentState";
+import { isStringArray } from "@/lib/storageGuards";
 
 const STUDIED_RULES_KEY = "pobrelingo_studied_rules";
 
 export function useStudiedRules() {
-	const [studiedRuleIds, setStudiedRuleIds] = useState<string[]>(() => {
-		// Load studied IDs from localStorage on mount (lazy initialization)
-		if (typeof window !== "undefined") {
-			return getLocalStorageItem<string[]>(STUDIED_RULES_KEY, []);
-		}
-		return [];
-	});
+	const [studiedRuleIds, setStudiedRuleIds] = usePersistentState<string[]>(
+		STUDIED_RULES_KEY,
+		[],
+		isStringArray,
+	);
 
-	const markAsStudied = useCallback((ruleId: string) => {
-		setStudiedRuleIds((prevIds) => {
-			if (prevIds.includes(ruleId)) {
-				return prevIds;
-			}
-			const newIds = [...prevIds, ruleId];
-			setLocalStorageItem(STUDIED_RULES_KEY, newIds);
-			return newIds;
-		});
-	}, []);
+	const markAsStudied = useCallback(
+		(ruleId: string) => {
+			setStudiedRuleIds((prev) =>
+				prev.includes(ruleId) ? prev : [...prev, ruleId],
+			);
+		},
+		[setStudiedRuleIds],
+	);
 
-	const unmarkAsStudied = useCallback((ruleId: string) => {
-		setStudiedRuleIds((prevIds) => {
-			const newIds = prevIds.filter((id) => id !== ruleId);
-			setLocalStorageItem(STUDIED_RULES_KEY, newIds);
-			return newIds;
-		});
-	}, []);
+	const unmarkAsStudied = useCallback(
+		(ruleId: string) => {
+			setStudiedRuleIds((prev) => prev.filter((id) => id !== ruleId));
+		},
+		[setStudiedRuleIds],
+	);
 
 	const isStudied = useCallback(
 		(ruleId: string) => {

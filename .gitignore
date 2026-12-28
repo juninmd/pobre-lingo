@@ -25,6 +25,7 @@ node_modules
 *.key
 *.p12
 secrets/
+config/secrets.yml
 
 # debug
 npm-debug.log*

@@ -106,6 +106,7 @@ export function NativeSentencesTab({
 					/>
 					<SegmentedControl
 						label="Modo de treino"
+						className="[&_[role=radio]]:px-1 max-[359px]:text-xs"
 						value={mode}
 						onChange={setMode}
 						options={MODES}

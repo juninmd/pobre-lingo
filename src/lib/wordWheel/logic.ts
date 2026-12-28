@@ -1,4 +1,4 @@
-import { getLocalStorageItem, setLocalStorageItem } from "@/lib/localStorage";
+import { getLocalStorageItem } from "@/lib/localStorage";
 
 export const MIN_WORD_LENGTH = 3;
 export const HINTS_PER_LEVEL = 3;
@@ -107,5 +107,3 @@ export const isWordWheelSave = (v: unknown): v is WordWheelSave => {
 
 export const loadSave = () =>
 	getLocalStorageItem(STORAGE_KEY, emptySave(), isWordWheelSave);
-export const persistSave = (save: WordWheelSave) =>
-	setLocalStorageItem(STORAGE_KEY, save);

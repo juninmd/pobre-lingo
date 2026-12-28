@@ -19,12 +19,20 @@ export function usePersistentState<T>(
 
 	// Another tab wrote this key: adopt it so our next write builds on it.
 	useEffect(() => {
+		const read = () => {
+			const { initial: fallback, isValid: guard } = latest.current;
+			return getLocalStorageItem<T>(key, fallback, guard);
+		};
 		const onStorage = (event: StorageEvent) => {
 			if (event.key !== null && event.key !== key) return;
-			const { initial: fallback, isValid: guard } = latest.current;
-			setValue(getLocalStorageItem<T>(key, fallback, guard));
+			setValue(read());
 		};
 		window.addEventListener("storage", onStorage);
+		// A write between the first render and this line fired no event here.
+		setValue((prev) => {
+			const stored = read();
+			return JSON.stringify(stored) === JSON.stringify(prev) ? prev : stored;
+		});
 		return () => window.removeEventListener("storage", onStorage);
 	}, [key]);
 

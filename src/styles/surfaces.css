@@ -17,6 +17,10 @@
 		border-bottom: 1px solid var(--sn-color-border-soft);
 	}
 
+	.sn-tabs {
+		max-width: 100%;
+	}
+
 	/* Cartão padrão: a superfície de cartão do tema do Sonido. */
 	.glass-card {
 		background: var(--sn-card-bg);

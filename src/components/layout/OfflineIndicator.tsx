@@ -20,7 +20,7 @@ export function OfflineIndicator() {
 	return (
 		<div
 			role="status"
-			className="flex items-center justify-center gap-2 bg-amber-500 px-3 py-1 text-xs font-medium text-black"
+			className="reveal flex items-center justify-center gap-2 bg-amber-500 px-3 py-1 text-xs font-medium text-black"
 		>
 			<WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
 			Você está offline. Lições salvas continuam funcionando.

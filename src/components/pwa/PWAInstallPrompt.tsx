@@ -11,18 +11,24 @@ interface PWAInstallPromptProps {
 }
 
 export const PWAInstallPrompt: FC<PWAInstallPromptProps> = ({ className }) => {
-	const { isInstallable, isIOS, isInstalled, promptInstall, dismissPrompt } =
-		usePWAInstall();
+	const {
+		isInstallable,
+		isIOS,
+		isInstalled,
+		wasPromptDismissed,
+		promptInstall,
+		dismissPrompt,
+	} = usePWAInstall();
 
 	// Já instalado, ou rodando como app desktop: não há o que instalar.
 	if (isInstalled || IS_DESKTOP) return null;
 
 	// Show iOS instructions
-	if (isIOS && !isInstalled) {
+	if (isIOS && !isInstalled && !wasPromptDismissed) {
 		return (
 			<Card
 				className={cn(
-					"above-tabbar fixed left-4 right-4 z-50 border-primary/20 bg-card shadow-lg lg:left-auto lg:right-4 lg:w-96",
+					"reveal above-tabbar fixed left-4 right-4 z-50 border-primary/20 bg-card shadow-lg lg:left-auto lg:right-4 lg:w-96",
 					className,
 				)}
 			>
@@ -64,7 +70,7 @@ export const PWAInstallPrompt: FC<PWAInstallPromptProps> = ({ className }) => {
 	return (
 		<Card
 			className={cn(
-				"above-tabbar fixed left-4 right-4 z-50 border-primary/20 bg-card shadow-lg lg:left-auto lg:right-4 lg:w-96",
+				"reveal above-tabbar fixed left-4 right-4 z-50 border-primary/20 bg-card shadow-lg lg:left-auto lg:right-4 lg:w-96",
 				className,
 			)}
 		>

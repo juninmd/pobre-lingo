@@ -145,3 +145,29 @@
 .pop-in {
 	animation: pl-pop 360ms var(--ease-out) both;
 }
+
+/* Micro-interação tátil para cartões e links clicáveis (só transform). */
+.press-tactile {
+	transition: transform var(--dur-fast) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.press-tactile:active {
+		transform: scale(0.985);
+	}
+}
+
+/* Estalo sutil no ícone da aba selecionada. */
+@keyframes pl-tab-pop {
+	0% {
+		transform: scale(0.88);
+	}
+
+	60% {
+		transform: scale(1.08);
+	}
+
+	100% {
+		transform: scale(1);
+	}
+}

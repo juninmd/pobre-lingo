@@ -38,11 +38,11 @@ export function HubGrid({
 					<li key={link.href} className="min-w-0">
 						<Link
 							to={link.href}
-							className="sn-card-surface group flex h-full items-center gap-3 rounded-2xl p-3 transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+							className="sn-card-surface press-tactile group flex h-full items-center gap-3 rounded-2xl p-3 transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 						>
 							<span
 								className={cn(
-									"grid h-11 w-11 shrink-0 place-items-center rounded-xl",
+									"grid h-11 w-11 shrink-0 place-items-center rounded-xl transition-transform duration-150 group-hover:scale-105",
 									TONE[link.tone],
 								)}
 							>

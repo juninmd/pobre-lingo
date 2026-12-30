@@ -13,17 +13,28 @@ export function useWordOfTheDay(level: CEFRLevel): CoreWord | null | undefined {
 
 	useEffect(() => {
 		let active = true;
-		import("@/lib/coreVocabulary")
-			.then(({ getWordsByLevel }) => {
-				if (!active) return;
-				const words = getWordsByLevel(level);
-				setWord(words[localDayNumber() % words.length] ?? null);
-			})
-			.catch(() => {
-				if (active) setWord(null);
-			});
+		const load = () => {
+			import("@/lib/coreVocabulary")
+				.then(({ getWordsByLevel }) => {
+					if (!active) return;
+					const words = getWordsByLevel(level);
+					setWord(words[localDayNumber() % words.length] ?? null);
+				})
+				.catch(() => {
+					if (active) setWord(null);
+				});
+		};
+		if ("requestIdleCallback" in window) {
+			const id = window.requestIdleCallback(load, { timeout: 1500 });
+			return () => {
+				active = false;
+				window.cancelIdleCallback(id);
+			};
+		}
+		const timer = setTimeout(load, 250);
 		return () => {
 			active = false;
+			clearTimeout(timer);
 		};
 	}, [level]);
 

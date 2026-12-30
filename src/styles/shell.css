@@ -16,11 +16,25 @@
 	border-radius: var(--sn-radius);
 	color: var(--sn-color-text-dim);
 	font: 600 var(--sn-text-xs) / 1.2 var(--sn-font);
+	transition:
+		background-color var(--dur-fast) var(--ease-out),
+		color var(--dur-fast) var(--ease-out),
+		transform var(--dur-fast) var(--ease-out);
 }
 
 .tab-nav a[aria-current] {
 	background: var(--sn-color-surface-hover);
 	color: var(--sn-color-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.tab-nav a:active {
+		transform: scale(0.94);
+	}
+
+	.tab-nav a[aria-current] .sn-bottomnav__icon {
+		animation: pl-tab-pop 280ms var(--ease-out) both;
+	}
 }
 
 .tab-nav a:focus-visible {
